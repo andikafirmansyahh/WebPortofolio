@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="id"
+  ><head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1" /><meta
+      name="description"
+      content="Studi kasus UI/UX KostFlow oleh Andika Firmansyah. Merancang jatah harian dan pencatatan uang kos untuk mahasiswa." /><title
+      >KostFlow — UI/UX • Andika Firmansyah</title
+    ><link
+      rel="canonical"
+      href="https://www.andikafirmansyah.web.id/kostflow/" />
+    <link rel="icon" href="../images/icon.png" type="image/png" />
+    <meta name="theme-color" content="#0b382e" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://www.andikafirmansyah.web.id/kostflow/" />
+    <meta
+      property="og:title"
+      content="KostFlow — Studi kasus UI/UX oleh Andika Firmansyah" />
+    <meta
+      property="og:description"
+      content="Dari wireframe sampai aplikasi React. Coba simulasi jatah harian mahasiswa kos setelah makan siang dan membayar sewa." />
+    <meta
+      property="og:image"
+      content="https://www.andikafirmansyah.web.id/kostflow/sampul.webp" />
+    <meta
+      property="og:image:alt"
+      content="KostFlow, aplikasi untuk mencatat pengeluaran mahasiswa kos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="preload"
+      href="plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
+    <link rel="stylesheet" href="study.css"
+  /></head>
+  <body
+    ><main>
+      <section class="cover forest" id="top"
+        ><div class="wrap">
+          <header
+            ><a class="brand" href="../#portofolio"
+              ><b>af.</b> Andika Firmansyah</a
+            ><nav
+              ><a href="#cerita"
+                ><span lang="id">Masalah</span><span lang="en">Problem</span></a
+              ><a href="#uji"
+                ><span lang="id">Simulasi</span
+                ><span lang="en">Walkthrough</span></a
+              ><a href="#layar"
+                ><span lang="id">Desain</span><span lang="en">Design</span></a
+              ><a href="#tes"
+                ><span lang="id">Evaluasi</span
+                ><span lang="en">Evaluation</span></a
+              ></nav
+            ><div class="switch lang"
+              ><button data-lang="id" aria-pressed="true">ID</button
+              ><button data-lang="en" aria-pressed="false">EN</button></div
+            ></header
+          >
+          <div class="intro"
+            ><div class="headline"
+              ><div class="meta"
+                ><i></i><span lang="id">Studi kasus UI/UX</span
+                ><span lang="en">UI/UX case study</span> &nbsp; / &nbsp;
+                <span lang="id">Keuangan pribadi</span
+                ><span lang="en">Personal finance</span></div
+              >
+              <h1>Kost<em>Flow</em></h1
+              ><h2
+                ><span lang="id">Berapa sisa uang jajan hari ini?</span
+                ><span lang="en">How much can I spend today?</span></h2
+              >
+              <p
+                ><span lang="id"
+                  >Saya merancang dan membangun KostFlow agar mahasiswa kos bisa
+                  melihat berapa uang yang masih bisa dipakai setelah
+                  menyisihkan biaya kos dan tagihan.</span
+                ><span lang="en"
+                  >I designed and built a budgeting app to help students living
+                  away from home see what they can spend today while keeping
+                  rent and bills covered.</span
+                ></p
+              >
+              <div class="actions web"
+                ><a href="#uji" class="action lime"
+                  ><span lang="id">Coba simulasi</span
+                  ><span lang="en">Try the walkthrough</span>
+                  <svg
+                    class="lucide lucide-arrow-down"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    aria-hidden="true"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 5v14" />
+                    <path d="m19 12-7 7-7-7" />
+                  </svg> </a
+                ><a
+                  href="https://www.figma.com/proto/SYeE0SbSmVSj06K5i4cZn0/KostFlow?node-id=7-352&amp;starting-point-node-id=7%3A352&amp;scaling=scale-down"
+                  class="action ghost"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span lang="id">Buka prototipe</span
+                  ><span lang="en">Open prototype</span>
+                  <svg
+                    class="lucide lucide-arrow-up-right"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    aria-hidden="true"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg> </a></div
+            ></div>
+            <div class="art"
+              ><div class="orbit"></div
+              ><svg
+                class="spark"
+                aria-hidden="true"
+                viewBox="0 0 80 80"
+                fill="currentColor"
+              >
+                <path
+                  d="M40 0Q43 36 80 40Q44 44 40 80Q36 44 0 40Q36 36 40 0"
+                /></svg
+              ><button class="device zoom mainPhone" type="button"
+                ><img
+                  alt="Beranda KostFlow di ponsel"
+                  fetchpriority="high"
+                  src="mobile.webp" /></button
+              ><img class="mascot" alt="" src="welcome.webp" /><svg
+                class="spark"
+                aria-hidden="true"
+                viewBox="0 0 80 80"
+                fill="currentColor"
+              >
+                <path
+                  d="M40 0Q43 36 80 40Q44 44 40 80Q36 44 0 40Q36 36 40 0"
+                /></svg></div
+          ></div>
+          <div class="credits"
+            ><div
+              ><small
+                ><span lang="id">Peran</span><span lang="en">Role</span></small
+              ><span lang="id">UI/UX & front-end</span
+              ><span lang="en">UI/UX & front-end</span></div
+            ><div
+              ><small
+                ><span lang="id">Lingkup</span
+                ><span lang="en">Scope</span></small
+              ><span lang="id">Proyek personal</span
+              ><span lang="en">Personal project</span></div
+            ><div
+              ><small
+                ><span lang="id">Platform</span
+                ><span lang="en">Platform</span></small
+              ><span lang="id">Web responsif</span
+              ><span lang="en">Responsive web</span></div
+            ><div
+              ><small
+                ><span lang="id">Hasil</span
+                ><span lang="en">Deliverable</span></small
+              ><span lang="id">Prototipe & MVP lokal</span
+              ><span lang="en">Prototype & local MVP</span></div
+            ></div
+          >
+        </div></section
+      >
+      <section id="cerita"
+        ><div class="wrap duo"
+          ><div
+            ><div class="kicker"
+              >01 &nbsp; / &nbsp; <span lang="id">Masalah</span
+              ><span lang="en">Problem</span></div
+            >
+            <h2
+              ><span lang="id"
+                >Saldo terlihat besar. <em>Berapa yang bebas dipakai?</em></span
+              ><span lang="en"
+                >A healthy balance. <em>But how much is available?</em></span
+              ></h2
+            >
+            <p
+              ><span lang="id"
+                >Bayangkan Rani mulai mencatat pada 16 April. Ia punya
+                Rp1.200.000 untuk 15 hari ke depan. Kalau langsung dibagi rata,
+                ia bisa mengira jatahnya Rp80.000 per hari. Padahal, Rp300.000
+                masih harus dibayarkan untuk kos.</span
+              ><span lang="en"
+                >Imagine Rani starts tracking on April 16 with Rp1,200,000 and
+                15 days left in the month. A quick division suggests Rp80,000
+                per day. She still owes Rp300,000 in rent.</span
+              ></p
+            >
+            <p
+              ><span lang="id"
+                >Hipotesis saya, angka jatah yang bisa dijelaskan akan lebih
+                berguna saat mengambil keputusan kecil seperti membeli makan
+                siang. Karena itu, saya menempatkan jatah harian di atas
+                saldo.</span
+              ><span lang="en"
+                >My hypothesis was that an explainable daily amount would be
+                more useful at lunch than the total in a bank account. That led
+                me to put today’s allowance above the balance.</span
+              ></p
+            >
+            <p class="tag"
+              ><span lang="id"
+                >Rani adalah tokoh ilustratif dari PRD. Skenario ini belum diuji
+                dalam wawancara pengguna.</span
+              ><span lang="en"
+                >Rani is a fictional scenario from the product brief. I have yet
+                to validate it in interviews.</span
+              ></p
+            ></div
+          >
+          <div class="money"
+            ><div class="row"
+              ><strong
+                ><span lang="id">16 April</span
+                ><span lang="en">April 16</span></strong
+              ><span
+                ><span lang="id">15 hari tersisa</span
+                ><span lang="en">15 days left</span></span
+              ></div
+            ><small
+              ><span lang="id">Saldo saat mulai</span
+              ><span lang="en">Starting balance</span></small
+            ><b>Rp1.200.000</b
+            ><div class="bar"><div>75%</div><div>25%</div></div>
+            <div class="key"
+              ><i></i><span lang="id">Dana bebas</span
+              ><span lang="en">Available</span> <strong>Rp900.000</strong></div
+            ><div class="key"
+              ><i></i><span lang="id">Untuk kos</span
+              ><span lang="en">Rent reserve</span>
+              <strong>Rp300.000</strong></div
+            ><div class="answer"
+              ><div
+                ><small>Rp900.000 ÷ 15</small><b>Rp60.000</b
+                ><span lang="id">Jatah per hari</span
+                ><span lang="en">Daily allowance</span></div
+              ><img
+                loading="lazy"
+                decoding="async"
+                alt=""
+                src="calculator.webp" /></div
+          ></div> </div
+      ></section>
+      <section class="pale" id="alur"
+        ><div class="wrap duo reverse"
+          ><div class="pair">
+            <figure
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Wireframe beranda"
+                  src="Kofi-Wireframe-Mobile.png" /></button
+              ><figcaption>01 &nbsp; Wireframe</figcaption></figure
+            ><figure
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Beranda hasil implementasi"
+                  src="mobile.webp" /></button
+              ><figcaption
+                >02 &nbsp; <span lang="id">Hasil implementasi</span
+                ><span lang="en">Implementation</span></figcaption
+              ></figure
+            ></div
+          >
+          <div
+            ><div class="kicker"
+              >02 &nbsp; / &nbsp; <span lang="id">Struktur informasi</span
+              ><span lang="en">Information architecture</span></div
+            ><h2
+              ><span lang="id">Satu angka di urutan pertama.</span
+              ><span lang="en">One number comes first.</span></h2
+            >
+            <p
+              ><span lang="id"
+                >Saya membagi beranda menjadi tiga tingkat. Orang yang sedang
+                mengantre makan bisa cukup membaca kartu pertama. Orang yang
+                ingin memeriksa angkanya bisa masuk lebih dalam.</span
+              ><span lang="en"
+                >I organised the dashboard into three levels. A student in the
+                lunch queue can stop at the first card. Someone checking the
+                numbers can go deeper.</span
+              ></p
+            >
+            <div class="list">
+              <div class="entry"
+                ><h3
+                  ><span lang="id">01 / Putuskan</span
+                  ><span lang="en">01 / Decide</span></h3
+                ><p
+                  ><span lang="id"
+                    >Jatah tersisa dan progres pemakaian muncul bersama. Tautan
+                    “Lihat perhitungan” menjelaskan asal angkanya.</span
+                  ><span lang="en"
+                    >The remaining allowance sits beside a progress bar. A
+                    calculation link reveals where the figure came from.</span
+                  ></p
+                ></div
+              >
+              <div class="entry"
+                ><h3
+                  ><span lang="id">02 / Periksa</span
+                  ><span lang="en">02 / Check</span></h3
+                ><p
+                  ><span lang="id"
+                    >Saldo dan dana tersisih berdampingan agar perbedaan
+                    keduanya terlihat.</span
+                  ><span lang="en"
+                    >The balance and rent reserve sit side by side so their
+                    difference is visible.</span
+                  ></p
+                ></div
+              >
+              <div class="entry"
+                ><h3
+                  ><span lang="id">03 / Telusuri</span
+                  ><span lang="en">03 / Explore</span></h3
+                ><p
+                  ><span lang="id"
+                    >Grafik dilengkapi angka dan nama kategori. Pilih satu
+                    kategori untuk menelusuri transaksinya.</span
+                  ><span lang="en"
+                    >The chart pairs category names with numbers. Selecting a
+                    category leads to its transactions.</span
+                  ></p
+                ></div
+              >
+            </div></div
+          ></div
+        ></section
+      >
+      <section class="forest" id="uji"
+        ><div class="wrap duo"
+          ><div>
+            <div class="kicker"
+              >03 &nbsp; / &nbsp; <span lang="id">Simulasi interaktif</span
+              ><span lang="en">Interactive walkthrough</span></div
+            >
+            <h2
+              ><span lang="id"
+                >Bayar kos Rp300.000. Jatah tetap <em>Rp35.000.</em></span
+              ><span lang="en"
+                >Rent costs Rp300,000. Today’s allowance stays at
+                <em>Rp35,000.</em></span
+              ></h2
+            >
+            <p
+              ><span lang="id"
+                >KostFlow menghitung bagian belanja yang diambil dari dana
+                bebas. Uang kos sudah dipisahkan sejak awal. Menguranginya lagi
+                dari jatah harian akan menghitung biaya yang sama dua
+                kali.</span
+              ><span lang="en"
+                >KostFlow counts spending from available funds against the daily
+                allowance. Rent was set aside at the start. Deducting it again
+                would count the same cost twice.</span
+              ></p
+            >
+            <div class="steps"
+              ><button data-step="0" aria-pressed="false"
+                ><b>01</b
+                ><span
+                  ><span lang="id">Awal hari</span
+                  ><span lang="en">Start of day</span
+                  ><small
+                    ><span lang="id">Saldo</span
+                    ><span lang="en">Balance</span> Rp1.200.000</small
+                  ></span
+                ><strong>Rp60.000</strong>
+                <svg
+                  class="lucide lucide-chevron-right"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  aria-hidden="true"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </button
+              ><button data-step="1" aria-pressed="false"
+                ><b>02</b
+                ><span
+                  ><span lang="id">Makan siang</span><span lang="en">Lunch</span
+                  ><small
+                    ><span lang="id">Saldo</span
+                    ><span lang="en">Balance</span> Rp1.175.000</small
+                  ></span
+                ><strong>Rp35.000</strong>
+                <svg
+                  class="lucide lucide-chevron-right"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  aria-hidden="true"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </button
+              ><button data-step="2" aria-pressed="true"
+                ><b>03</b
+                ><span
+                  ><span lang="id">Bayar kos</span
+                  ><span lang="en">Pay rent</span
+                  ><small
+                    ><span lang="id">Saldo</span
+                    ><span lang="en">Balance</span> Rp875.000</small
+                  ></span
+                ><strong>Rp35.000</strong>
+                <svg
+                  class="lucide lucide-chevron-right"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  aria-hidden="true"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </button
+            ></div>
+            <p class="tag"
+              ><span lang="id"
+                >Pilih langkah untuk melihat perubahan pada layar. Semua nominal
+                menggunakan data contoh.</span
+              ><span lang="en"
+                >Select a step to see the screen change. All amounts are
+                examples.</span
+              ></p
+            ></div
+          >
+          <div class="sim"
+            ><div class="halo"></div
+            ><div class="simView" hidden
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Jatah awal"
+                  src="start.webp" /></button></div
+            ><div class="simView" hidden
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Setelah makan"
+                  src="lunch.webp" /></button></div
+            ><div class="simView"
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Setelah membayar kos"
+                  src="after.webp" /></button></div
+            ><div class="bubble" aria-live="polite">
+              <div class="fact" hidden
+                ><span lang="id">Dana bebas</span
+                ><span lang="en">Available</span><b>Rp900.000 ÷ 15</b></div
+              ><div class="fact" hidden
+                ><span lang="id">Belanja hari ini</span
+                ><span lang="en">Spent today</span
+                ><b>Rp60.000 − Rp25.000</b></div
+              ><div class="fact"
+                ><span lang="id">Dari dana tersisih</span
+                ><span lang="en">From the reserve</span
+                ><b>Rp300.000 − Rp300.000</b></div
+              ></div
+            ></div
+          >
+        </div></section
+      >
+      <section id="catat"
+        ><div class="wrap"
+          ><div class="split"
+            ><div class="kicker"
+              >04 &nbsp; / &nbsp; <span lang="id">Alur transaksi</span
+              ><span lang="en">Transaction flow</span></div
+            ><h2
+              ><span lang="id"
+                >Catat pengeluaran, lalu koreksi kalau perlu.</span
+              ><span lang="en">From a tap to an editable record.</span></h2
+            ></div
+          >
+          <div class="flow"
+            ><div
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Mulai di tengah bulan"
+                  src="intro.webp" /></button
+              ><div class="entry"
+                ><h3
+                  ><span lang="id">01 &nbsp; Mulai di tengah bulan</span
+                  ><span lang="en">01 &nbsp; Start mid-month</span></h3
+                ><p
+                  ><span lang="id"
+                    >Isi saldo saat ini dan dana tersisih. Nama opsional.
+                    Transaksi lama tidak perlu dimasukkan lagi.</span
+                  ><span lang="en"
+                    >Enter the current balance and reserve. A name is optional
+                    and past transactions can stay in the past.</span
+                  ></p
+                ></div
+              ></div
+            ><div
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Catat makan siang"
+                  src="add.webp" /></button
+              ><div class="entry"
+                ><h3
+                  ><span lang="id">02 &nbsp; Catat makan siang</span
+                  ><span lang="en">02 &nbsp; Log lunch</span></h3
+                ><p
+                  ><span lang="id"
+                    >Tekan +, isi nominal, pilih Makan, lalu simpan. Tanggal
+                    otomatis hari ini dan catatan boleh kosong.</span
+                  ><span lang="en"
+                    >Tap +, enter an amount, choose Food and save. The date
+                    defaults to today and notes are optional.</span
+                  ></p
+                ></div
+              ></div
+            ><div
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Pilih sumber dana"
+                  src="rent.webp" /></button
+              ><div class="entry"
+                ><h3
+                  ><span lang="id">03 &nbsp; Pilih sumber dana</span
+                  ><span lang="en">03 &nbsp; Choose the source</span></h3
+                ><p
+                  ><span lang="id"
+                    >Untuk kos, centang “Gunakan dana tersisih”. Kolom tambahan
+                    muncul hanya saat dibutuhkan.</span
+                  ><span lang="en"
+                    >For rent, choose to use reserved funds. Only then does the
+                    form ask how much to take from the reserve.</span
+                  ></p
+                ></div
+              ></div
+            ><div
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Perbaiki kesalahan"
+                  src="history.webp" /></button
+              ><div class="entry"
+                ><h3
+                  ><span lang="id">04 &nbsp; Perbaiki kesalahan</span
+                  ><span lang="en">04 &nbsp; Correct a mistake</span></h3
+                ><p
+                  ><span lang="id"
+                    >Buka transaksi di Riwayat untuk mengubah nominal. Saldo dan
+                    jatah dihitung ulang setelah disimpan.</span
+                  ><span lang="en"
+                    >Open a record in History to edit the amount. Saving
+                    recalculates the balance and allowance.</span
+                  ></p
+                ></div
+              ></div
+            ></div
+          ></div
+        ></section
+      >
+      <section id="sistem" class="peach"
+        ><div class="wrap duo"
+          ><div
+            ><div class="kicker"
+              >05 &nbsp; / &nbsp; <span lang="id">Sistem desain</span
+              ><span lang="en">Design system</span></div
+            ><h2
+              ><span lang="id"
+                >Kofi memberi konteks. <em>Angka tetap memimpin.</em></span
+              ><span lang="en"
+                >Kofi adds warmth. <em>The numbers lead.</em></span
+              ></h2
+            >
+            <p
+              ><span lang="id"
+                >Saya memilih maskot Kofi untuk menyambut pengguna dan menemani
+                penjelasan jatah. Di formulir transaksi, saya menghilangkan
+                ilustrasi agar perhatian tertuju pada nominal dan sumber
+                dana.</span
+              ><span lang="en"
+                >I used Kofi to welcome students and explain the daily
+                allowance. I left the mascot out of transaction forms to keep
+                attention on the amount and its source.</span
+              ></p
+            >
+            <p
+              ><span lang="id"
+                >Hijau tua menjadi latar angka utama. Warna limau menunjukkan
+                progres. Pemasukan dan pengeluaran juga memakai label, arah
+                panah, atau tanda nominal agar maknanya tetap jelas tanpa
+                warna.</span
+              ><span lang="en"
+                >Deep green frames the main amount, while lime shows progress.
+                Income and spending also use labels, arrow directions or signed
+                amounts so colour is never the only cue.</span
+              ></p
+            >
+            <a
+              href="https://www.figma.com/design/SYeE0SbSmVSj06K5i4cZn0/KostFlow?node-id=5-125"
+              class="action lineBtn"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span lang="id">Komponen di Figma</span
+              ><span lang="en">Figma components</span>
+              <svg
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                aria-hidden="true"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a> </div
+          ><div class="system"
+            ><div class="poses"
+              ><img
+                loading="lazy"
+                decoding="async"
+                alt=""
+                src="welcome.webp" /><img
+                loading="lazy"
+                decoding="async"
+                alt=""
+                src="coffee.webp" /><img
+                loading="lazy"
+                decoding="async"
+                alt=""
+                src="target.webp" /></div
+            ><div class="type"
+              ><span>Aa</span
+              ><div
+                >Plus Jakarta Sans<small
+                  ><span lang="id">Judul & teks</span
+                  ><span lang="en">Headings & text</span></small
+                ></div
+              ></div
+            ><div class="type"
+              ><b>Rp35.000</b
+              ><div
+                >Manrope<small
+                  ><span lang="id">Nominal</span
+                  ><span lang="en">Amounts</span></small
+                ></div
+              ></div
+            >
+            <div class="swatch"
+              ><div style="background: #103d32">#103D32</div
+              ><div style="background: #047857">#047857</div
+              ><div style="background: #d9f99d">#D9F99D</div
+              ><div style="background: #e4f6ed">#E4F6ED</div></div
+            ></div
+          >
+        </div></section
+      >
+      <section id="layar"
+        ><div class="wrap duo display"
+          ><div
+            ><div class="kicker"
+              >06 &nbsp; / &nbsp; <span lang="id">Adaptasi layar</span
+              ><span lang="en">Responsive design</span></div
+            >
+            <h2
+              ><span lang="id"
+                >Mencatat di ponsel, membandingkan di desktop.</span
+              ><span lang="en">Log on mobile. Compare on desktop.</span></h2
+            >
+            <p
+              ><span lang="id"
+                >Di ponsel, tombol + ada di tengah navigasi bawah. Saya
+                memindahkan Target ke Pengaturan agar empat tujuan utama tetap
+                mudah dijangkau.</span
+              ><span lang="en"
+                >On mobile, the + button sits in the middle of the bottom
+                navigation. I moved Goals into Settings to keep the four primary
+                destinations within reach.</span
+              ></p
+            >
+            <p
+              ><span lang="id"
+                >Di desktop, Target mendapat tempat sendiri di sidebar. Tren
+                saldo dan pengeluaran per kategori tampil berdampingan agar bisa
+                dibandingkan dalam sekali pandang.</span
+              ><span lang="en"
+                >On desktop, Goals has its own sidebar entry. Balance trends and
+                category spending sit side by side for quick comparisons.</span
+              ></p
+            >
+            <div class="switch theme web"
+              ><button data-theme="light" aria-pressed="true">
+                <svg
+                  class="lucide lucide-sun"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="17"
+                  aria-hidden="true"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2" />
+                  <path d="M12 20v2" />
+                  <path d="m4.93 4.93 1.41 1.41" />
+                  <path d="m17.66 17.66 1.41 1.41" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path d="m6.34 17.66-1.41 1.41" />
+                  <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+                <span lang="id">Terang</span
+                ><span lang="en">Light</span></button
+              ><button data-theme="dark" aria-pressed="false">
+                <svg
+                  class="lucide lucide-moon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="17"
+                  aria-hidden="true"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+                  />
+                </svg>
+                <span lang="id">Gelap</span><span lang="en">Dark</span></button
+              ></div
+            >
+          </div>
+          <div class="screens"
+            ><div class="look"
+              ><button class="desktop zoom"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Desktop KostFlow terang"
+                  src="wide.webp" /></button
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Mobile KostFlow terang"
+                  src="mobile.webp" /></button></div
+            ><div class="look" hidden
+              ><button class="desktop zoom"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Desktop KostFlow gelap"
+                  src="wideDark.webp" /></button
+              ><button class="device zoom" type="button"
+                ><img
+                  loading="lazy"
+                  decoding="async"
+                  alt="Mobile KostFlow gelap"
+                  src="dark.webp" /></button></div
+          ></div> </div
+      ></section>
+      <section id="aman" class="pale"
+        ><div class="wrap duo reverse"
+          ><div class="asidePic"
+            ><button class="device zoom" type="button"
+              ><img
+                loading="lazy"
+                decoding="async"
+                alt="Penjelasan jatah harian"
+                src="math.webp" /></button
+            ><img
+              loading="lazy"
+              decoding="async"
+              class="buddy"
+              alt=""
+              src="coffee.webp"
+          /></div>
+          <div
+            ><div class="kicker"
+              >07 &nbsp; / &nbsp; <span lang="id">Kepercayaan</span
+              ><span lang="en">Trust</span></div
+            ><h2
+              ><span lang="id"
+                >Ketika angka berubah, pengguna bisa mengeceknya.</span
+              ><span lang="en"
+                >When the number changes, students can check the maths.</span
+              ></h2
+            >
+            <div class="entry"
+              ><h3
+                ><span lang="id">Mengapa ditambah lagi?</span
+                ><span lang="en">Why add lunch back?</span></h3
+              ><p
+                ><span lang="id"
+                  >Setelah makan siang, dana bebas tinggal Rp875.000. Untuk
+                  mengetahui jatah awal, aplikasi menambahkan kembali Rp25.000
+                  yang dipakai hari itu sebelum membagi hasilnya dengan 15. Baru
+                  setelah itu biaya makan dikurangkan satu kali.</span
+                ><span lang="en"
+                  >After lunch, Rp875,000 remains available. To reconstruct the
+                  morning allowance, the app adds back today’s Rp25,000 before
+                  dividing by 15. Lunch is then deducted once.</span
+                ></p
+              ></div
+            >
+            <div class="entry"
+              ><h3
+                ><span lang="id">Bagaimana kalau jatah habis?</span
+                ><span lang="en">What if I go over?</span></h3
+              ><p
+                ><span lang="id"
+                  >Jika pengeluaran dari dana bebas melewati jatah, sisa hari
+                  ini berhenti di Rp0. Selisih kelebihan ditampilkan terpisah
+                  agar pengguna tahu berapa yang terlewat.</span
+                ><span lang="en"
+                  >If spending exceeds the daily allowance, the amount left
+                  stops at Rp0. The overage is shown separately so the student
+                  can see the difference.</span
+                ></p
+              ></div
+            >
+            <div class="entry"
+              ><h3
+                ><span lang="id">Apa konsekuensi tanpa akun?</span
+                ><span lang="en">What does skipping sign-up cost?</span></h3
+              ><p
+                ><span lang="id"
+                  >Pengguna bisa langsung mencatat. Data hanya ada di browser
+                  itu, sehingga pindah perangkat memerlukan cadangan JSON. Saya
+                  menaruh peringatan penyimpanan sejak layar pertama.</span
+                ><span lang="en"
+                  >Students can start immediately. Records live in one browser,
+                  so moving devices requires a JSON backup. I put the storage
+                  warning on the first screen.</span
+                ></p
+              ></div
+            >
+          </div></div
+        ></section
+      >
+      <section id="tes"
+        ><div class="wrap">
+          <div class="kicker"
+            >08 &nbsp; / &nbsp; <span lang="id">Evaluasi</span
+            ><span lang="en">Evaluation</span></div
+          ><h2
+            ><span lang="id">Apa yang sudah terbukti?</span
+            ><span lang="en">What have I verified?</span></h2
+          >
+          <div class="results">
+            <div
+              ><p class="tag"
+                ><span lang="id">Hasil pengujian teknis MVP lokal</span
+                ><span lang="en">Technical results from the local MVP</span></p
+              >
+              <div class="metric"
+                ><b>22 / 22</b
+                ><p
+                  ><span lang="id"
+                    >Tes unit lulus, termasuk 14 contoh hitung dari PRD.</span
+                  ><span lang="en"
+                    >Unit tests passed, including 14 calculation examples from
+                    the brief.</span
+                  ></p
+                ></div
+              ><div class="metric"
+                ><b>7 / 7</b
+                ><p
+                  ><span lang="id"
+                    >Skenario Chrome lulus, termasuk bayar kos, koreksi
+                    transaksi, dan pemulihan data.</span
+                  ><span lang="en"
+                    >Chrome scenarios passed, including rent, transaction
+                    corrections and restoring a backup.</span
+                  ></p
+                ></div
+              ><div class="metric"
+                ><b>100</b
+                ><p
+                  ><span lang="id"
+                    >Median tiap kategori Lighthouse pada halaman awal, tiga
+                    pengujian per mode desktop dan mobile.</span
+                  ><span lang="en"
+                    >Median in each Lighthouse category on the initial screen,
+                    across three runs per desktop and mobile mode.</span
+                  ></p
+                ></div
+              >
+              <p
+                ><span lang="id"
+                  >Dalam pengecekan 1280 × 720, tombol demo awalnya tersembunyi
+                  di bawah layar. Saya merapatkan header dan menempatkan Kofi di
+                  samping judul. Kedua tombol utama kini terlihat tanpa
+                  menggulir.</span
+                ><span lang="en"
+                  >At 1280 × 720, the demo button initially sat below the fold.
+                  I tightened the header and moved Kofi beside the title. Both
+                  primary actions now fit without scrolling.</span
+                ></p
+              >
+            </div>
+            <div class="plan"
+              ><p class="tag"
+                ><span lang="id">Rencana uji pengguna • belum dilakukan</span
+                ><span lang="en">Usability study • planned</span></p
+              >
+              <h3
+                ><span lang="id"
+                  >Bisakah lima mahasiswa menjelaskan jatahnya?</span
+                ><span lang="en"
+                  >Can five students explain their allowance?</span
+                ></h3
+              >
+              <p
+                ><span lang="id"
+                  >Saya akan meminta peserta memakai angka fiktif, mencatat
+                  makan siang, lalu memprediksi jatah setelah membayar kos. Saya
+                  akan mencatat jeda dan salah tafsir sebelum memberi
+                  petunjuk.</span
+                ><span lang="en"
+                  >I plan to give students fictional figures, ask them to log
+                  lunch and predict what paying rent will do. I’ll record
+                  hesitation and misconceptions before offering hints.</span
+                ></p
+              >
+              <div class="entry"
+                ><h3
+                  ><span lang="id">Target 1 &nbsp; · &nbsp; 4 dari 5</span
+                  ><span lang="en">Target 1 &nbsp; · &nbsp; 4 of 5</span></h3
+                ><p
+                  ><span lang="id"
+                    >Berhasil menyiapkan saldo dan mencatat transaksi pertama
+                    dalam 90 detik.</span
+                  ><span lang="en"
+                    >Set a starting balance and save the first transaction
+                    within 90 seconds.</span
+                  ></p
+                ></div
+              >
+              <div class="entry"
+                ><h3
+                  ><span lang="id">Target 2 &nbsp; · &nbsp; ≤ 15 detik</span
+                  ><span lang="en"
+                    >Target 2 &nbsp; · &nbsp; ≤ 15 seconds</span
+                  ></h3
+                ><p
+                  ><span lang="id"
+                    >Median waktu yang dibutuhkan untuk mencatat transaksi
+                    kedua.</span
+                  ><span lang="en"
+                    >Median time to record a second transaction.</span
+                  ></p
+                ></div
+              >
+              <div class="entry"
+                ><h3
+                  ><span lang="id">Target 3 &nbsp; · &nbsp; 4 dari 5</span
+                  ><span lang="en">Target 3 &nbsp; · &nbsp; 4 of 5</span></h3
+                ><p
+                  ><span lang="id"
+                    >Mampu menjelaskan perbedaan saldo, dana tersisih, dan jatah
+                    harian tanpa bantuan.</span
+                  ><span lang="en"
+                    >Explain balance, reserved funds and daily allowance without
+                    help.</span
+                  ></p
+                ></div
+              >
+            </div></div
+          ></div
+        ></section
+      >
+      <section class="forest last" id="refleksi"
+        ><div class="wrap"
+          ><div class="duo">
+            <div
+              ><div class="kicker"
+                >09 &nbsp; / &nbsp; <span lang="id">Refleksi</span
+                ><span lang="en">Reflection</span></div
+              ><h2
+                ><span lang="id"
+                  >Jatah harian hanya berguna jika
+                  <em>orang memahami angkanya.</em></span
+                ><span lang="en"
+                  >A daily allowance only works if
+                  <em>people understand it.</em></span
+                ></h2
+              >
+              <p
+                ><span lang="id"
+                  >Dari proyek ini saya belajar bahwa keputusan desain
+                  terpenting ada pada arti setiap angka. Satu kotak centang saat
+                  membayar kos menentukan apakah pengguna melihat jatah yang
+                  benar atau merasa sudah menghabiskannya.</span
+                ><span lang="en"
+                  >This project taught me how much depends on what each figure
+                  means. One checkbox at rent time can determine whether
+                  students see the right amount or think they have spent their
+                  entire allowance.</span
+                ></p
+              >
+              <p
+                ><span lang="id"
+                  >Selanjutnya saya ingin menguji apakah istilah “dana tersisih”
+                  cukup jelas. Jika peserta melewatkan pilihan itu, saya akan
+                  mencoba pertanyaan “Bayar dari uang yang sudah disisihkan?”
+                  saat mereka memilih Kos.</span
+                ><span lang="en"
+                  >Next I want to test whether “reserved funds” is clear enough.
+                  If participants overlook it, I’ll try asking “Use money set
+                  aside for rent?” when they select Rent.</span
+                ></p
+              >
+            </div>
+            <div class="finalPic"
+              ><img
+                loading="lazy"
+                decoding="async"
+                alt="Kofi belajar di kamar kos"
+                src="hero.webp" /><svg
+                class="spark"
+                aria-hidden="true"
+                viewBox="0 0 80 80"
+                fill="currentColor"
+              >
+                <path
+                  d="M40 0Q43 36 80 40Q44 44 40 80Q36 44 0 40Q36 36 40 0"
+                /></svg></div
+          ></div>
+          <div class="endlinks"
+            ><a
+              href="https://www.figma.com/proto/SYeE0SbSmVSj06K5i4cZn0/KostFlow?node-id=7-352&amp;starting-point-node-id=7%3A352&amp;scaling=scale-down"
+              class="action lime"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span lang="id">Prototipe mobile</span
+              ><span lang="en">Mobile prototype</span>
+              <svg
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                aria-hidden="true"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg> </a
+            ><a
+              href="https://www.figma.com/proto/SYeE0SbSmVSj06K5i4cZn0/KostFlow?node-id=7-2736&amp;starting-point-node-id=7%3A2736&amp;scaling=scale-down"
+              class="action ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span lang="id">Prototipe desktop</span
+              ><span lang="en">Desktop prototype</span>
+              <svg
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                aria-hidden="true"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg> </a
+            ><a
+              href="https://www.figma.com/design/SYeE0SbSmVSj06K5i4cZn0/KostFlow?node-id=9-3436"
+              class="action ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span lang="id">Alur di Figma</span
+              ><span lang="en">Figma user flow</span>
+              <svg
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                aria-hidden="true"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg> </a
+          ></div>
+          <footer
+            ><a href="../#portofolio">Andika Firmansyah ↗</a
+            ><span>Figma &nbsp; / &nbsp; React &nbsp; / &nbsp; TypeScript</span
+            ><a class="web" href="#top"
+              ><span lang="id">Kembali ke atas</span
+              ><span lang="en">Back to top</span> ↑</a
+            ></footer
+          >
+        </div></section
+      ></main
+    >
+    <dialog aria-label="KostFlow"
+      ><button aria-label="Tutup / Close">
+        <svg
+          class="lucide lucide-x"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          aria-hidden="true"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg> </button
+      ><img alt=""
+    /></dialog>
+    <script src="study.js"></script></body
+></html>

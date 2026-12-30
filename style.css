@@ -1162,3 +1162,30 @@ textarea {
     scroll-behavior: smooth;
   }
 }
+
+/* KostFlow */
+.kf-project {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+}
+.kf-art {
+  display: block;
+  background: #0b382e;
+  height: 100%;
+  align-content: center;
+}
+.kf-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kf-project .project-links {
+  margin-top: 18px;
+}
+@media (max-width: 880px) {
+  .kf-project {
+    grid-template-columns: 1fr;
+  }
+}
