@@ -79,7 +79,9 @@ function initLanguage() {
 function initBackTop() {
   const link = document.querySelector("#backTop");
   function sync() {
-    link.hidden = scrollY < Math.min(430, innerHeight * 0.65);
+    link.hidden =
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 80 ||
+      scrollY < Math.min(430, innerHeight * 0.65);
   }
   window.addEventListener("scroll", sync, { passive: true });
   window.addEventListener("pageshow", sync);
@@ -94,9 +96,11 @@ function initMotion() {
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   function setPaused(paused) {
     root.dataset.motion = paused ? "paused" : "playing";
-    button.textContent = paused
+    button.hidden = false;
+    button.title = paused
       ? translate("Putar animasi", "Play animation")
       : translate("Jeda animasi", "Pause animation");
+    button.setAttribute("aria-label", button.title);
   }
   button.addEventListener("click", () =>
     setPaused(root.dataset.motion !== "paused"),
@@ -118,11 +122,16 @@ function initNavigation() {
   function setMenu(open) {
     menu.classList.toggle("active", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? translate("Tutup", "Close") : "Menu";
+    toggle.setAttribute(
+      "aria-label",
+      open ? translate("Tutup", "Close") : "Menu",
+    );
   }
-  toggle.addEventListener("click", () =>
-    setMenu(!menu.classList.contains("active")),
-  );
+  toggle.addEventListener("click", () => {
+    setMenu(!menu.classList.contains("active"));
+    if (menu.classList.contains("active"))
+      menu.querySelector("a").focus({ preventScroll: true });
+  });
   menu.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenu(false);
   });
@@ -232,9 +241,9 @@ function initContactForm() {
     ],
   };
   function render() {
-    submit.textContent = submit.disabled
+    submit.querySelector("span").textContent = submit.disabled
       ? translate("Mengirim…", "Sending…")
-      : translate("Kirim Pesan", "Send message");
+      : translate("Kirim pesan", "Send message");
     status.textContent = error ? translate(...messages[error]) : "";
   }
   document.addEventListener("portfolio:language", render);

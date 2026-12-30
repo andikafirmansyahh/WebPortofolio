@@ -29,7 +29,7 @@
     <link rel="icon" href="images/icon.png" type="image/png" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="canonical" href="https://www.andikafirmansyah.web.id/" />
-    <meta name="theme-color" content="#100c18" />
+    <meta name="theme-color" content="#100d19" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
@@ -44,6 +44,13 @@
         ]
       }
     </script>
+    <link
+      rel="preload"
+      href="assets/andika-grid.woff"
+      as="font"
+      type="font/woff"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
 
@@ -51,221 +58,386 @@
     <a class="skip" href="#portofolio" data-en="Skip to projects"
       >Langsung ke karya</a
     >
-    <div class="pixel-sky" aria-hidden="true">
-      <div class="stars-far"></div>
-      <div class="stars-near"></div>
-    </div>
     <header class="navbar">
       <div class="nav-container">
-        <a href="#profile" class="logo" aria-label="Andika Firmansyah, beranda"
-          ><span class="monogram">af.</span> Andika Firmansyah</a
+        <a class="logo" aria-label="Andika Firmansyah, beranda" href="#profile"
+          >AF.<b>Andika Firmansyah</b></a
         >
-        <div id="languages" role="group" aria-label="Bahasa" hidden>
-          <button
-            type="button"
-            lang="id"
-            aria-label="Bahasa Indonesia"
-            aria-pressed="true"
-          >
-            ID
-          </button>
-          <button
-            type="button"
-            lang="en"
-            aria-label="English"
-            aria-pressed="false"
-          >
-            EN
-          </button>
-        </div>
-        <button id="mobileToggle" aria-controls="navMenu" aria-expanded="false">
-          Menu
-        </button>
-        <nav id="navMenu" aria-label="Navigasi utama">
+        <nav id="navMenu" aria-label="Navigasi utama" class="row">
           <a class="nav-link" href="#portofolio" data-en="Work">Karya</a
           ><a class="nav-link" href="#about" data-en="About">Tentang</a
           ><a class="nav-link" href="#experience" data-en="Experience"
             >Pengalaman</a
           ><a class="nav-link" href="#contact" data-en="Contact">Kontak</a>
-          <a
-            class="cv"
-            href="assets/CV_Andika%20Firmansyah_125140053.pdf"
-            download
-            data-en="Download CV ↓"
-            >Unduh CV ↓</a
-          >
         </nav>
+        <div class="row">
+          <div id="languages" role="group" aria-label="Bahasa" hidden="">
+            <button
+              type="button"
+              lang="id"
+              aria-label="Bahasa Indonesia"
+              aria-pressed="true"
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              lang="en"
+              aria-label="English"
+              aria-pressed="false"
+            >
+              EN
+            </button>
+          </div>
+          <div class="desktop">
+            <a
+              class="btn"
+              href="assets/CV_Andika%20Firmansyah_125140053.pdf"
+              download=""
+              ><span data-en="Download CV">Unduh CV</span
+              ><!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-download"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 15V3"></path>
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <path d="m7 10 5 5 5-5"></path>
+              </svg>
+            </a>
+          </div>
+          <button
+            id="mobileToggle"
+            aria-label="Menu"
+            aria-controls="navMenu"
+            aria-expanded="false"
+          >
+            <!-- @license lucide-static v1.97.0 - ISC -->
+            <svg
+              class="lucide lucide-menu"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 5h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 19h16"></path>
+            </svg>
+            <!-- @license lucide-static v1.97.0 - ISC -->
+            <svg
+              class="lucide lucide-x"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
     <main>
-      <section tabindex="-1" id="profile" class="hero">
-        <div class="hero-copy">
-          <h1>Andika<br /><em>Firmansyah</em></h1>
-          <h2>Front-End Web Developer</h2>
-          <p
-            data-en="I build intuitive web interfaces with HTML, CSS, and JavaScript. I’m currently studying Informatics at ITERA."
-          >
-            Saya membangun antarmuka web yang intuitif dengan HTML, CSS, dan
-            JavaScript. Saat ini saya menempuh studi Teknik Informatika di
-            ITERA.
-          </p>
-          <div class="actions">
-            <a class="primary" href="#portofolio"
-              ><span data-en="View work">Lihat karya</span> <span>↘</span></a
-            ><a href="#contact" data-en="Contact me ↗">Hubungi saya ↗</a>
+      <section class="hero" id="profile" tabindex="-1">
+        <div class="hero-inner">
+          <div>
+            <code
+              ><svg viewBox="0 0 11 11" fill="currentColor" aria-hidden="true">
+                <path d="M5 0h1v3h2v2h3v1H8v2H6v3H5V8H3V6H0V5h3V3h2Z"></path>
+              </svg>
+              Lampung, Indonesia</code
+            >
+            <h1>Andika<br /><em>Firmansyah</em></h1>
+            <div class="role">Front-End Web Developer</div>
+            <p
+              data-en="I study Informatics at ITERA and design and build web interfaces that are easy to use."
+            >
+              Saya mahasiswa Teknik Informatika di ITERA yang merancang dan
+              membangun antarmuka web yang mudah digunakan.
+            </p>
+            <div class="row">
+              <a class="btn fill" href="#portofolio"
+                ><span data-en="View work">Lihat karya</span
+                ><!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-arrow-down"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14"></path>
+                  <path d="m19 12-7 7-7-7"></path>
+                </svg> </a
+              ><a class="btn" href="#contact"
+                ><span data-en="Contact me">Hubungi saya</span
+                ><!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-arrow-up-right"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="stage">
+            <img
+              src="images/andika-pixel.webp"
+              width="1536"
+              height="1024"
+              alt=""
+              fetchpriority="high"
+            /><button id="motion" type="button" hidden="">
+              <!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-pause"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="14" y="3" width="5" height="18" rx="1"></rect>
+                <rect x="5" y="3" width="5" height="18" rx="1"></rect>
+              </svg>
+              <!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-play"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
+                ></path>
+              </svg>
+            </button>
           </div>
         </div>
-        <figure class="workstation" aria-hidden="true">
-          <img
-            src="images/html-icon.webp"
-            alt=""
-            width="1536"
-            height="1024"
-            fetchpriority="high"
-          />
-        </figure>
-        <div class="hero-foot">
-          <span><b>⌖</b> Lampung, Indonesia</span
-          ><span>HTML &nbsp; / &nbsp; CSS &nbsp; / &nbsp; JavaScript</span
-          ><button id="motion" type="button">Jeda animasi</button>
-        </div>
       </section>
+      <section id="portofolio" tabindex="-1" class="section">
+        <h2>
+          <code aria-hidden="true">01</code
+          ><span data-en="Selected work">Karya pilihan</span>
+        </h2>
+        <article class="feature kf-project" id="proyek-kostflow">
+          <a href="kostflow/" class="kf-art"
+            ><img
+              src="kostflow/sampul.webp"
+              width="1440"
+              height="844"
+              alt="KostFlow"
+              loading="lazy"
+          /></a>
+          <div class="info">
+            <code style="color: var(--mint)" data-en="UI/UX + Web app"
+              >UI/UX + Aplikasi web</code
+            >
+            <h3>KostFlow</h3>
+            <p
+              data-en="How much can you spend today? KostFlow helps students budget for daily expenses while setting money aside for rent."
+            >
+              Berapa uang yang aman dipakai hari ini? KostFlow membantu anak kos
+              menghitung jatah harian sambil menyisihkan uang sewa.
+            </p>
+            <div class="tags">
+              <small>Figma</small><small>React</small><small>TypeScript</small>
+            </div>
+            <details class="project-notes">
+              <summary data-en="Behind the project">Di balik proyek</summary>
+              <dl class="case-study">
+                <dt data-en="My role">Peran saya</dt>
+                <dd
+                  data-en="I designed the transaction flow and interactive prototype, then built a working web app with local storage."
+                >
+                  Saya merancang alur transaksi dan prototipe interaktif, lalu
+                  membangun aplikasi web dengan penyimpanan lokal.
+                </dd>
+                <dt data-en="Design decision">Keputusan desain</dt>
+                <dd
+                  data-en="Show today’s allowance first and separate everyday spending from reserved funds."
+                >
+                  Menampilkan sisa jatah harian lebih dulu dan memisahkan
+                  belanja harian dari dana yang disisihkan.
+                </dd>
+              </dl>
+            </details>
+            <div class="row">
+              <a
+                class="btn fill"
+                href="https://kostflow.andikafirmansyah.web.id/?demo=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Live Demo<!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-arrow-up-right"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg> </a
+              ><a class="btn" href="kostflow/"
+                ><span data-en="Case study">Studi kasus</span
+                ><!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-book-open"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v16"></path>
+                  <path
+                    d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
+                  ></path>
+                </svg> </a
+              ><a
+                class="btn ghost"
+                href="https://github.com/andikafirmansyahh/KostFlow"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span data-en="Source code">Kode sumber</span
+                ><!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-code"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m16 18 6-6-6-6"></path>
+                  <path d="m8 6-6 6 6 6"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+        <div class="grid">
+          <article>
+            <div class="art">
+              <div class="planner">
+                ITERA Study Planner
+                <fieldset class="planner-demo" id="plannerDemo">
+                  <legend data-en="Try Study Planner">
+                    Coba Study Planner
+                  </legend>
 
-      <section id="portofolio" class="section">
-        <div class="section-header">
-          <h2 class="section-title" data-en="Selected work">Karya pilihan</h2>
-          <div class="section-line"></div>
-        </div>
+                  <label class="planner-task">
+                    <input type="checkbox" checked="" />
+                    <span data-en="Read the HTML module">Baca modul HTML</span>
+                  </label>
 
-        <div class="portfolio-grid">
-          <article class="project-card kf-project" id="proyek-kostflow">
-            <a href="kostflow/" class="kf-art"
-              ><img
-                width="1440"
-                height="844"
-                src="kostflow/sampul.webp"
-                alt="KostFlow — UI/UX"
-                loading="lazy"
-                decoding="async"
-            /></a>
-            <div class="project-info">
-              <span
-                class="project-category"
-                data-en="UI/UX case study · Responsive web"
-                >Studi kasus UI/UX · Web responsif</span
-              >
-              <h3 class="project-title">KostFlow</h3>
-              <p
-                class="project-desc"
-                data-en="Why does paying Rp300,000 in rent leave today’s allowance unchanged? Explore how I designed a budgeting app for students living away from home."
-              >
-                Kenapa membayar kos Rp300.000 tidak mengurangi jatah hari ini?
-                Telusuri cara saya merancang aplikasi keuangan untuk mahasiswa
-                kos.
-              </p>
-              <div class="project-tech">
-                <span>Figma</span><span>React</span><span>TypeScript</span>
-              </div>
-              <details class="project-notes">
-                <summary data-en="Behind the project">Di balik proyek</summary>
-                <dl class="case-study">
-                  <dt data-en="My role">Peran saya</dt>
-                  <dd
-                    data-en="I designed the transaction flow and interactive prototype, then built a working web app with local storage."
-                  >
-                    Saya merancang alur transaksi dan prototipe interaktif, lalu
-                    membangun aplikasi web dengan penyimpanan lokal.
-                  </dd>
-                  <dt data-en="Design decision">Keputusan desain</dt>
-                  <dd
-                    data-en="Show today’s allowance first and separate everyday spending from reserved funds."
-                  >
-                    Menampilkan sisa jatah harian lebih dulu dan memisahkan
-                    belanja harian dari dana yang disisihkan.
-                  </dd>
-                </dl>
-              </details>
-              <div class="project-links">
-                <a
-                  href="https://kostflow.andikafirmansyah.web.id/?demo=1"
-                  class="proj-btn primary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Live Demo ↗</a
-                >
-                <a
-                  href="kostflow/"
-                  class="proj-btn"
-                  data-en="Read case study ↗"
-                  >Baca studi kasus ↗</a
-                >
-                <a
-                  href="https://github.com/andikafirmansyahh/KostFlow"
-                  class="proj-btn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-en="Source Code ↗"
-                  >Kode sumber ↗</a
-                >
+                  <label class="planner-task">
+                    <input type="checkbox" />
+                    <span data-en="Practice CSS layouts"
+                      >Latihan layout CSS</span
+                    >
+                  </label>
+
+                  <label class="planner-task">
+                    <input type="checkbox" />
+                    <span data-en="Finish the JavaScript assignment"
+                      >Kerjakan tugas JavaScript</span
+                    >
+                  </label>
+
+                  <div class="planner-summary">
+                    <label for="plannerProgress" data-en="Study progress"
+                      >Progres belajar</label
+                    >
+                    <output id="plannerCount" aria-live="polite"
+                      >1/3 selesai</output
+                    >
+                  </div>
+
+                  <progress id="plannerProgress" value="1" max="3"></progress>
+                </fieldset>
               </div>
             </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-preview">
-              <div class="browser-header">
-                <span class="browser-title">ITERA Study Planner</span>
-              </div>
-              <fieldset class="planner-demo" id="plannerDemo">
-                <legend data-en="Try Study Planner">Coba Study Planner</legend>
-
-                <label class="planner-task">
-                  <input type="checkbox" checked />
-                  <span data-en="Read the HTML module">Baca modul HTML</span>
-                </label>
-
-                <label class="planner-task">
-                  <input type="checkbox" />
-                  <span data-en="Practice CSS layouts">Latihan layout CSS</span>
-                </label>
-
-                <label class="planner-task">
-                  <input type="checkbox" />
-                  <span data-en="Finish the JavaScript assignment"
-                    >Kerjakan tugas JavaScript</span
-                  >
-                </label>
-
-                <div class="planner-summary">
-                  <label for="plannerProgress" data-en="Study progress"
-                    >Progres belajar</label
-                  >
-                  <output id="plannerCount" aria-live="polite"
-                    >1/3 selesai</output
-                  >
-                </div>
-
-                <progress id="plannerProgress" value="1" max="3"></progress>
-              </fieldset>
-            </div>
-            <div class="project-info">
-              <span class="project-category" data-en="Web app"
-                >Aplikasi web</span
-              >
-              <h3 class="project-title">ITERA Interactive Study Planner</h3>
+            <div class="info">
+              <code data-en="Web app">Aplikasi web</code>
+              <h3>ITERA Interactive Study Planner</h3>
               <p
-                class="project-desc"
-                data-en="A student task planner with a progress bar, priority levels, and local storage."
+                data-en="Plan study sessions, track deadlines and check daily progress in one place."
               >
-                Aplikasi manajemen tugas dan jadwal belajar mahasiswa dengan
-                indikator progres visual, pengaturan prioritas, dan integrasi
-                localStorage.
+                Susun jadwal belajar, pantau tenggat tugas, dan lihat progres
+                harian dalam satu halaman.
               </p>
-              <div class="project-tech">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-                <span>localStorage API</span>
+              <div class="tags">
+                <small>HTML</small><small>CSS</small><small>JavaScript</small>
               </div>
               <details class="project-notes">
                 <summary data-en="Behind the project">Di balik proyek</summary>
@@ -295,54 +467,123 @@
                   </dd>
                 </dl>
               </details>
-              <div class="project-links">
+              <div class="row">
                 <a
-                  href="https://github.com/andikafirmansyahh/Study-planner"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="proj-btn"
-                  data-en="Source code ↗"
-                >
-                  Kode sumber ↗
-                </a>
-
-                <a
+                  class="btn fill"
                   href="https://study-planner-eight-woad-13.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="proj-btn primary"
-                  data-en="Open app ↗"
-                >
-                  Buka aplikasi ↗
+                  >Live Demo<!-- @license lucide-static v1.97.0 - ISC -->
+                  <svg
+                    class="lucide lucide-arrow-up-right"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10"></path>
+                    <path d="M7 17 17 7"></path>
+                  </svg> </a
+                ><a
+                  class="btn"
+                  href="https://github.com/andikafirmansyahh/Study-planner"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span data-en="Source code">Kode sumber</span
+                  ><!-- @license lucide-static v1.97.0 - ISC -->
+                  <svg
+                    class="lucide lucide-code"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m16 18 6-6-6-6"></path>
+                    <path d="m8 6-6 6 6 6"></path>
+                  </svg>
                 </a>
               </div>
             </div>
           </article>
-
-          <article class="project-card project-coming-soon">
-            <div class="qr-art" aria-hidden="true">
-              <b></b><b></b><b></b><b></b>
+          <article>
+            <div class="art qr">
+              <div>
+                <!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-qr-code"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="5" height="5" x="3" y="3" rx="1"></rect>
+                  <rect width="5" height="5" x="16" y="3" rx="1"></rect>
+                  <rect width="5" height="5" x="3" y="16" rx="1"></rect>
+                  <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+                  <path d="M21 21v.01"></path>
+                  <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+                  <path d="M3 12h.01"></path>
+                  <path d="M12 3h.01"></path>
+                  <path d="M12 16v.01"></path>
+                  <path d="M16 12h1"></path>
+                  <path d="M21 12v.01"></path>
+                  <path d="M12 21v-1"></path>
+                </svg>
+                QR CODE<br />GENERATOR
+              </div>
             </div>
-            <div class="project-info">
-              <span class="project-category" data-en="In development">
-                Dalam Pengembangan
-              </span>
-              <h3 class="project-title">QR Code Generator</h3>
-              <p
-                class="project-desc"
-                data-en="A tool for turning text or links into QR codes, with a live preview and ad-free PNG downloads."
+            <div class="info">
+              <code style="color: #f6c979" data-en="In development"
+                >Dalam pengembangan</code
               >
-                Aplikasi pembuat kode QR instan dari URL atau teks secara
-                real-time dilengkapi fitur pengunduhan gambar PNG tanpa gangguan
-                iklan.
+              <h3>QR Code Generator</h3>
+              <p
+                data-en="Turn text or a link into a QR code with a live preview and image download."
+              >
+                Ubah teks atau tautan menjadi kode QR dengan pratinjau langsung
+                dan unduhan gambar.
               </p>
-              <div class="project-tech">
-                <span>React</span>
-                <span>CSS</span>
-                <span>QRCode.js</span>
+              <div class="tags">
+                <small>React</small><small>CSS</small><small>QRCode.js</small>
               </div>
               <details class="project-notes">
-                <summary data-en="Project roadmap">Rencana proyek</summary>
+                <summary class="btn">
+                  <span data-en="Project roadmap">Rencana proyek</span
+                  ><!-- @license lucide-static v1.97.0 - ISC -->
+                  <svg
+                    class="lucide lucide-chevron-down"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </summary>
                 <dl class="case-study">
                   <dt data-en="Goal">Tujuan</dt>
                   <dd
@@ -372,183 +613,224 @@
           </article>
         </div>
       </section>
-
-      <section id="about" class="section">
-        <div class="section-header">
-          <h2 class="section-title" data-en="About me">Tentang saya</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-text">
+      <section id="about" tabindex="-1" class="section">
+        <h2>
+          <code aria-hidden="true">02</code
+          ><span data-en="About me">Tentang saya</span>
+        </h2>
+        <div class="grid about">
+          <div>
+            <h3>
+              <span data-en="I like making complex things"
+                >Saya suka membuat hal rumit</span
+              >
+              <em><span data-en="feel simple.">terasa sederhana.</span></em>
+            </h3>
             <p
-              class="lead-text"
-              data-en="I focus on building interactive websites that are easy to use."
+              data-en="My interest in web development began with curiosity about how interfaces work."
             >
-              Saya berfokus membangun pengalaman visual web yang interaktif dan
-              nyaman digunakan.
+              Ketertarikan saya pada pengembangan web berawal dari rasa
+              penasaran tentang cara kerja sebuah antarmuka.
             </p>
-            <p>
-              <span data-en="I’m studying at"
-                >Saat ini saya sedang menempuh pendidikan di</span
-              >
-              <strong>Institut Teknologi Sumatera (ITERA)</strong>
-              <span data-en="in the field of">jurusan</span>
-              <strong data-en="Informatics">Teknik Informatika</strong
-              ><span
-                data-en=". As I learn modern web development, I pay particular attention to readable code, accessibility, and performance."
-                >. Saya sedang belajar mendalami pengembangan aplikasi web
-                modern, dengan perhatian khusus pada keterbacaan kode,
-                aksesibilitas, serta performa aplikasi.</span
-              >
-            </p>
-            <p>
-              <span data-en="I enjoy learning new tools for"
-                >Saya selalu bersemangat mempelajari teknologi baru di
-                dunia</span
-              >
-              <em data-en="front-end development">Front-End Development</em
-              ><span
-                data-en=", exploring component architecture, and working with others to solve problems."
-                >, mengeksplorasi arsitektur komponen, serta berkolaborasi dalam
-                tim untuk menyelesaikan masalah secara kreatif.</span
-              >
+            <p
+              data-en="At ITERA, I learn to turn user needs into responsive designs and build them with maintainable code."
+            >
+              Di ITERA, saya belajar menerjemahkan kebutuhan pengguna menjadi
+              desain responsif, lalu membangunnya dengan kode yang mudah
+              dirawat.
             </p>
           </div>
-
-          <div class="about-card-container">
-            <div class="about-highlight-card">
-              <h3 class="card-title" data-en="At a glance">Sekilas</h3>
-
-              <div class="info-list">
-                <div class="info-item">
-                  <div>
-                    <span class="info-label" data-en="Education"
-                      >Pendidikan</span
-                    >
-                    <span class="info-value"
-                      >Institut Teknologi Sumatera (ITERA)</span
-                    >
-                  </div>
-                </div>
-
-                <div class="info-item">
-                  <div>
-                    <span class="info-label" data-en="Location">Lokasi</span>
-                    <span class="info-value">Lampung, Indonesia</span>
-                  </div>
-                </div>
-
-                <div class="info-item">
-                  <div>
-                    <span class="info-label" data-en="Main focus"
-                      >Fokus Utama</span
-                    >
-                    <span class="info-value status-active"
-                      >Front-End Dev &amp; Responsive UI</span
-                    >
-                  </div>
-                </div>
-              </div>
+          <div class="panel">
+            <h4 data-en="At a glance">Sekilas</h4>
+            <div class="line">
+              <!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-map-pin"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                ></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span data-en="Location">Lokasi</span>Lampung, Indonesia
+            </div>
+            <div class="line">
+              <!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-graduation-cap"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+                ></path>
+                <path d="M22 10v6"></path>
+                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+              </svg>
+              <span data-en="Education">Pendidikan</span
+              ><b data-en="Informatics, ITERA">Teknik Informatika, ITERA</b>
+            </div>
+            <div class="line">
+              <!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-monitor"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                <line x1="8" x2="16" y1="21" y2="21"></line>
+                <line x1="12" x2="12" y1="17" y2="21"></line>
+              </svg>
+              <span data-en="Focus">Fokus</span>Front-End &amp; UI/UX
+            </div>
+            <div class="mobile" style="margin-top: 20px">
+              <a
+                class="btn"
+                href="assets/CV_Andika%20Firmansyah_125140053.pdf"
+                download=""
+                ><span data-en="Download CV">Unduh CV</span
+                ><!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-download"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 15V3"></path>
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <path d="m7 10 5 5 5-5"></path>
+                </svg>
+              </a>
             </div>
           </div>
         </div>
       </section>
-
-      <section id="education" class="section">
-        <div class="section-header">
-          <h2 class="section-title" data-en="Education">Pendidikan</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="education-container">
-          <div class="edu-card">
-            <div class="edu-content">
-              <div class="edu-header">
+      <section id="experience" tabindex="-1" class="section">
+        <h2>
+          <code aria-hidden="true">03</code
+          ><span data-en="My journey">Perjalanan</span>
+        </h2>
+        <div class="timeline">
+          <div id="education">
+            <h4 class="line">
+              <!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-graduation-cap"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+                ></path>
+                <path d="M22 10v6"></path>
+                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg
+              ><span data-en="Education">Pendidikan</span>
+            </h4>
+            <div class="step">
+              <code data-en="2025 — Present">2025 — Sekarang</code>
+              <h4 data-en="Bachelor’s in Informatics">S1 Teknik Informatika</h4>
+              <p>Institut Teknologi Sumatera</p>
+            </div>
+            <div class="step">
+              <code>2022 — 2025</code>
+              <h4>SMAN 1 Kotagajah</h4>
+              <p>Lampung Tengah</p>
+            </div>
+          </div>
+          <div>
+            <h4 class="line">
+              <!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-users"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1"></path>
+                <path d="M22 16v-1a3 3 0 0 0-3-3h-4"></path>
+                <circle cx="16" cy="5" r="3"></circle>
+                <circle cx="8" cy="11" r="3"></circle></svg
+              ><span data-en="Experience &amp; events"
+                >Pengalaman &amp; kepanitiaan</span
+              >
+            </h4>
+            <details class="exp-details">
+              <summary class="event">
                 <div>
-                  <h3
-                    class="edu-degree"
-                    data-en="Bachelor’s degree in Informatics"
+                  <strong class="exp-summary-role" data-en="Event Chair"
+                    >Ketua Pelaksana</strong
+                  ><span
+                    class="exp-summary-org"
+                    data-en="High school interclass activities"
+                    >Class Meeting SMA</span
                   >
-                    S1 Teknik Informatika
-                  </h3>
-                  <h4 class="edu-institution">
-                    Institut Teknologi Sumatera (ITERA)
-                  </h4>
                 </div>
-                <span class="edu-badge" data-en="2025 — Present">
-                  2025 — Sekarang</span
-                >
-              </div>
-              <p
-                class="edu-desc"
-                data-en="My coursework covers software engineering, web development, data structures, and computer architecture. I also participate in web projects and academic activities on campus."
-              >
-                Fokus mendalami Software Engineering, Web Development, Struktur
-                Data, serta Arsitektur Komputer. Aktif berpartisipasi dalam
-                proyek pengembangan web dan kegiatan akademik kampus.
-              </p>
-              <ul class="edu-highlights">
-                <li
-                  data-en="Focus on front-end development and responsive design"
-                >
-                  Fokus pada Front-End Web Development &amp; Responsive Design
-                </li>
-                <li
-                  data-en="Building projects with HTML, CSS, JavaScript, and modern frameworks"
-                >
-                  Mengembangkan proyek berbasis HTML, CSS, JavaScript, dan
-                  Framework modern
-                </li>
-              </ul>
-            </div>
-          </div>
 
-          <div class="edu-card">
-            <div class="edu-content">
-              <div class="edu-header">
-                <div>
-                  <h3 class="edu-degree">SMAN 1 Kotagajah</h3>
-                  <h4 class="edu-institution" data-en="Senior high school">
-                    SMA / Sekolah Menengah Atas
-                  </h4>
-                </div>
-                <span class="edu-badge"> 2022 — 2025</span>
-              </div>
-              <p
-                class="edu-desc"
-                data-en="I studied mathematics and natural sciences, developing skills in logical reasoning, data analysis, and problem-solving."
-              >
-                Lulus dengan fokus pada Matematika dan Ilmu Pengetahuan Alam,
-                membangun fondasi pemikiran logis, analisis data, dan pemecahan
-                masalah.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="section">
-        <div class="section-header">
-          <h2 class="section-title" data-en="Experience &amp; events">
-            Pengalaman &amp; Kepanitiaan
-          </h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="experience-timeline">
-          <div class="exp-item">
-            <details class="exp-details" open>
-              <summary>
-                <strong class="exp-summary-role" data-en="Event Chair"
-                  >Ketua Pelaksana</strong
-                >
-                <span
-                  class="exp-summary-org"
-                  data-en="High school interclass activities"
-                  >Class Meeting SMA</span
-                >
                 <span class="exp-date" data-en="May 2024">Mei 2024</span>
+                <!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-chevron-down"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
               </summary>
               <p
                 class="exp-desc"
@@ -565,22 +847,37 @@
                 <span data-en="Coordination">Koordinasi</span>
               </div>
             </details>
-          </div>
-
-          <div class="exp-item">
             <details class="exp-details">
-              <summary>
-                <strong class="exp-summary-role" data-en="Informatics BPA"
-                  >BPA Teknik Informatika</strong
-                >
-                <span
-                  class="exp-summary-org"
-                  data-en="Informatics Class of 2025 — ITERA"
-                  >Teknik Informatika 2025 — ITERA</span
-                >
+              <summary class="event">
+                <div>
+                  <strong class="exp-summary-role" data-en="Informatics BPA"
+                    >BPA Teknik Informatika</strong
+                  ><span
+                    class="exp-summary-org"
+                    data-en="Informatics Class of 2025 — ITERA"
+                    >Teknik Informatika 2025 — ITERA</span
+                  >
+                </div>
+
                 <span class="exp-date" data-en="2025 — Present"
                   >2025 — Sekarang</span
                 >
+                <!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-chevron-down"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
               </summary>
               <p
                 class="exp-desc"
@@ -596,20 +893,35 @@
                 <span>Problem Solving</span>
               </div>
             </details>
-          </div>
-
-          <div class="exp-item">
             <details class="exp-details">
-              <summary>
-                <strong class="exp-summary-role" data-en="Event Team Member"
-                  >Staf Divisi Acara</strong
-                >
-                <span
-                  class="exp-summary-org"
-                  data-en="Riuh Wisuda HME × HMIF, July edition"
-                  >Riuh Wisuda HME x HMIF Periode Juli</span
-                >
+              <summary class="event">
+                <div>
+                  <strong class="exp-summary-role" data-en="Event Team Member"
+                    >Staf Divisi Acara</strong
+                  ><span
+                    class="exp-summary-org"
+                    data-en="Riuh Wisuda HME × HMIF, July edition"
+                    >Riuh Wisuda HME x HMIF Periode Juli</span
+                  >
+                </div>
+
                 <span class="exp-date" data-en="July 2026">Juli 2026</span>
+                <!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-chevron-down"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
               </summary>
               <p
                 class="exp-desc"
@@ -625,22 +937,37 @@
                 <span data-en="Coordination">Koordinasi</span>
               </div>
             </details>
-          </div>
-
-          <div class="exp-item">
             <details class="exp-details">
-              <summary>
-                <strong
-                  class="exp-summary-role"
-                  data-en="Operations Team Member"
-                  >Staf Divisi Operasional</strong
-                >
-                <span
-                  class="exp-summary-org"
-                  data-en="First gathering for the Class of 2026"
-                  >First Meet Maba Angkatan 2026</span
-                >
+              <summary class="event">
+                <div>
+                  <strong
+                    class="exp-summary-role"
+                    data-en="Operations Team Member"
+                    >Staf Divisi Operasional</strong
+                  ><span
+                    class="exp-summary-org"
+                    data-en="First gathering for the Class of 2026"
+                    >First Meet Maba Angkatan 2026</span
+                  >
+                </div>
+
                 <span class="exp-date" data-en="August 2026">Agustus 2026</span>
+                <!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-chevron-down"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
               </summary>
               <p
                 class="exp-desc"
@@ -657,18 +984,35 @@
                 <span data-en="Inventory management">Manajemen Inventaris</span>
               </div>
             </details>
-          </div>
-
-          <div class="exp-item">
             <details class="exp-details">
-              <summary>
-                <strong class="exp-summary-role" data-en="Timekeeping Team Lead"
-                  >Kepala Sub-Divisi Time Keeper</strong
-                >
-                <span class="exp-summary-org"
-                  >Informatics Goes To TPB (IGTTPB)</span
-                >
+              <summary class="event">
+                <div>
+                  <strong
+                    class="exp-summary-role"
+                    data-en="Timekeeping Team Lead"
+                    >Kepala Sub-Divisi Time Keeper</strong
+                  ><span class="exp-summary-org"
+                    >Informatics Goes To TPB (IGTTPB)</span
+                  >
+                </div>
+
                 <span class="exp-date">November 2026</span>
+                <!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-chevron-down"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
               </summary>
               <p
                 class="exp-desc"
@@ -687,95 +1031,185 @@
           </div>
         </div>
       </section>
-
-      <section id="skills" class="section">
-        <div class="section-header">
-          <h2 class="section-title" data-en="Tools &amp; technologies">
-            Teknologi &amp; alat
-          </h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="skills-wrapper">
-          <div class="skill-box">
-            <h3 class="skill-box-title" data-en="Core technologies">
-              Teknologi Utama
-            </h3>
-            <div class="skill-tags">
-              <span class="skill-tag"> HTML</span>
-              <span class="skill-tag"> CSS</span>
-              <span class="skill-tag"> JavaScript</span>
-              <span class="skill-tag"> Git &amp; GitHub</span>
-              <span class="skill-tag"> VS Code</span>
+      <section id="skills" tabindex="-1" class="section">
+        <h2>
+          <code aria-hidden="true">04</code
+          ><span data-en="Tools &amp; technologies">Teknologi &amp; alat</span>
+        </h2>
+        <div class="grid">
+          <div class="panel">
+            <h4 data-en="Core technologies">Teknologi utama</h4>
+            <div class="tech">
+              <small
+                ><i style="color: #ff9f7a" aria-hidden="true">&lt;/&gt;</i
+                >HTML</small
+              ><small
+                ><i style="color: #83caff" aria-hidden="true">#</i>CSS</small
+              ><small
+                ><i style="color: #fbe185" aria-hidden="true">JS</i
+                >JavaScript</small
+              ><small
+                ><i style="color: #e5c8ff" aria-hidden="true">◇</i>Git &amp;
+                GitHub</small
+              ><small
+                ><i style="color: #84f0cf" aria-hidden="true">❯</i>VS
+                Code</small
+              >
             </div>
           </div>
-
-          <div class="skill-box exploring">
-            <h3 class="skill-box-title" data-en="Currently learning">
-              Sedang Dipelajari
-            </h3>
-            <div class="skill-tags">
-              <span class="skill-tag"> React.js</span>
-              <span class="skill-tag"> Tailwind CSS</span>
-              <span class="skill-tag"> Figma</span>
+          <div class="panel">
+            <h4 data-en="Currently learning">Sedang dipelajari</h4>
+            <div class="tech">
+              <small
+                ><i style="color: #ff9f7a" aria-hidden="true">⚛</i>React</small
+              ><small
+                ><i style="color: #83caff" aria-hidden="true">≈</i>Tailwind
+                CSS</small
+              ><small
+                ><i style="color: #fbe185" aria-hidden="true">F</i>Figma</small
+              >
             </div>
           </div>
         </div>
       </section>
-
-      <section id="contact" class="section">
-        <div class="section-header">
-          <h2 class="section-title" data-en="Contact">Kontak</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-info">
-            <h3 data-en="Let’s work together!">
-              Mari Berdiskusi &amp; Kolaborasi!
+      <section id="contact" tabindex="-1" class="section">
+        <h2>
+          <code aria-hidden="true">05</code
+          ><span data-en="Contact">Kontak</span>
+        </h2>
+        <div class="grid contact">
+          <div>
+            <h3>
+              <span data-en="Let’s work">Mari bekerja</span>
+              <em><span data-en="together.">bersama.</span></em>
             </h3>
             <p
-              data-en="Have a web project, an internship or job opportunity, or a question about front-end development? I’d love to hear from you."
+              data-en="Have a project idea, an internship opportunity or a question about my work? Get in touch."
             >
-              Apakah Anda memiliki proyek web, tawaran magang/kerja, atau
-              sekadar ingin berdiskusi seputar dunia Front-End Development?
-              Jangan ragu untuk menghubungi saya!
+              Punya ide proyek, kesempatan magang, atau pertanyaan seputar karya
+              saya? Silakan hubungi saya.
             </p>
-
-            <div class="contact-cards">
-              <a href="mailto:firmansyahandika181@gmail.com" class="c-card">
-                <div>
-                  <span class="c-label">Email</span>
-                  <span class="c-val">firmansyahandika181@gmail.com</span>
-                </div>
-              </a>
-
-              <a
-                href="https://wa.me/6281312322948"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="c-card"
+            <a class="social" href="mailto:firmansyahandika181@gmail.com"
+              ><!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-mail"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-                <div>
-                  <span class="c-label">WhatsApp</span>
-                  <span class="c-val">+62 813-1232-2948</span>
-                </div>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/andikafirmansyahh"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="c-card"
+                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              </svg>
+              firmansyahandika181@gmail.com<!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-                <div>
-                  <span class="c-label">LinkedIn</span>
-                  <span class="c-val">Andika Firmansyah</span>
-                </div>
-              </a>
-            </div>
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg> </a
+            ><a
+              class="social"
+              href="https://wa.me/6281312322948"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-message-circle"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                ></path>
+              </svg>
+              +62 813 1232 2948<!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg> </a
+            ><a
+              class="social"
+              href="https://www.linkedin.com/in/andikafirmansyahh"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-link"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"
+                ></path>
+                <path
+                  d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"
+                ></path>
+                <path d="m9 15 6-6"></path>
+              </svg>
+              LinkedIn · Andika Firmansyah<!-- @license lucide-static v1.97.0 - ISC -->
+              <svg
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
           </div>
-
           <div class="contact-form-wrapper">
             <form
               id="contactForm"
@@ -784,7 +1218,7 @@
               class="contact-form"
             >
               <div class="form-group">
-                <label for="name" data-en="Full name">Nama Lengkap</label>
+                <label for="name" data-en="Full name">Nama lengkap</label>
                 <input
                   type="text"
                   id="name"
@@ -792,8 +1226,8 @@
                   autocomplete="name"
                   maxlength="100"
                   data-placeholder="Enter your name"
-                  placeholder="Masukkan nama Anda"
-                  required
+                  placeholder="Nama kamu"
+                  required=""
                 />
               </div>
               <div class="form-group">
@@ -806,7 +1240,7 @@
                   maxlength="254"
                   data-placeholder="name@example.com"
                   placeholder="nama@email.com"
-                  required
+                  required=""
                 />
               </div>
               <div class="form-group">
@@ -817,13 +1251,32 @@
                   maxlength="5000"
                   rows="4"
                   data-placeholder="Tell me about your project or opportunity…"
-                  placeholder="Tuliskan pesan atau penawaran Anda di sini..."
-                  required
+                  placeholder="Ceritakan idemu di sini…"
+                  required=""
                 ></textarea>
               </div>
               <p id="formStatus" role="status"></p>
-              <button type="submit" id="submitBtn" class="btn-submit">
-                Kirim Pesan
+              <button type="submit" id="submitBtn" class="btn fill">
+                <span>Kirim pesan</span
+                ><!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-send"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"
+                  />
+                  <path d="M20.7 3.3 9.34 14.66" />
+                </svg>
               </button>
             </form>
 
@@ -831,7 +1284,7 @@
               aria-live="polite"
               id="contactSuccess"
               class="contact-success-card"
-              hidden
+              hidden=""
             >
               <h3 data-en="Message sent!">Pesan Terkirim!</h3>
               <p
@@ -843,7 +1296,7 @@
               <button
                 type="button"
                 id="resetFormBtn"
-                class="btn-submit secondary"
+                class="btn"
                 data-en="Send another message"
               >
                 Kirim Pesan Lain
@@ -854,26 +1307,40 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-container">
-        <p>
-          <span data-en="Designed &amp; developed by"
-            >Dirancang dan dikembangkan oleh</span
+    <footer>
+      <div>
+        <div class="row">
+          <div class="logo">AF.</div>
+          © 2026 Andika Firmansyah
+        </div>
+        <a class="row" href="#profile"
+          ><span data-en="Back to top">Ke atas </span
+          ><!-- @license lucide-static v1.97.0 - ISC -->
+          <svg
+            class="lucide lucide-arrow-up"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-          <strong>Andika Firmansyah</strong> &copy; 2026
-        </p>
-        <p class="footer-sub" data-en="Built with HTML, CSS, and JavaScript">
-          Dibuat dengan HTML, CSS, &amp; JavaScript
-        </p>
+            <path d="m5 12 7-7 7 7"></path>
+            <path d="M12 19V5"></path>
+          </svg>
+        </a>
       </div>
     </footer>
-
     <a
       id="backTop"
       href="#profile"
       aria-label="Kembali ke atas"
       title="Kembali ke atas"
-      hidden
+      hidden=""
     >
       <svg
         aria-hidden="true"
@@ -884,7 +1351,7 @@
       >
         <path
           d="M2 1h18v2H2zM9 5h4v3h3v3h3v3h-4v-2h-2v9H9v-9H7v2H3v-3h3V8h3z"
-        />
+        ></path>
       </svg>
     </a>
     <script src="script.js"></script>
