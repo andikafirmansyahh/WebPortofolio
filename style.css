@@ -1183,6 +1183,14 @@ textarea {
 }
 .kf-project .project-links {
   margin-top: 18px;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.kf-project .proj-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
 }
 @media (max-width: 880px) {
   .kf-project {
