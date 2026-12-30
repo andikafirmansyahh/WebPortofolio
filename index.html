@@ -1,538 +1,819 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Andika Firmansyah | Front-End Web Developer</title>
+    <meta
+      name="description"
+      content="Proyek, pengalaman, dan kontak Andika Firmansyah, mahasiswa Teknik Informatika ITERA dan Front-End Web Developer di Lampung."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Andika Firmansyah | Portofolio" />
+    <meta
+      property="og:description"
+      content="Pengembangan antarmuka web dari Lampung, Indonesia."
+    />
+    <meta property="og:url" content="https://www.andikafirmansyah.web.id/" />
+    <meta
+      property="og:image"
+      content="https://www.andikafirmansyah.web.id/images/preview-portofolio.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Andika Firmansyah — Front-End Web Developer dengan ikon kode piksel ungu dan mint."
+    />
+    <link rel="icon" href="images/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="canonical" href="https://www.andikafirmansyah.web.id/" />
+    <meta name="theme-color" content="#100c18" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Andika Firmansyah",
+        "url": "https://www.andikafirmansyah.web.id/",
+        "jobTitle": "Front-End Web Developer",
+        "sameAs": [
+          "https://github.com/andikafirmansyahh",
+          "https://www.linkedin.com/in/andikafirmansyahh"
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Andika Firmansyah | Portfolio</title>
-  <meta name="description"
-    content="Proyek, pengalaman, dan kontak Andika Firmansyah, mahasiswa Teknik Informatika ITERA dan Front End Web Developer di Lampung.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Andika Firmansyah | Portofolio">
-  <meta property="og:description" content="Pengembangan antarmuka web dari Lampung, Indonesia.">
-  <meta property="og:url" content="https://andikafirmansyah.web.id/">
-  <meta property="og:image" content="https://andikafirmansyah.web.id/images/preview-portofolio.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt"
-    content="Andika Firmansyah — Front End Web Developer dengan ikon kode piksel ungu dan mint.">
-  <link rel="icon" href="images/icon.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-  <a class="skip" href="#portofolio">Langsung ke karya</a>
-  <div class="pixel-sky" aria-hidden="true">
-    <div class="stars-far"></div>
-    <div class="stars-near"></div>
-  </div>
-  <header class="navbar">
-    <div class="nav-container">
-      <a href="#profile" class="logo" aria-label="Andika Firmansyah, beranda"><span class="monogram">af.</span> Andika
-        Firmansyah</a>
-      <button id="mobileToggle" aria-controls="navMenu" aria-expanded="false">Menu</button>
-      <nav id="navMenu" aria-label="Navigasi utama">
-        <a class="nav-link" href="#portofolio">Karya</a><a class="nav-link" href="#about">Tentang</a><a class="nav-link"
-          href="#experience">Pengalaman</a><a class="nav-link" href="#contact">Kontak</a>
-        <a class="cv" href="assets/CV_Andika Firmansyah_125140053.pdf" download>Unduh CV ↓</a>
-      </nav>
+  <body>
+    <a class="skip" href="#portofolio" data-en="Skip to projects"
+      >Langsung ke karya</a
+    >
+    <div class="pixel-sky" aria-hidden="true">
+      <div class="stars-far"></div>
+      <div class="stars-near"></div>
     </div>
-  </header>
-  <main>
-    <section id="profile" class="hero">
-      <div class="hero-copy">
-        <h1>Andika<br><em>Firmansyah</em></h1>
-        <h2>Front End Web Developer</h2>
-        <p>Saya membangun antarmuka web yang intuitif dengan HTML, CSS, dan JavaScript. Saat ini saya menempuh studi
-          Teknik Informatika di ITERA.</p>
-        <div class="actions"><a class="primary" href="#portofolio">Lihat karya <span>↘</span></a><a
-            href="#contact">Hubungi saya ↗</a></div>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="#profile" class="logo" aria-label="Andika Firmansyah, beranda"
+          ><span class="monogram">af.</span> Andika Firmansyah</a
+        >
+        <div id="languages" role="group" aria-label="Bahasa" hidden>
+          <button
+            type="button"
+            lang="id"
+            aria-label="Bahasa Indonesia"
+            aria-pressed="true"
+          >
+            ID
+          </button>
+          <button
+            type="button"
+            lang="en"
+            aria-label="English"
+            aria-pressed="false"
+          >
+            EN
+          </button>
+        </div>
+        <button id="mobileToggle" aria-controls="navMenu" aria-expanded="false">
+          Menu
+        </button>
+        <nav id="navMenu" aria-label="Navigasi utama">
+          <a class="nav-link" href="#portofolio" data-en="Work">Karya</a
+          ><a class="nav-link" href="#about" data-en="About">Tentang</a
+          ><a class="nav-link" href="#experience" data-en="Experience"
+            >Pengalaman</a
+          ><a class="nav-link" href="#contact" data-en="Contact">Kontak</a>
+          <a
+            class="cv"
+            href="assets/CV_Andika%20Firmansyah_125140053.pdf"
+            download
+            data-en="Download CV ↓"
+            >Unduh CV ↓</a
+          >
+        </nav>
       </div>
-      <figure class="workstation" aria-hidden="true"><img src="images/html-icon.png" alt="Icon HTML" width="276"
-          height="222"></figure>
-      <div class="hero-foot"><span><b>⌖</b> Lampung, Indonesia</span><span>HTML &nbsp; / &nbsp; CSS &nbsp; / &nbsp;
-          JavaScript</span><button id="motion" type="button">Jeda animasi</button></div>
-    </section>
-
-
-    <section id="portofolio" class="section">
-      <div class="section-header">
-        <h2 class="section-title">Karya pilihan</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="portfolio-grid">
-        <article class="project-card">
-          <div class="project-preview">
-            <div class="browser-header">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-              <span class="browser-title">ITERA Study Planner</span>
-            </div>
-            <fieldset class="planner-demo" id="plannerDemo">
-              <legend>Coba Study Planner</legend>
-
-              <label class="planner-task">
-                <input type="checkbox" checked>
-                <span>Baca modul HTML</span>
-              </label>
-
-              <label class="planner-task">
-                <input type="checkbox">
-                <span>Latihan layout CSS</span>
-              </label>
-
-              <label class="planner-task">
-                <input type="checkbox">
-                <span>Kerjakan tugas JavaScript</span>
-              </label>
-
-              <div class="planner-summary">
-                <label for="plannerProgress">Progres belajar</label>
-                <output id="plannerCount" aria-live="polite">1/3 selesai</output>
-              </div>
-
-              <progress id="plannerProgress" value="1" max="3"></progress>
-            </fieldset>
+    </header>
+    <main>
+      <section tabindex="-1" id="profile" class="hero">
+        <div class="hero-copy">
+          <h1>Andika<br /><em>Firmansyah</em></h1>
+          <h2>Front-End Web Developer</h2>
+          <p
+            data-en="I build intuitive web interfaces with HTML, CSS, and JavaScript. I’m currently studying Informatics at ITERA."
+          >
+            Saya membangun antarmuka web yang intuitif dengan HTML, CSS, dan
+            JavaScript. Saat ini saya menempuh studi Teknik Informatika di
+            ITERA.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#portofolio"
+              ><span data-en="View work">Lihat karya</span> <span>↘</span></a
+            ><a href="#contact" data-en="Contact me ↗">Hubungi saya ↗</a>
           </div>
-          <div class="project-info">
-            <span class="project-category">Aplikasi web</span>
-            <h3 class="project-title">ITERA Interactive Study Planner</h3>
-            <p class="project-desc">
-              Aplikasi manajemen tugas dan jadwal belajar mahasiswa dengan indikator progres visual, penyaringan
-              prioritas,
-              dan
-              integrasi LocalStorage.
-            </p>
-            <div class="project-tech">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-              <span>LocalStorage API</span>
+        </div>
+        <figure class="workstation" aria-hidden="true">
+          <img
+            src="images/html-icon.webp"
+            alt=""
+            width="1536"
+            height="1024"
+            fetchpriority="high"
+          />
+        </figure>
+        <div class="hero-foot">
+          <span><b>⌖</b> Lampung, Indonesia</span
+          ><span>HTML &nbsp; / &nbsp; CSS &nbsp; / &nbsp; JavaScript</span
+          ><button id="motion" type="button">Jeda animasi</button>
+        </div>
+      </section>
+
+      <section id="portofolio" class="section">
+        <div class="section-header">
+          <h2 class="section-title" data-en="Selected work">Karya pilihan</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="project-card">
+            <div class="project-preview">
+              <div class="browser-header">
+                <span class="browser-title">ITERA Study Planner</span>
+              </div>
+              <fieldset class="planner-demo" id="plannerDemo">
+                <legend data-en="Try Study Planner">Coba Study Planner</legend>
+
+                <label class="planner-task">
+                  <input type="checkbox" checked />
+                  <span data-en="Read the HTML module">Baca modul HTML</span>
+                </label>
+
+                <label class="planner-task">
+                  <input type="checkbox" />
+                  <span data-en="Practice CSS layouts">Latihan layout CSS</span>
+                </label>
+
+                <label class="planner-task">
+                  <input type="checkbox" />
+                  <span data-en="Finish the JavaScript assignment"
+                    >Kerjakan tugas JavaScript</span
+                  >
+                </label>
+
+                <div class="planner-summary">
+                  <label for="plannerProgress" data-en="Study progress"
+                    >Progres belajar</label
+                  >
+                  <output id="plannerCount" aria-live="polite"
+                    >1/3 selesai</output
+                  >
+                </div>
+
+                <progress id="plannerProgress" value="1" max="3"></progress>
+              </fieldset>
             </div>
-            <details class="project-notes">
-              <summary>Di balik proyek</summary>
-              <p>
-                Study Planner menyimpan tugas di browser menggunakan localStorage.
-                Daftar tugas tetap tersedia saat halaman dibuka kembali di browser
-                yang sama. Kalau pengguna berganti perangkat, tugasnya belum ikut
-                tersinkron.
+            <div class="project-info">
+              <span class="project-category" data-en="Web app"
+                >Aplikasi web</span
+              >
+              <h3 class="project-title">ITERA Interactive Study Planner</h3>
+              <p
+                class="project-desc"
+                data-en="A student task planner with a progress bar, priority levels, and local storage."
+              >
+                Aplikasi manajemen tugas dan jadwal belajar mahasiswa dengan
+                indikator progres visual, pengaturan prioritas, dan integrasi
+                localStorage.
               </p>
+              <div class="project-tech">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>localStorage API</span>
+              </div>
+              <details class="project-notes">
+                <summary data-en="Behind the project">Di balik proyek</summary>
+                <dl class="case-study">
+                  <dt data-en="The problem">Masalah</dt>
+                  <dd
+                    data-en="When assignments are due around the same time, students need to see what’s urgent and what’s already done."
+                  >
+                    Saat beberapa tugas jatuh tempo berdekatan, mahasiswa perlu
+                    melihat mana yang mendesak dan mana yang sudah selesai.
+                  </dd>
+                  <dt data-en="How it works">Cara kerja</dt>
+                  <dd
+                    data-en="Enter a title, deadline, and priority. Filter by status to see unfinished work. Check a task in the demo to see how the progress bar responds."
+                  >
+                    Masukkan judul, tenggat, dan prioritas tugas. Filter
+                    berdasarkan status untuk melihat tugas yang tersisa. Coba
+                    centang satu tugas di demo untuk melihat progres berubah.
+                  </dd>
+                  <dt data-en="Data storage">Penyimpanan data</dt>
+                  <dd
+                    data-en="JavaScript saves tasks in localStorage. They survive closing the page, but do not sync across devices and can be lost if you clear site data."
+                  >
+                    JavaScript menyimpan daftar tugas di localStorage. Tugas
+                    tetap ada setelah halaman ditutup, tetapi tidak tersinkron
+                    antarperangkat dan bisa hilang jika data situs dihapus.
+                  </dd>
+                </dl>
+              </details>
+              <div class="project-links">
+                <a
+                  href="https://github.com/andikafirmansyahh/Study-planner"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="proj-btn"
+                  data-en="Source code ↗"
+                >
+                  Kode sumber ↗
+                </a>
+
+                <a
+                  href="https://study-planner-eight-woad-13.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="proj-btn primary"
+                  data-en="Open app ↗"
+                >
+                  Buka aplikasi ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-coming-soon">
+            <div class="qr-art" aria-hidden="true">
+              <b></b><b></b><b></b><b></b>
+            </div>
+            <div class="project-info">
+              <span class="project-category" data-en="In development">
+                Dalam Pengembangan
+              </span>
+              <h3 class="project-title">QR Code Generator</h3>
+              <p
+                class="project-desc"
+                data-en="A tool for turning text or links into QR codes, with a live preview and ad-free PNG downloads."
+              >
+                Aplikasi pembuat kode QR instan dari URL atau teks secara
+                real-time dilengkapi fitur pengunduhan gambar PNG tanpa gangguan
+                iklan.
+              </p>
+              <div class="project-tech">
+                <span>React</span>
+                <span>CSS</span>
+                <span>QRCode.js</span>
+              </div>
+              <details class="project-notes">
+                <summary data-en="Project roadmap">Rencana proyek</summary>
+                <dl class="case-study">
+                  <dt data-en="Goal">Tujuan</dt>
+                  <dd
+                    data-en="Make it easy to share a link or text as a QR code that fits on a poster."
+                  >
+                    Memudahkan pengguna membagikan tautan atau teks dalam bentuk
+                    kode QR yang siap ditempel di poster.
+                  </dd>
+                  <dt data-en="Planned workflow">Alur yang direncanakan</dt>
+                  <dd
+                    data-en="Type text or paste a link, review the live preview, then download a PNG."
+                  >
+                    Ketik teks atau tempel tautan, periksa pratinjau yang
+                    berubah saat mengetik, lalu unduh gambar PNG.
+                  </dd>
+                  <dt data-en="Technical approach">Rencana teknis</dt>
+                  <dd
+                    data-en="React will manage the input and preview, while QRCode.js will generate the code. Downloaded images need to be tested with phone scanners before release."
+                  >
+                    React akan mengelola input dan pratinjau, sementara
+                    QRCode.js akan membuat kode QR. Sebelum rilis, hasil unduhan
+                    perlu diuji dengan pemindai ponsel.
+                  </dd>
+                </dl>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="section-header">
+          <h2 class="section-title" data-en="About me">Tentang saya</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p
+              class="lead-text"
+              data-en="I focus on building interactive websites that are easy to use."
+            >
+              Saya berfokus membangun pengalaman visual web yang interaktif dan
+              nyaman digunakan.
+            </p>
+            <p>
+              <span data-en="I’m studying at"
+                >Saat ini saya sedang menempuh pendidikan di</span
+              >
+              <strong>Institut Teknologi Sumatera (ITERA)</strong>
+              <span data-en="in the field of">jurusan</span>
+              <strong data-en="Informatics">Teknik Informatika</strong
+              ><span
+                data-en=". As I learn modern web development, I pay particular attention to readable code, accessibility, and performance."
+                >. Saya sedang belajar mendalami pengembangan aplikasi web
+                modern, dengan perhatian khusus pada keterbacaan kode,
+                aksesibilitas, serta performa aplikasi.</span
+              >
+            </p>
+            <p>
+              <span data-en="I enjoy learning new tools for"
+                >Saya selalu bersemangat mempelajari teknologi baru di
+                dunia</span
+              >
+              <em data-en="front-end development">Front-End Development</em
+              ><span
+                data-en=", exploring component architecture, and working with others to solve problems."
+                >, mengeksplorasi arsitektur komponen, serta berkolaborasi dalam
+                tim untuk menyelesaikan masalah secara kreatif.</span
+              >
+            </p>
+          </div>
+
+          <div class="about-card-container">
+            <div class="about-highlight-card">
+              <h3 class="card-title" data-en="At a glance">Sekilas</h3>
+
+              <div class="info-list">
+                <div class="info-item">
+                  <div>
+                    <span class="info-label" data-en="Education"
+                      >Pendidikan</span
+                    >
+                    <span class="info-value"
+                      >Institut Teknologi Sumatera (ITERA)</span
+                    >
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <div>
+                    <span class="info-label" data-en="Location">Lokasi</span>
+                    <span class="info-value">Lampung, Indonesia</span>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <div>
+                    <span class="info-label" data-en="Main focus"
+                      >Fokus Utama</span
+                    >
+                    <span class="info-value status-active"
+                      >Front-End Dev &amp; Responsive UI</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" class="section">
+        <div class="section-header">
+          <h2 class="section-title" data-en="Education">Pendidikan</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="education-container">
+          <div class="edu-card">
+            <div class="edu-content">
+              <div class="edu-header">
+                <div>
+                  <h3
+                    class="edu-degree"
+                    data-en="Bachelor’s degree in Informatics"
+                  >
+                    S1 Teknik Informatika
+                  </h3>
+                  <h4 class="edu-institution">
+                    Institut Teknologi Sumatera (ITERA)
+                  </h4>
+                </div>
+                <span class="edu-badge" data-en="2025 — Present">
+                  2025 — Sekarang</span
+                >
+              </div>
+              <p
+                class="edu-desc"
+                data-en="My coursework covers software engineering, web development, data structures, and computer architecture. I also participate in web projects and academic activities on campus."
+              >
+                Fokus mendalami Software Engineering, Web Development, Struktur
+                Data, serta Arsitektur Komputer. Aktif berpartisipasi dalam
+                proyek pengembangan web dan kegiatan akademik kampus.
+              </p>
+              <ul class="edu-highlights">
+                <li
+                  data-en="Focus on front-end development and responsive design"
+                >
+                  Fokus pada Front-End Web Development &amp; Responsive Design
+                </li>
+                <li
+                  data-en="Building projects with HTML, CSS, JavaScript, and modern frameworks"
+                >
+                  Mengembangkan proyek berbasis HTML, CSS, JavaScript, dan
+                  Framework modern
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-content">
+              <div class="edu-header">
+                <div>
+                  <h3 class="edu-degree">SMAN 1 Kotagajah</h3>
+                  <h4 class="edu-institution" data-en="Senior high school">
+                    SMA / Sekolah Menengah Atas
+                  </h4>
+                </div>
+                <span class="edu-badge"> 2022 — 2025</span>
+              </div>
+              <p
+                class="edu-desc"
+                data-en="I studied mathematics and natural sciences, developing skills in logical reasoning, data analysis, and problem-solving."
+              >
+                Lulus dengan fokus pada Matematika dan Ilmu Pengetahuan Alam,
+                membangun fondasi pemikiran logis, analisis data, dan pemecahan
+                masalah.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section">
+        <div class="section-header">
+          <h2 class="section-title" data-en="Experience &amp; events">
+            Pengalaman &amp; Kepanitiaan
+          </h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="experience-timeline">
+          <div class="exp-item">
+            <details class="exp-details" open>
+              <summary>
+                <strong class="exp-summary-role" data-en="Event Chair"
+                  >Ketua Pelaksana</strong
+                >
+                <span
+                  class="exp-summary-org"
+                  data-en="High school interclass activities"
+                  >Class Meeting SMA</span
+                >
+                <span class="exp-date" data-en="May 2024">Mei 2024</span>
+              </summary>
+              <p
+                class="exp-desc"
+                data-en="I led the committee that planned and ran our interclass activities. I coordinated teams, managed the budget, and oversaw the event from start to finish."
+              >
+                Memimpin tim panitia dalam merancang, mengatur, dan mengeksekusi
+                seluruh rangkaian acara Class Meeting SMA. Bertanggung jawab
+                atas koordinasi antar divisi, pengelolaan anggaran, serta
+                memastikan kelancaran acara dari awal hingga akhir.
+              </p>
+              <div class="exp-tags">
+                <span data-en="Leadership">Kepemimpinan</span>
+                <span data-en="Discipline">Kedisiplinan</span>
+                <span data-en="Coordination">Koordinasi</span>
+              </div>
             </details>
-            <div class="project-links">
+          </div>
 
-              <a href="https://github.com/andikafirmansyahh/Study-planner" target="_blank" rel="noopener noreferrer"
-                class="proj-btn">
-                Kode sumber ↗
+          <div class="exp-item">
+            <details class="exp-details">
+              <summary>
+                <strong class="exp-summary-role" data-en="Informatics BPA"
+                  >BPA Teknik Informatika</strong
+                >
+                <span
+                  class="exp-summary-org"
+                  data-en="Informatics Class of 2025 — ITERA"
+                  >Teknik Informatika 2025 — ITERA</span
+                >
+                <span class="exp-date" data-en="2025 — Present"
+                  >2025 — Sekarang</span
+                >
+              </summary>
+              <p
+                class="exp-desc"
+                data-en="I coordinate on-site activities, allocate time, and handle unexpected issues to keep events on schedule."
+              >
+                Mengoordinasikan teknis alur lapangan, alokasi waktu, serta
+                manajemen krisis selama kegiatan berlangsung agar acara berjalan
+                lancar dan tepat waktu.
+              </p>
+              <div class="exp-tags">
+                <span data-en="Leadership">Kepemimpinan</span>
+                <span data-en="On-site coordination">Koordinasi Lapangan</span>
+                <span>Problem Solving</span>
+              </div>
+            </details>
+          </div>
+
+          <div class="exp-item">
+            <details class="exp-details">
+              <summary>
+                <strong class="exp-summary-role" data-en="Event Team Member"
+                  >Staf Divisi Acara</strong
+                >
+                <span
+                  class="exp-summary-org"
+                  data-en="Riuh Wisuda HME × HMIF, July edition"
+                  >Riuh Wisuda HME x HMIF Periode Juli</span
+                >
+                <span class="exp-date" data-en="July 2026">Juli 2026</span>
+              </summary>
+              <p
+                class="exp-desc"
+                data-en="I coordinated the graduation event with other teams and monitored each session to keep the program on schedule."
+              >
+                Mengatur dan mengawasi jalannya seluruh rangkaian acara wisuda,
+                memastikan setiap sesi berjalan sesuai jadwal, serta
+                berkoordinasi dengan tim lain untuk menjaga kelancaran acara.
+              </p>
+              <div class="exp-tags">
+                <span data-en="Time management">Manajemen Waktu</span>
+                <span data-en="Communication">Komunikasi Efektif</span>
+                <span data-en="Coordination">Koordinasi</span>
+              </div>
+            </details>
+          </div>
+
+          <div class="exp-item">
+            <details class="exp-details">
+              <summary>
+                <strong
+                  class="exp-summary-role"
+                  data-en="Operations Team Member"
+                  >Staf Divisi Operasional</strong
+                >
+                <span
+                  class="exp-summary-org"
+                  data-en="First gathering for the Class of 2026"
+                  >First Meet Maba Angkatan 2026</span
+                >
+                <span class="exp-date" data-en="August 2026">Agustus 2026</span>
+              </summary>
+              <p
+                class="exp-desc"
+                data-en="I managed logistics and technical preparations for the class representative election and kept each stage running on schedule."
+              >
+                Mengelola seluruh persiapan teknis dan operasional dalam
+                pemilihan ketua angkatan. Fokus utama saya adalah mengawal
+                setiap alur kegiatan agar berjalan kondusif, efisien, dan tepat
+                waktu sesuai lini masa.
+              </p>
+              <div class="exp-tags">
+                <span data-en="Technical planning">Persiapan Teknis</span>
+                <span data-en="Logistics">Manajemen Logistik</span>
+                <span data-en="Inventory management">Manajemen Inventaris</span>
+              </div>
+            </details>
+          </div>
+
+          <div class="exp-item">
+            <details class="exp-details">
+              <summary>
+                <strong class="exp-summary-role" data-en="Timekeeping Team Lead"
+                  >Kepala Sub-Divisi Time Keeper</strong
+                >
+                <span class="exp-summary-org"
+                  >Informatics Goes To TPB (IGTTPB)</span
+                >
+                <span class="exp-date">November 2026</span>
+              </summary>
+              <p
+                class="exp-desc"
+                data-en="I built the event schedule with other teams and tracked the time allocated to each activity."
+              >
+                Menyusun dan mengontrol rundown acara lintas divisi serta
+                memastikan seluruh mata acara berjalan sesuai target alokasi
+                waktu.
+              </p>
+              <div class="exp-tags">
+                <span data-en="Time management">Manajemen Waktu</span>
+                <span data-en="Discipline">Kedisiplinan</span>
+                <span data-en="Event coordination">Koordinasi Alur Acara</span>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="section-header">
+          <h2 class="section-title" data-en="Tools &amp; technologies">
+            Teknologi &amp; alat
+          </h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="skills-wrapper">
+          <div class="skill-box">
+            <h3 class="skill-box-title" data-en="Core technologies">
+              Teknologi Utama
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag"> HTML</span>
+              <span class="skill-tag"> CSS</span>
+              <span class="skill-tag"> JavaScript</span>
+              <span class="skill-tag"> Git &amp; GitHub</span>
+              <span class="skill-tag"> VS Code</span>
+            </div>
+          </div>
+
+          <div class="skill-box exploring">
+            <h3 class="skill-box-title" data-en="Currently learning">
+              Sedang Dipelajari
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag"> React.js</span>
+              <span class="skill-tag"> Tailwind CSS</span>
+              <span class="skill-tag"> Figma</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="section-header">
+          <h2 class="section-title" data-en="Contact">Kontak</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3 data-en="Let’s work together!">
+              Mari Berdiskusi &amp; Kolaborasi!
+            </h3>
+            <p
+              data-en="Have a web project, an internship or job opportunity, or a question about front-end development? I’d love to hear from you."
+            >
+              Apakah Anda memiliki proyek web, tawaran magang/kerja, atau
+              sekadar ingin berdiskusi seputar dunia Front-End Development?
+              Jangan ragu untuk menghubungi saya!
+            </p>
+
+            <div class="contact-cards">
+              <a href="mailto:firmansyahandika181@gmail.com" class="c-card">
+                <div>
+                  <span class="c-label">Email</span>
+                  <span class="c-val">firmansyahandika181@gmail.com</span>
+                </div>
               </a>
 
-              <a href="https://study-planner-eight-woad-13.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="proj-btn primary">
-                Buka aplikasi ↗
+              <a
+                href="https://wa.me/6281312322948"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="c-card"
+              >
+                <div>
+                  <span class="c-label">WhatsApp</span>
+                  <span class="c-val">+62 813-1232-2948</span>
+                </div>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/andikafirmansyahh"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="c-card"
+              >
+                <div>
+                  <span class="c-label">LinkedIn</span>
+                  <span class="c-val">Andika Firmansyah</span>
+                </div>
               </a>
             </div>
           </div>
-        </article>
 
+          <div class="contact-form-wrapper">
+            <form
+              id="contactForm"
+              action="https://formspree.io/f/xnpprrja"
+              method="POST"
+              class="contact-form"
+            >
+              <div class="form-group">
+                <label for="name" data-en="Full name">Nama Lengkap</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  autocomplete="name"
+                  maxlength="100"
+                  data-placeholder="Enter your name"
+                  placeholder="Masukkan nama Anda"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  data-placeholder="name@example.com"
+                  placeholder="nama@email.com"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="message" data-en="Message">Pesan</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  maxlength="5000"
+                  rows="4"
+                  data-placeholder="Tell me about your project or opportunity…"
+                  placeholder="Tuliskan pesan atau penawaran Anda di sini..."
+                  required
+                ></textarea>
+              </div>
+              <p id="formStatus" role="status"></p>
+              <button type="submit" id="submitBtn" class="btn-submit">
+                Kirim Pesan
+              </button>
+            </form>
 
-        <article class="project-card project-coming-soon">
-          <div class="qr-art" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
-          <div class="project-info">
-            <span class="project-category" style="color: #f59e0b;">
-              Dalam Pengembangan
-            </span>
-            <h3 class="project-title">QR Code Generator</h3>
-            <p class="project-desc">
-              Aplikasi pembuat kode QR instan dari URL atau teks secara real-time dilengkapi fitur pengunduhan gambar
-              PNG tanpa gangguan iklan.
-            </p>
-            <div class="project-tech">
-              <span>React</span>
-              <span>CSS</span>
-              <span>QRCode.js</span>
+            <div
+              aria-live="polite"
+              id="contactSuccess"
+              class="contact-success-card"
+              hidden
+            >
+              <h3 data-en="Message sent!">Pesan Terkirim!</h3>
+              <p
+                data-en="Thanks for reaching out. I’ve received your message and will reply soon."
+              >
+                Terima kasih telah menghubungi saya. Pesan Anda sudah diterima
+                dan akan segera saya tanggapi.
+              </p>
+              <button
+                type="button"
+                id="resetFormBtn"
+                class="btn-submit secondary"
+                data-en="Send another message"
+              >
+                Kirim Pesan Lain
+              </button>
             </div>
-
           </div>
-        </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <p>
+          <span data-en="Designed &amp; developed by"
+            >Dirancang dan dikembangkan oleh</span
+          >
+          <strong>Andika Firmansyah</strong> &copy; 2026
+        </p>
+        <p class="footer-sub" data-en="Built with HTML, CSS, and JavaScript">
+          Dibuat dengan HTML, CSS, &amp; JavaScript
+        </p>
       </div>
-    </section>
+    </footer>
 
-
-    <section id="about" class="section">
-      <div class="section-header">
-        <h2 class="section-title">Tentang saya</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="about-grid">
-
-        <div class="about-text">
-          <p class="lead-text">
-            Saya berfokus membangun pengalaman visual web yang interaktif dan nyaman digunakan.
-          </p>
-          <p>
-            Saat ini saya sedang menempuh pendidikan di <strong>Institut Teknologi Sumatera (ITERA)</strong> jurusan
-            <strong>Teknik Informatika</strong>. Saya sedang belajar mendalami pengembangan aplikasi web modern, dengan
-            perhatian khusus pada keterbacaan kode, aksesibilitas, serta performa aplikasi.
-          </p>
-          <p>
-            Saya selalu bersemangat mempelajari teknologi baru di dunia <em>Front End Development</em>, mengeksplorasi
-            arsitektur komponen, serta berkolaborasi dalam tim untuk menyelesaikan masalah secara kreatif.
-          </p>
-        </div>
-
-
-        <div class="about-card-container">
-          <div class="about-highlight-card">
-            <h3 class="card-title"> Sekilas</h3>
-
-            <div class="info-list">
-              <div class="info-item">
-                <div class="info-icon"></div>
-                <div>
-                  <span class="info-label">Pendidikan</span>
-                  <span class="info-value">Institut Teknologi Sumatera (ITERA)</span>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <div class="info-icon"></div>
-                <div>
-                  <span class="info-label">Lokasi</span>
-                  <span class="info-value">Lampung, Indonesia</span>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <div class="info-icon"></div>
-                <div>
-                  <span class="info-label">Fokus Utama</span>
-                  <span class="info-value status-active">Front End Dev & Responsive UI</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="education" class="section">
-      <div class="section-header">
-        <h2 class="section-title">Pendidikan</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="education-container">
-
-        <div class="edu-card">
-          <div class="edu-icon">
-
-          </div>
-          <div class="edu-content">
-            <div class="edu-header">
-              <div>
-                <h3 class="edu-degree">S1 Teknik Informatika</h3>
-                <h4 class="edu-institution">Institut Teknologi Sumatera (ITERA)</h4>
-              </div>
-              <span class="edu-badge"> 2025 — Sekarang</span>
-            </div>
-            <p class="edu-desc">
-              Fokus mendalami Software Engineering, Web Development, Struktur Data, serta Arsitektur Komputer. Aktif
-              berpartisipasi dalam proyek pengembangan web dan kegiatan akademik kampus.
-            </p>
-            <ul class="edu-highlights">
-              <li> Fokus pada Front-End Web Development & Responsive Design</li>
-              <li> Mengembangkan proyek berbasis HTML, CSS, JavaScript, dan Framework
-                modern</li>
-            </ul>
-          </div>
-        </div>
-
-
-        <div class="edu-card">
-          <div class="edu-icon">
-
-          </div>
-          <div class="edu-content">
-            <div class="edu-header">
-              <div>
-                <h3 class="edu-degree">SMAN 1 KOTAGAJAH</h3>
-                <h4 class="edu-institution">SMA / Sekolah Menengah Atas</h4>
-              </div>
-              <span class="edu-badge"> 2022 — 2025</span>
-            </div>
-            <p class="edu-desc">
-              Lulus dengan fokus pada Matematika dan Ilmu Pengetahuan Alam, membangun fondasi pemikiran logis, analisis
-              data, dan pemecahan masalah.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="experience" class="section">
-      <div class="section-header">
-        <h2 class="section-title">Pengalaman &amp; Kepanitiaan</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="experience-timeline">
-
-
-        <div class="exp-item">
-          <div class="exp-dot"></div>
-          <div class="exp-card">
-            <div class="exp-header">
-              <div>
-                <h3 class="exp-role">Ketua Pelaksana</h3>
-                <h4 class="exp-org">Class Meeting SMA</h4>
-              </div>
-              <span class="exp-date"> Mei 2024</span>
-            </div>
-            <p class="exp-desc">
-              Memimpin tim panitia dalam merancang, mengatur, dan mengeksekusi seluruh rangkaian acara Class Meeting
-              SMA. Bertanggung jawab atas koordinasi antar divisi, pengelolaan anggaran, serta memastikan kelancaran
-              acara dari awal hingga akhir.
-            </p>
-            <div class="exp-tags">
-              <span>Kepemimpinan</span>
-              <span>Kedisiplinan</span>
-              <span>Koordinasi</span>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="exp-item">
-          <div class="exp-dot"></div>
-          <div class="exp-card">
-            <div class="exp-header">
-              <div>
-                <h3 class="exp-role">BPA Teknik Informatika</h3>
-                <h4 class="exp-org">Teknik Informatika 2025 — ITERA</h4>
-              </div>
-              <span class="exp-date"> 2025 - Sekarang</span>
-            </div>
-            <p class="exp-desc">
-              Mengkoordinasikan teknis alur lapangan, alokasi waktu, serta manajemen krisis selama kegiatan berlangsung
-              agar
-              acara berjalan lancar dan tepat waktu.
-            </p>
-            <div class="exp-tags">
-              <span>Kepemimpinan</span>
-              <span>Koordinasi Lapangan</span>
-              <span>Problem Solving</span>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="exp-item">
-          <div class="exp-dot"></div>
-          <div class="exp-card">
-            <div class="exp-header">
-              <div>
-                <h3 class="exp-role">Staff Divisi Acara</h3>
-                <h4 class="exp-org">Riuh Wisuda HME x HMIF Periode Juli</h4>
-              </div>
-              <span class="exp-date"> Juli 2026</span>
-            </div>
-            <p class="exp-desc">
-              Mengatur dan mengawasi jalannya seluruh rangkaian acara wisuda, memastikan setiap sesi berjalan sesuai
-              jadwal, serta berkoordinasi dengan tim lain untuk menjaga kelancaran acara.
-            </p>
-            <div class="exp-tags">
-              <span>Manajemen Waktu</span>
-              <span>komunikasi Efektif</span>
-              <span>Koordinasi</span>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="exp-item">
-          <div class="exp-dot"></div>
-          <div class="exp-card">
-            <div class="exp-header">
-              <div>
-                <h3 class="exp-role">Staff Divisi Operasional</h3>
-                <h4 class="exp-org">First Meet Maba Angkatan 2026</h4>
-              </div>
-              <span class="exp-date"> Agustus 2026</span>
-            </div>
-            <p class="exp-desc">
-              Mengelola seluruh persiapan teknis dan operasional dalam pemilihan ketua angkatan.
-              Fokus utama saya adalah mengawal setiap alur kegiatan agar berjalan kondusif, efisien, dan tepat waktu
-              sesuai lini masa.
-            </p>
-            <div class="exp-tags">
-              <span>Persiapan Teknis</span>
-              <span>Manajemen Logistik</span>
-              <span>Manajemen Inventaris</span>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="exp-item">
-          <div class="exp-dot"></div>
-          <div class="exp-card">
-            <div class="exp-header">
-              <div>
-                <h3 class="exp-role">Kepala Sub-Divisi Time Keeper</h3>
-                <h4 class="exp-org">Informatics Goes To TPB (IGTTPB)</h4>
-              </div>
-              <span class="exp-date"> November 2026</span>
-            </div>
-            <p class="exp-desc">
-              Menyusun dan mengontrol rundown acara lintas divisi serta memastikan seluruh mata acara berjalan sesuai
-              target alokasi waktu.
-            </p>
-            <div class="exp-tags">
-              <span>Manajemen Waktu</span>
-              <span>Kedisiplinan</span>
-              <span>Koordinasi Alur Acara</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <section id="skills" class="section">
-      <div class="section-header">
-        <h2 class="section-title">Teknologi &amp; alat</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="skills-wrapper">
-
-        <div class="skill-box">
-          <h3 class="skill-box-title">
-            Teknologi Utama
-          </h3>
-          <div class="skill-tags">
-            <span class="skill-tag"> HTML</span>
-            <span class="skill-tag"> CSS</span>
-            <span class="skill-tag"> JavaScript</span>
-            <span class="skill-tag"> Git &amp; GitHub</span>
-            <span class="skill-tag"> VS Code</span>
-          </div>
-        </div>
-
-
-        <div class="skill-box exploring">
-          <h3 class="skill-box-title">
-            Sedang Dipelajari
-          </h3>
-          <div class="skill-tags">
-            <span class="skill-tag"> React.js</span>
-            <span class="skill-tag"> Tailwind CSS</span>
-            <span class="skill-tag"> Figma</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="contact" class="section">
-      <div class="section-header">
-        <h2 class="section-title">Kontak</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h3>Mari Berdiskusi & Kolaborasi!</h3>
-          <p>
-            Apakah Anda memiliki proyek web, tawaran magang/kerja, atau sekadar ingin berdiskusi seputar dunia Front End
-            Development? Jangan ragu untuk menghubungi saya!
-          </p>
-
-          <div class="contact-cards">
-            <a href="mailto:firmansyahandika181@gmail.com" class="c-card">
-              <div class="c-icon"></div>
-              <div>
-                <span class="c-label">Email</span>
-                <span class="c-val">firmansyahandika181@gmail.com</span>
-              </div>
-            </a>
-
-            <a href="https://wa.me/6281312322948" target="_blank" rel="noopener noreferrer" class="c-card">
-              <div class="c-icon"></div>
-              <div>
-                <span class="c-label">WhatsApp</span>
-                <span class="c-val">+62 813-1232-2948</span>
-              </div>
-            </a>
-
-            <a href="https://www.linkedin.com/in/andikafirmansyahh" target="_blank" rel="noopener noreferrer"
-              class="c-card">
-              <div class="c-icon"></div>
-              <div>
-                <span class="c-label">LinkedIn</span>
-                <span class="c-val">Andika Firmansyah</span>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-form-wrapper">
-
-
-          <form id="contactForm" action="https://formspree.io/f/xnpprrja" method="POST" class="contact-form">
-            <div class="form-group">
-              <label for="name">Nama Lengkap</label>
-              <input type="text" id="name" name="name" placeholder="Masukkan nama Anda" required>
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="nama@email.com" required>
-            </div>
-            <div class="form-group">
-              <label for="message">Pesan</label>
-              <textarea id="message" name="message" rows="4" placeholder="Tuliskan pesan atau penawaran Anda di sini..."
-                required></textarea>
-            </div>
-            <p id="formStatus" role="status"></p><button type="submit" id="submitBtn" class="btn-submit">
-              <span class="btn-text">Kirim Pesan</span>
-            </button>
-          </form>
-
-
-          <div aria-live="polite" id="contactSuccess" class="contact-success-card" style="display: none;">
-            <div class="success-icon-wrapper">
-              <div class="success-icon-circle">
-
-              </div>
-            </div>
-            <h3>Pesan Terkirim!</h3>
-            <p>Terima kasih telah menghubungi saya. Pesan Anda telah terkirim ke email saya dan akan segera saya
-              tanggapi.</p>
-            <button type="button" id="resetFormBtn" class="btn-submit secondary">
-              Kirim Pesan Lain
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  </main>
-
-
-  <footer class="footer">
-    <div class="footer-container">
-      <p>Designed & Developed by <strong>Andika Firmansyah</strong> &copy; 2026</p>
-      <p class="footer-sub">Dibuat dengan HTML, CSS, & JavaScript</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-
+    <a
+      id="backTop"
+      href="#profile"
+      aria-label="Kembali ke atas"
+      title="Kembali ke atas"
+      hidden
+    >
+      <svg
+        aria-hidden="true"
+        width="22"
+        height="22"
+        viewBox="0 0 22 22"
+        fill="currentColor"
+      >
+        <path
+          d="M2 1h18v2H2zM9 5h4v3h3v3h3v3h-4v-2h-2v9H9v-9H7v2H3v-3h3V8h3z"
+        />
+      </svg>
+    </a>
+    <script src="script.js"></script>
+  </body>
 </html>

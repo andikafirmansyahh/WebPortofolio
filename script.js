@@ -1,148 +1,291 @@
-const preference = matchMedia('(prefers-reduced-motion: reduce)');
-const motion = document.querySelector('#motion');
-let paused = preference.matches;
-function updateMotion() {
-  document.documentElement.dataset.motion = paused ? 'paused' : 'playing';
-  motion.textContent = paused ? 'Putar animasi' : 'Jeda animasi';
-}
-motion.addEventListener('click', () => { paused = !paused; updateMotion(); });
-preference.addEventListener('change', event => { paused = event.matches; updateMotion(); });
-document.addEventListener('visibilitychange', () => {
-  document.documentElement.classList.toggle('tab-hidden', document.hidden);
-});
-updateMotion();
+const english = () => document.documentElement.lang === "en";
+const translate = (id, en) => (english() ? en : id);
 
-const menu = document.querySelector('#navMenu');
-const menuButton = document.querySelector('#mobileToggle');
-function setMenu(open) {
-  menu.classList.toggle('active',open);
-  menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.textContent = open ? 'Tutup' : 'Menu';
-}
-menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('active')));
-menu.addEventListener('click', event => { if(event.target.closest('a')) setMenu(false); });
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.classList.contains('active')) {setMenu(false);menuButton.focus();}
-});
-
-const form = document.querySelector('#contactForm');
-const success = document.querySelector('#contactSuccess');
-const submit = document.querySelector('#submitBtn');
-const status = document.querySelector('#formStatus');
-const reset = document.querySelector('#resetFormBtn');
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  if(submit.disabled) return;
-  submit.disabled = true;
-  submit.textContent = 'Mengirim…';
-  status.textContent = '';
+function initLanguage() {
+  const group = document.querySelector("#languages");
+  const labels = [...document.querySelectorAll("[data-en]")].map((el) => [
+    el,
+    el.textContent.trim(),
+  ]);
+  const fields = [...document.querySelectorAll("[data-placeholder]")].map(
+    (el) => [el, el.placeholder],
+  );
+  const description = document.querySelector('meta[name="description"]');
+  const original = description.content;
+  const key = "portfolio.language";
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    group.setAttribute("aria-label", translate("Bahasa", "Language"));
+    for (const button of group.querySelectorAll("button"))
+      button.setAttribute("aria-pressed", String(button.lang === lang));
+    for (const [node, id] of labels)
+      node.textContent = translate(id, node.dataset.en);
+    for (const [node, id] of fields)
+      node.placeholder = translate(id, node.dataset.placeholder);
+    description.content = translate(
+      original,
+      "Projects, experience, and contact details for Andika Firmansyah, an Informatics student at ITERA and front-end developer in Lampung, Indonesia.",
+    );
+    document
+      .querySelector(".logo")
+      .setAttribute(
+        "aria-label",
+        translate("Andika Firmansyah, beranda", "Andika Firmansyah, home"),
+      );
+    document
+      .querySelector("#navMenu")
+      .setAttribute(
+        "aria-label",
+        translate("Navigasi utama", "Main navigation"),
+      );
+    const top = document.querySelector("#backTop");
+    top.title = translate("Kembali ke atas", "Back to top");
+    top.setAttribute("aria-label", top.title);
+    document.dispatchEvent(new Event("portfolio:language"));
+  }
+  group.hidden = false;
+  let lang = "id";
   try {
-    const response = await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-    if(!response.ok) throw new Error('send');
-    form.hidden = true;
-    success.style.display = 'flex';
-    form.reset();
-    reset.focus();
+    if (localStorage.getItem(key) === "en") lang = "en";
   } catch {
-    status.textContent = 'Pesan belum terkirim. Coba lagi atau hubungi saya melalui email.';
-  } finally {
-    submit.disabled = false;
-    submit.textContent = 'Kirim Pesan';
+    /* Preferensi hanya berlaku di halaman ini. */
   }
-});
-reset.addEventListener('click', () => {
-  success.style.display = 'none';
-  form.hidden = false;
-  form.elements.name.focus();
-});
-
-function setupActiveNav() {
-  const navbar = document.querySelector(".navbar");
-  const links = document.querySelectorAll("#navMenu .nav-link");
-  const sections = document.querySelectorAll("main > section[id]");
-
-  if (!navbar || !links.length || !sections.length) return;
-
-  // Pendidikan dan Skills berada di bawah menu Tentang.
-  const parentMenu = {
-    education: "about",
-    skills: "about",
-  };
-
-  function updateActiveNav() {
-    const batas = navbar.getBoundingClientRect().bottom + 24;
-    let currentId = "";
-
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top > batas) break;
-      currentId = section.id;
+  apply(lang);
+  group.addEventListener("click", (event) => {
+    const choice = event.target.closest("button");
+    if (!choice || choice.lang === document.documentElement.lang) return;
+    const anchor = [...document.querySelectorAll("main > section")]
+      .filter((section) => section.getBoundingClientRect().top <= 85)
+      .pop();
+    const before = anchor?.getBoundingClientRect().top;
+    const atEnd =
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    apply(choice.lang);
+    if (anchor)
+      window.scrollBy({
+        top: atEnd
+          ? document.documentElement.scrollHeight
+          : anchor.getBoundingClientRect().top - before,
+        behavior: "instant",
+      });
+    try {
+      localStorage.setItem(key, choice.lang);
+    } catch {
+      /* Penyimpanan dinonaktifkan. */
     }
-
-    const target = `#${parentMenu[currentId] ?? currentId}`;
-
-    for (const link of links) {
-      if (link.hash === target) {
-        link.setAttribute("aria-current", "location");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    }
-  }
-
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-  window.addEventListener("resize", updateActiveNav);
-  window.addEventListener("pageshow", updateActiveNav);
-  updateActiveNav();
+  });
 }
 
-setupActiveNav();
+function initBackTop() {
+  const link = document.querySelector("#backTop");
+  function sync() {
+    link.hidden = scrollY < Math.min(430, innerHeight * 0.65);
+  }
+  window.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("pageshow", sync);
+  window.addEventListener("resize", sync);
+  sync();
+}
 
-const plannerDemo = document.querySelector("#plannerDemo");
+function initMotion() {
+  const button = document.querySelector("#motion");
+  if (!button) return;
+  const root = document.documentElement;
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  function setPaused(paused) {
+    root.dataset.motion = paused ? "paused" : "playing";
+    button.textContent = paused
+      ? translate("Putar animasi", "Play animation")
+      : translate("Jeda animasi", "Pause animation");
+  }
+  button.addEventListener("click", () =>
+    setPaused(root.dataset.motion !== "paused"),
+  );
+  preference.addEventListener("change", (event) => setPaused(event.matches));
+  document.addEventListener("visibilitychange", () =>
+    root.classList.toggle("tab-hidden", document.hidden),
+  );
+  setPaused(preference.matches);
+  document.addEventListener("portfolio:language", () =>
+    setPaused(root.dataset.motion === "paused"),
+  );
+}
 
-if (plannerDemo) {
-  const tasks = plannerDemo.querySelectorAll('input[type="checkbox"]');
-  const count = plannerDemo.querySelector("#plannerCount");
-  const progress = plannerDemo.querySelector("#plannerProgress");
+function initNavigation() {
+  const menu = document.querySelector("#navMenu");
+  const toggle = document.querySelector("#mobileToggle");
+  if (!menu || !toggle) return;
+  function setMenu(open) {
+    menu.classList.toggle("active", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? translate("Tutup", "Close") : "Menu";
+  }
+  toggle.addEventListener("click", () =>
+    setMenu(!menu.classList.contains("active")),
+  );
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.classList.contains("active")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("focusin", (event) => {
+    if (
+      !menu.contains(event.target) &&
+      event.target !== toggle &&
+      menu.classList.contains("active")
+    )
+      setMenu(false);
+  });
+  matchMedia("(max-width:920px)").addEventListener("change", () =>
+    setMenu(false),
+  );
+  document.addEventListener("portfolio:language", () => setMenu(false));
+  menu.parentElement.classList.add("enhanced");
+}
 
-  function updatePlannerPreview() {
-    const completed = [...tasks].filter(task => task.checked).length;
+function initActiveNavigation() {
+  const navbar = document.querySelector(".navbar");
+  const links = [...document.querySelectorAll("#navMenu .nav-link")];
+  if (!navbar || !links.length) return;
+  // Bagian tanpa tautan tersendiri mengikuti menu sebelumnya.
+  const items = links
+    .map((link) => ({
+      link,
+      section: document.getElementById(link.hash.slice(1)),
+    }))
+    .filter((item) => item.section);
+  let active = null;
+  function update() {
+    const boundary = navbar.getBoundingClientRect().bottom + 24;
+    let next = null;
+    for (const { link, section } of items) {
+      if (section.getBoundingClientRect().top > boundary) break;
+      next = link;
+    }
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2)
+      next = items.at(-1)?.link;
+    if (next === active) return;
+    active?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "location");
+    active = next;
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("pageshow", update);
+  document.addEventListener("portfolio:language", () =>
+    requestAnimationFrame(update),
+  );
+  document.addEventListener("toggle", update, true);
+  update();
+}
 
-    count.textContent = `${completed}/${tasks.length} selesai`;
-    progress.max = tasks.length;
+function initPlannerDemo() {
+  const demo = document.querySelector("#plannerDemo");
+  if (!demo) return;
+  const tasks = [...demo.querySelectorAll('input[type="checkbox"]')];
+  const count = demo.querySelector("#plannerCount");
+  const progress = demo.querySelector("#plannerProgress");
+  if (!tasks.length || !count || !progress) return;
+  progress.max = tasks.length;
+  function update() {
+    const completed = tasks.filter((task) => task.checked).length;
+    count.textContent = `${completed}/${tasks.length} ${translate("selesai", "done")}`;
     progress.value = completed;
   }
-
-  plannerDemo.addEventListener("change", updatePlannerPreview);
-  updatePlannerPreview();
+  document.addEventListener("portfolio:language", update);
+  demo.addEventListener("change", update);
+  update();
 }
 
-document.querySelectorAll("#experience .exp-card").forEach((card, index) => {
-  const header = card.querySelector(".exp-header");
-  const role = header?.querySelector(".exp-role");
-  const org = header?.querySelector(".exp-org");
-  const date = header?.querySelector(".exp-date");
+function initContactForm() {
+  const form = document.querySelector("#contactForm");
+  const success = document.querySelector("#contactSuccess");
+  const submit = document.querySelector("#submitBtn");
+  const status = document.querySelector("#formStatus");
+  const reset = document.querySelector("#resetFormBtn");
+  if (!form || !success || !submit || !status || !reset) return;
+  let error = "";
+  const messages = {
+    limit: [
+      "Terlalu banyak percobaan. Tunggu sebentar sebelum mencoba lagi.",
+      "Too many attempts. Please wait before trying again.",
+    ],
+    invalid: [
+      "Periksa kembali nama, email, dan pesan Anda.",
+      "Check your name, email, and message.",
+    ],
+    failed: [
+      "Layanan belum menerima pesan. Coba lagi atau gunakan email.",
+      "Message not accepted. Try again or contact me by email.",
+    ],
+    timeout: [
+      "Waktu tunggu habis. Pengiriman belum dapat dikonfirmasi.",
+      "Request timed out. Delivery could not be confirmed.",
+    ],
+    offline: [
+      "Pengiriman belum dapat dikonfirmasi. Periksa koneksi atau gunakan email.",
+      "Could not confirm delivery. Check your connection or contact me by email.",
+    ],
+  };
+  function render() {
+    submit.textContent = submit.disabled
+      ? translate("Mengirim…", "Sending…")
+      : translate("Kirim Pesan", "Send message");
+    status.textContent = error ? translate(...messages[error]) : "";
+  }
+  document.addEventListener("portfolio:language", render);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    submit.disabled = true;
+    error = "";
+    render();
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        error =
+          response.status === 429
+            ? "limit"
+            : response.status === 422
+              ? "invalid"
+              : "failed";
+        return;
+      }
+      form.hidden = true;
+      success.hidden = false;
+      form.reset();
+      reset.focus();
+    } catch {
+      error = controller.signal.aborted ? "timeout" : "offline";
+    } finally {
+      clearTimeout(timer);
+      submit.disabled = false;
+      render();
+    }
+  });
+  reset.addEventListener("click", () => {
+    success.hidden = true;
+    form.hidden = false;
+    form.elements.namedItem("name")?.focus();
+  });
+}
 
-  if (!role || !org || !date) return;
+initNavigation();
+initActiveNavigation();
+initPlannerDemo();
+initContactForm();
+initMotion();
 
-  const details = document.createElement("details");
-  details.className = "exp-details";
-  details.open = index === 0;
-
-  const summary = document.createElement("summary");
-
-  const title = document.createElement("strong");
-  title.className = "exp-summary-role";
-  title.textContent = role.textContent.trim();
-
-  const organization = document.createElement("span");
-  organization.className = "exp-summary-org";
-  organization.textContent = org.textContent.trim();
-
-  // Pindahkan tanggal asli agar isinya tetap sesuai dengan HTML.
-  summary.append(title, organization, date);
-  header.remove();
-
-  // Deskripsi dan tag keterampilan menjadi isi yang bisa dibuka.
-  details.append(summary, ...card.children);
-  card.append(details);
-});
+initLanguage();
+initBackTop();
