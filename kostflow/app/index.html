@@ -1,22 +1,61 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#103d32" />
-    <meta
-      name="description"
-      content="KostFlow — Catat uang masuk dan keluar, sisihkan dana kos, dan cek sisa jatah harianmu."
-    />
-    <link rel="icon" href="/kostflow/app/welcome.webp" />
-    <title>KostFlow · Keuangan anak kos</title>
-    <script type="module" crossorigin src="/kostflow/app/assets/index-DgPcu8yn.js"></script>
-    <link rel="stylesheet" crossorigin href="/kostflow/app/assets/index-DdA5g4T3.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#103d32">
+<title>KostFlow pindah alamat</title>
+<link rel="icon" href="../welcome.webp">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:#eaf5ef;color:#103d32;font:16px/1.65 system-ui,sans-serif}
+main{background:white;border:1px solid #dce9e1;border-radius:22px;padding:clamp(20px,5vw,38px);width:min(100%,520px)}
+h1{line-height:1.2;font-size:clamp(24px,5vw,32px);letter-spacing:-.04em;margin:14px 0}
+img{display:block;margin:0 auto}
+a,button{font:inherit;font-weight:700;color:#047857}
+a{display:block;margin-top:18px;text-align:center}
+button{border:none;border-radius:12px;cursor:pointer;width:100%;padding:12px;background:#047857;color:white}
+small{display:block;line-height:1.55;margin:14px 0 20px;color:#436458}
+</style>
+</head>
+<body>
+<main>
+<img src="../welcome.webp" alt="" width="108" height="108">
+<h1>KostFlow pindah alamat</h1>
+<p id="status">Jika kamu pernah mencatat di sini, buka halaman ini di browser yang sama dengan JavaScript aktif untuk mengunduh cadangan.</p>
+<div id="steps" hidden>
+<p>Unduh cadangan, lalu pilih <strong>Pulihkan data</strong> di aplikasi baru. Jika sudah mulai mencatat di sana, buat cadangan baru lebih dulu karena pemulihan akan mengganti data di tujuan.</p>
+<small>File JSON berisi catatan pribadi. Simpan di tempat aman dan periksa saldo setelah pemulihan.</small>
+<button type="button" id="download">Unduh cadangan JSON</button>
+</div>
+<a id="destination" href="https://kostflow.andikafirmansyah.web.id/">Buka KostFlow di alamat baru ↗</a>
+</main>
+<script>
+const destination = document.getElementById('destination');
+const message = document.getElementById('status');
+if (new URLSearchParams(location.search).get('demo') === '1') {
+  location.replace(destination.href+'?demo=1');
+} else {
+  try {
+    const raw=localStorage.getItem('kostflow:v1');
+    if (raw === null) {
+      message.textContent='Tidak ada catatan KostFlow di browser ini. Membuka alamat baru…';
+      location.replace(destination.href);
+    } else {
+      message.textContent='Catatan di browser ini masih tersimpan di alamat lama. Kamu bisa memindahkannya sendiri tanpa mengirim data ke server.';
+      document.getElementById('steps').hidden=false;
+      document.getElementById('download').onclick=()=>{
+        const link=document.createElement('a');
+        link.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+        link.download='kostflow-'+new Date().toISOString().slice(0,10)+'.json';
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+      };
+    }
+  } catch {
+    message.textContent='Penyimpanan browser tidak dapat dibaca. Untuk mengambil catatan lama, izinkan penyimpanan situs dan buka kembali halaman ini di profil browser yang sama.';
+  }
+}
+</script>
+</body></html>
