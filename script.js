@@ -78,13 +78,40 @@ function initLanguage() {
 
 function initBackTop() {
   const link = document.querySelector("#backTop");
+  const controls = [
+    ...document.querySelectorAll(
+      "main a,main summary,main button,main label,main input,main textarea",
+    ),
+  ];
+  const slot = document.createElement("div");
+  slot.className = "back-top-slot";
+  link.before(slot);
+  slot.append(link);
   function sync() {
     link.hidden =
       scrollY + innerHeight >= document.documentElement.scrollHeight - 80 ||
       scrollY < Math.min(430, innerHeight * 0.65);
+    if (link.hidden || link.matches(":focus-visible")) return;
+    // Keep the floating shortcut clear of controls on narrower screens.
+    const box = slot.getBoundingClientRect();
+    const overlaps =
+      box.left <
+        document.querySelector("#portofolio").getBoundingClientRect().right &&
+      controls.some((control) => {
+        const r = control.getBoundingClientRect();
+        return (
+          r.right > box.left - 4 &&
+          r.left < box.right + 4 &&
+          r.top < box.bottom + 4 &&
+          r.bottom > box.top - 4
+        );
+      });
+    link.classList.toggle("obstructed", overlaps);
   }
   window.addEventListener("scroll", sync, { passive: true });
   window.addEventListener("pageshow", sync);
+  document.addEventListener("toggle", sync, true);
+  document.addEventListener("portfolio:language", sync);
   window.addEventListener("resize", sync);
   sync();
 }
@@ -169,7 +196,9 @@ function initActiveNavigation() {
     .filter((item) => item.section);
   let active = null;
   function update() {
-    const boundary = navbar.getBoundingClientRect().bottom + 24;
+    const boundary =
+      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
+      2;
     let next = null;
     for (const { link, section } of items) {
       if (section.getBoundingClientRect().top > boundary) break;

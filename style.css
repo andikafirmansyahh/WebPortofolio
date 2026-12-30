@@ -111,6 +111,8 @@ em {
 }
 /* Hero */
 .hero {
+  position: relative;
+  isolation: isolate;
   background:
     radial-gradient(ellipse at 75% 50%, #352053, transparent 56%),
     linear-gradient(#171025, #130f20);
@@ -133,6 +135,9 @@ em {
 }
 .hero-inner .row {
   margin-top: 32px;
+}
+.hero-inner .btn:not(.fill):not(:hover) {
+  background: #1a1229;
 }
 code,
 small {
@@ -215,7 +220,7 @@ article {
 .feature img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: contain;
   background: #073e33;
 }
@@ -231,14 +236,14 @@ form,
   justify-content: center;
 }
 .info h3 {
-  margin-top: 9px;
+  margin-top: 8px;
 }
 .feature h3 {
   font-size: 32px;
 }
 .info .row {
   margin-top: auto;
-  padding-top: 26px;
+  padding-top: 20px;
   gap: 12px;
 }
 .info p {
@@ -247,7 +252,7 @@ form,
 .tags {
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 20px;
+  margin-top: 16px;
 }
 small {
   font-size: 13px;
@@ -257,7 +262,8 @@ small {
   border-radius: 5px;
 }
 .art {
-  height: 240px;
+  min-height: 240px;
+  padding: 24px 0;
   display: grid;
   place-items: center;
   background: radial-gradient(ellipse at bottom, #957acb, #453464);
@@ -276,7 +282,7 @@ small {
 .planner-task {
   background: #282039;
   border-radius: 5px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   margin-top: 8px;
   font-size: 12px;
   display: flex;
@@ -321,13 +327,24 @@ small {
 .line {
   gap: 12px;
 }
+.panel .line svg {
+  align-self: start;
+  margin-top: 3px;
+}
+.panel .line b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
 .line svg,
 .social svg {
   color: var(--accent);
 }
 .panel .line {
+  display: grid;
+  grid-template-columns: 18px clamp(84px, 8vw, 104px) minmax(0, 1fr);
+  align-items: baseline;
   font-size: 15px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .panel .line span {
   color: #bbb0c9;
@@ -350,7 +367,7 @@ h4 svg {
 }
 .step {
   position: relative;
-  padding: 0 0 32px 28px;
+  padding: 0 0 36px 28px;
   border-left: 1px solid #54446a;
   margin-left: 9px;
 }
@@ -370,7 +387,7 @@ h4 svg {
 }
 .step h4 {
   font-size: 18px;
-  margin: 6px 0;
+  margin: 8px 0 4px;
 }
 .step p,
 .event p {
@@ -381,7 +398,7 @@ h4 svg {
   margin-bottom: 26px;
 }
 .event {
-  padding: 15px 0;
+  padding: 16px 0;
   border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -396,8 +413,20 @@ h4 svg {
 .event svg {
   color: var(--accent);
 }
-.event:last-child {
-  padding-bottom: 0;
+.step .study-focus {
+  margin-top: 12px;
+  color: #bdb3ce;
+  line-height: 1.7;
+}
+.event strong {
+  display: block;
+  line-height: 1.4;
+}
+.event .exp-summary-org {
+  margin-top: 4px;
+}
+.event .exp-date {
+  white-space: nowrap;
 }
 .tech {
   gap: 10px;
@@ -414,10 +443,12 @@ h4 svg {
   border: 1px solid var(--line);
   background: #211a30;
 }
-.tech i {
-  font:
-    800 15px Consolas,
-    monospace;
+.tech svg {
+  width: 20px;
+  height: 20px;
+}
+.tech small {
+  min-height: 44px;
 }
 .contact {
   align-items: center;
@@ -427,7 +458,9 @@ h4 svg {
   max-width: 440px;
 }
 .social {
-  margin-top: 18px;
+  min-height: 36px;
+  margin-top: 8px;
+  gap: 12px;
   font-size: 15px;
 }
 .social svg:last-child {
@@ -442,7 +475,7 @@ form {
 .form-group input,
 .form-group textarea {
   display: block;
-  margin-top: 7px;
+  margin-top: 8px;
   border: 1px solid #413652;
   border-radius: 7px;
   padding: 12px 14px;
@@ -472,7 +505,8 @@ footer .row {
   display: none !important;
 }
 html {
-  scroll-padding-top: 105px;
+  --nav-gap: 32px;
+  scroll-padding-top: calc(85px + var(--nav-gap));
   color-scheme: dark;
 }
 a,
@@ -565,17 +599,27 @@ button:hover {
 }
 #motion {
   position: absolute;
-  bottom: 0;
+  top: 0;
   right: 0;
+  border-radius: 50%;
+  background: #191326bb;
 }
 #motion svg {
   width: 15px;
 }
-#backTop {
+.back-top-slot {
   position: fixed;
-  bottom: 18px;
-  right: 14px;
-  z-index: 2;
+  pointer-events: none;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  z-index: 4;
+}
+#backTop {
+  pointer-events: auto;
+  width: 100%;
+  height: 100%;
 }
 #backTop svg {
   fill: currentColor;
@@ -593,9 +637,7 @@ h2:after {
 .kf-art:focus-visible {
   outline-offset: -4px;
 }
-.feature img {
-  height: auto;
-}
+
 #plannerDemo {
   border: none;
   padding: 0;
@@ -623,7 +665,7 @@ progress {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
-  margin-top: 7px;
+  margin-top: 8px;
 }
 progress {
   width: 100%;
@@ -658,7 +700,7 @@ summary::-webkit-details-marker {
 }
 .project-notes:has(.btn) {
   margin-top: auto;
-  padding-top: 26px;
+  padding-top: 20px;
 }
 .case-study dt {
   margin-top: 14px;
@@ -758,6 +800,103 @@ details[open] summary svg {
     filter: drop-shadow(0 0 18px #ba80ff40) brightness(1.06);
   }
 }
+/* Two repeating tiles travel exactly one diagonal per loop. */
+.pixel-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #0004 15%,
+    #0004 40%,
+    #000 53%,
+    #0009 75%,
+    #000 98%
+  );
+}
+.pixel-sky > div {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--tile-h)) calc(-1 * var(--tile-w));
+  background-size: var(--tile-w) var(--tile-h);
+  image-rendering: pixelated;
+  animation: drift var(--speed) linear infinite paused;
+}
+.stars-far {
+  --tile-w: 624px;
+  --tile-h: 464px;
+  --speed: 88s;
+  opacity: 0.29;
+  background-image: url(images/sky-1.png);
+  background-position: -65px -70px;
+}
+.stars-near {
+  --tile-w: 780px;
+  --tile-h: 580px;
+  --speed: 64s;
+  opacity: 0.39;
+  background-image: url(images/sky-0.png);
+  background-position: 45px 10px;
+}
+@keyframes drift {
+  to {
+    transform: translate3d(var(--tile-w), calc(-1 * var(--tile-h)), 0);
+  }
+}
+[data-motion="playing"]:not(.tab-hidden) .pixel-sky > div {
+  animation-play-state: running;
+}
+#backTop.obstructed {
+  position: fixed;
+  top: 20px;
+  left: calc(max(48px, (100vw - 1160px) / 2) + 222px);
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 1060px) {
+  #backTop.obstructed {
+    left: 104px;
+  }
+}
+@media (max-width: 700px) {
+  #backTop.obstructed {
+    left: 82px;
+    top: 13px;
+    width: 40px;
+    height: 40px;
+  }
+  .pixel-sky {
+    mask-image: linear-gradient(
+      #000,
+      #0004 12%,
+      #0004 56%,
+      #000 69%,
+      #0009 86%,
+      #000
+    );
+  }
+  .stars-far {
+    --tile-w: 702px;
+    --tile-h: 522px;
+    opacity: 0.25;
+    background-position: 6px -28px;
+  }
+  .stars-near {
+    --tile-w: 858px;
+    --tile-h: 638px;
+    opacity: 0.32;
+    background-position: 80px -67px;
+  }
+  .step {
+    padding-bottom: 24px;
+  }
+  .event {
+    padding: 14px 0;
+  }
+}
+
 /* Responsive layout */
 @media (max-width: 1200px) {
   h1 {
@@ -774,7 +913,7 @@ details[open] summary svg {
     font-size: 13px;
   }
   .grid:not(.contact, .about) .info .row {
-    gap: 8px;
+    gap: 12px;
   }
   .about,
   .contact,
@@ -957,7 +1096,8 @@ details[open] summary svg {
     font-size: 25px;
   }
   .art {
-    height: 188px;
+    min-height: 216px;
+    padding: 18px 0;
   }
   .planner {
     width: 85%;
@@ -970,7 +1110,7 @@ details[open] summary svg {
   .feature .info .row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
   }
   .feature .fill {
     grid-column: span 2;
@@ -999,6 +1139,7 @@ details[open] summary svg {
     font-size: 23px;
   }
   .panel .line {
+    grid-template-columns: 18px 78px minmax(0, 1fr);
     font-size: 13px;
     gap: 8px;
   }
@@ -1017,7 +1158,7 @@ details[open] summary svg {
     grid-column: 2;
     grid-row: 1/3;
   }
-  .event code {
+  .event .exp-date {
     font-size: 13px;
   }
   .tech small {
@@ -1086,21 +1227,20 @@ details[open] summary svg {
     width: 85%;
     padding: 10px 12px;
   }
-  .art {
-    height: 204px;
-  }
+
   .planner-task {
     padding: 4px 8px;
     margin-top: 5px;
   }
   html {
-    scroll-padding-top: 82px;
+    --nav-gap: 24px;
+    scroll-padding-top: calc(67px + var(--nav-gap));
   }
-  #backTop {
-    width: 34px;
-    height: 34px;
-    right: 6px;
-    bottom: 10px;
+  .back-top-slot {
+    width: 40px;
+    height: 40px;
+    right: 16px;
+    bottom: max(20px, env(safe-area-inset-bottom));
   }
   .nav-container .row:last-child {
     gap: 6px;
@@ -1134,6 +1274,7 @@ details[open] summary svg {
     font-size: 13px;
   }
   .panel .line {
+    grid-template-columns: 16px 66px minmax(0, 1fr);
     font-size: 12px;
   }
   .qr div {
