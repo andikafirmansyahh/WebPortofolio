@@ -1301,3 +1301,11 @@ details[open] summary svg {
     flex-wrap: wrap;
   }
 }
+
+/* Qraft */
+.qraft-project{scroll-margin-top:96px}
+.qraft-project .qraft-art{display:flex;align-items:center;background:#2146df;overflow:hidden}
+.qraft-project .qraft-art img{background:#2146df}
+.qraft-project a:focus-visible{outline:3px solid var(--mint);outline-offset:-4px}
+.qraft-project .info .row{display:flex;flex-wrap:wrap}
+@media(max-width:720px){.qraft-project .info .row{display:flex}.qraft-project .info .row .btn{flex:1;justify-content:center}}
