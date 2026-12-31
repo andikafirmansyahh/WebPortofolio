@@ -327,8 +327,3 @@ initMotion();
 
 initLanguage();
 initBackTop();
-
-const sourcePanel = document.getElementById("qraft-source");
-sourcePanel.querySelector('a[href="#contact"]').addEventListener("click", () => {
-  sourcePanel.hidePopover();
-});

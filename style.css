@@ -1282,34 +1282,3 @@ details[open] summary svg {
 .planner-project {margin-bottom:0}
 .planner-project .info .row {display:flex;flex-wrap:wrap}
 @media(max-width:700px){.planner-project .info .btn{flex:1}}
-.qraft-project button.ghost {
-  background: transparent;
-  font-family: inherit;
-  cursor: pointer;
-}
-.qraft-project button.ghost:hover {background: #392951}
-#qraft-source {
-  margin: auto;
-  width: min(430px, 100% - 32px);
-  padding: 26px;
-  background: var(--panel);
-  color: inherit;
-  border: 1px solid #564469;
-  border-radius: 16px;
-}
-#qraft-source::backdrop {background: #0a0616ba}
-#qraft-source h4 {font-size: 21px; margin: 0 34px 12px 0}
-.close-source {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 44px;
-  height: 44px;
-  font-size: 26px;
-  background: transparent;
-  color: var(--accent);
-  border: 0;
-  cursor: pointer;
-}
-.source-actions {display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px}
-.source-actions a {flex: 1}
