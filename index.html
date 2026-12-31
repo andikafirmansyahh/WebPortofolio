@@ -329,6 +329,35 @@
                             d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
                           ></path>
                         </svg></a>
+              <button type="button" class="btn ghost" popovertarget="qraft-source" aria-haspopup="dialog"
+                ><span data-en="Source code">Kode sumber</span
+                ><!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-code"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m16 18 6-6-6-6"></path>
+                  <path d="m8 6-6 6 6 6"></path>
+                </svg>
+              </button>
+            </div>
+            <div id="qraft-source" role="dialog" aria-labelledby="qraft-source-title" popover>
+              <button class="close-source" type="button" popovertarget="qraft-source" popovertargetaction="hide" aria-label="Tutup / Close">×</button>
+              <h4 id="qraft-source-title" data-en="Qraft source code">Kode sumber Qraft</h4>
+              <p data-en="This repository is private. If you have access, sign in to GitHub to view the code. Otherwise, contact me to request access.">Repositori ini privat. Jika sudah memiliki akses, masuk ke GitHub untuk melihat kode. Untuk meminta akses, hubungi saya melalui halaman kontak.</p>
+              <div class="source-actions">
+                <a class="btn fill" href="#contact" data-en="Request access">Minta akses</a>
+                <a class="btn" href="https://github.com/andikafirmansyahh/Qraft" target="_blank" rel="noopener noreferrer" data-en="Open GitHub">Buka GitHub</a>
+              </div>
             </div>
           </div>
         </article>
@@ -445,144 +474,96 @@
             </div>
           </div>
         </article>
-        <div class="grid">
-          <article>
-            <div class="art">
-              <div class="planner">
-                ITERA Study Planner
-                <fieldset class="planner-demo" id="plannerDemo">
-                  <legend data-en="Try Study Planner">
-                    Coba Study Planner
-                  </legend>
+        <article class="feature planner-project">
+          <div class="art">
+            <div class="planner">
+              ITERA Study Planner
+              <fieldset class="planner-demo" id="plannerDemo">
+                <legend data-en="Try Study Planner">
+                  Coba Study Planner
+                </legend>
 
-                  <label class="planner-task">
-                    <input type="checkbox" checked="" />
-                    <span data-en="Read the HTML module">Baca modul HTML</span>
-                  </label>
+                <label class="planner-task">
+                  <input type="checkbox" checked="" />
+                  <span data-en="Read the HTML module">Baca modul HTML</span>
+                </label>
 
-                  <label class="planner-task">
-                    <input type="checkbox" />
-                    <span data-en="Practice CSS layouts"
-                      >Latihan layout CSS</span
-                    >
-                  </label>
+                <label class="planner-task">
+                  <input type="checkbox" />
+                  <span data-en="Practice CSS layouts"
+                    >Latihan layout CSS</span
+                  >
+                </label>
 
-                  <label class="planner-task">
-                    <input type="checkbox" />
-                    <span data-en="Finish the JavaScript assignment"
-                      >Kerjakan tugas JavaScript</span
-                    >
-                  </label>
+                <label class="planner-task">
+                  <input type="checkbox" />
+                  <span data-en="Finish the JavaScript assignment"
+                    >Kerjakan tugas JavaScript</span
+                  >
+                </label>
 
-                  <div class="planner-summary">
-                    <label for="plannerProgress" data-en="Study progress"
-                      >Progres belajar</label
-                    >
-                    <output id="plannerCount" aria-live="polite"
-                      >1/3 selesai</output
-                    >
-                  </div>
+                <div class="planner-summary">
+                  <label for="plannerProgress" data-en="Study progress"
+                    >Progres belajar</label
+                  >
+                  <output id="plannerCount" aria-live="polite"
+                    >1/3 selesai</output
+                  >
+                </div>
 
-                  <progress id="plannerProgress" value="1" max="3"></progress>
-                </fieldset>
-              </div>
+                <progress id="plannerProgress" value="1" max="3"></progress>
+              </fieldset>
             </div>
-            <div class="info">
-              <code data-en="Web app">Aplikasi web</code>
-              <h3>ITERA Interactive Study Planner</h3>
-              <p
-                data-en="Plan study sessions, track deadlines and check daily progress in one place."
-              >
-                Susun jadwal belajar, pantau tenggat tugas, dan lihat progres
-                harian dalam satu halaman.
-              </p>
-              <div class="tags">
-                <small>HTML</small><small>CSS</small><small>JavaScript</small>
-              </div>
-              <details class="project-notes">
-                <summary data-en="Behind the project">Di balik proyek</summary>
-                <dl class="case-study">
-                  <dt data-en="The problem">Masalah</dt>
-                  <dd
-                    data-en="When assignments are due around the same time, students need to see what’s urgent and what’s already done."
-                  >
-                    Saat beberapa tugas jatuh tempo berdekatan, mahasiswa perlu
-                    melihat mana yang mendesak dan mana yang sudah selesai.
-                  </dd>
-                  <dt data-en="How it works">Cara kerja</dt>
-                  <dd
-                    data-en="Enter a title, deadline, and priority. Filter by status to see unfinished work. Check a task in the demo to see how the progress bar responds."
-                  >
-                    Masukkan judul, tenggat, dan prioritas tugas. Filter
-                    berdasarkan status untuk melihat tugas yang tersisa. Coba
-                    centang satu tugas di demo untuk melihat progres berubah.
-                  </dd>
-                  <dt data-en="Data storage">Penyimpanan data</dt>
-                  <dd
-                    data-en="JavaScript saves tasks in localStorage. They survive closing the page, but do not sync across devices and can be lost if you clear site data."
-                  >
-                    JavaScript menyimpan daftar tugas di localStorage. Tugas
-                    tetap ada setelah halaman ditutup, tetapi tidak tersinkron
-                    antarperangkat dan bisa hilang jika data situs dihapus.
-                  </dd>
-                </dl>
-              </details>
-              <div class="row">
-                <a
-                  class="btn fill"
-                  href="https://study-planner-eight-woad-13.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Live Demo<!-- @license lucide-static v1.97.0 - ISC -->
-                  <svg
-                    class="lucide lucide-arrow-up-right"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 7h10v10"></path>
-                    <path d="M7 17 17 7"></path>
-                  </svg> </a
-                ><a
-                  class="btn"
-                  href="https://github.com/andikafirmansyahh/Study-planner"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span data-en="Source code">Kode sumber</span
-                  ><!-- @license lucide-static v1.97.0 - ISC -->
-                  <svg
-                    class="lucide lucide-code"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m16 18 6-6-6-6"></path>
-                    <path d="m8 6-6 6 6 6"></path>
-                  </svg>
-                </a>
-              </div>
+          </div>
+          <div class="info">
+            <code data-en="Web app">Aplikasi web</code>
+            <h3>ITERA Interactive Study Planner</h3>
+            <p
+              data-en="Plan study sessions, track deadlines and check daily progress in one place."
+            >
+              Susun jadwal belajar, pantau tenggat tugas, dan lihat progres
+              harian dalam satu halaman.
+            </p>
+            <div class="tags">
+              <small>HTML</small><small>CSS</small><small>JavaScript</small>
             </div>
-          </article>
-          <article>
-            <div class="art qr">
-              <div>
-                <!-- @license lucide-static v1.97.0 - ISC -->
+            <details class="project-notes">
+              <summary data-en="Behind the project">Di balik proyek</summary>
+              <dl class="case-study">
+                <dt data-en="The problem">Masalah</dt>
+                <dd
+                  data-en="When assignments are due around the same time, students need to see what’s urgent and what’s already done."
+                >
+                  Saat beberapa tugas jatuh tempo berdekatan, mahasiswa perlu
+                  melihat mana yang mendesak dan mana yang sudah selesai.
+                </dd>
+                <dt data-en="How it works">Cara kerja</dt>
+                <dd
+                  data-en="Enter a title, deadline, and priority. Filter by status to see unfinished work. Check a task in the demo to see how the progress bar responds."
+                >
+                  Masukkan judul, tenggat, dan prioritas tugas. Filter
+                  berdasarkan status untuk melihat tugas yang tersisa. Coba
+                  centang satu tugas di demo untuk melihat progres berubah.
+                </dd>
+                <dt data-en="Data storage">Penyimpanan data</dt>
+                <dd
+                  data-en="JavaScript saves tasks in localStorage. They survive closing the page, but do not sync across devices and can be lost if you clear site data."
+                >
+                  JavaScript menyimpan daftar tugas di localStorage. Tugas
+                  tetap ada setelah halaman ditutup, tetapi tidak tersinkron
+                  antarperangkat dan bisa hilang jika data situs dihapus.
+                </dd>
+              </dl>
+            </details>
+            <div class="row">
+              <a
+                class="btn fill"
+                href="https://study-planner-eight-woad-13.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Live Demo<!-- @license lucide-static v1.97.0 - ISC -->
                 <svg
-                  class="lucide lucide-qr-code"
+                  class="lucide lucide-arrow-up-right"
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
                   height="24"
@@ -594,84 +575,36 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <rect width="5" height="5" x="3" y="3" rx="1"></rect>
-                  <rect width="5" height="5" x="16" y="3" rx="1"></rect>
-                  <rect width="5" height="5" x="3" y="16" rx="1"></rect>
-                  <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
-                  <path d="M21 21v.01"></path>
-                  <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
-                  <path d="M3 12h.01"></path>
-                  <path d="M12 3h.01"></path>
-                  <path d="M12 16v.01"></path>
-                  <path d="M16 12h1"></path>
-                  <path d="M21 12v.01"></path>
-                  <path d="M12 21v-1"></path>
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg> </a
+              ><a
+                class="btn"
+                href="https://github.com/andikafirmansyahh/Study-planner"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span data-en="Source code">Kode sumber</span
+                ><!-- @license lucide-static v1.97.0 - ISC -->
+                <svg
+                  class="lucide lucide-code"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m16 18 6-6-6-6"></path>
+                  <path d="m8 6-6 6 6 6"></path>
                 </svg>
-                QR CODE<br />GENERATOR
-              </div>
+              </a>
             </div>
-            <div class="info">
-              <code style="color: #f6c979" data-en="In development"
-                >Dalam pengembangan</code
-              >
-              <h3>QR Code Generator</h3>
-              <p
-                data-en="Turn text or a link into a QR code with a live preview and image download."
-              >
-                Ubah teks atau tautan menjadi kode QR dengan pratinjau langsung
-                dan unduhan gambar.
-              </p>
-              <div class="tags">
-                <small>React</small><small>CSS</small><small>QRCode.js</small>
-              </div>
-              <details class="project-notes">
-                <summary class="btn">
-                  <span data-en="Project roadmap">Rencana proyek</span
-                  ><!-- @license lucide-static v1.97.0 - ISC -->
-                  <svg
-                    class="lucide lucide-chevron-down"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m6 9 6 6 6-6"></path>
-                  </svg>
-                </summary>
-                <dl class="case-study">
-                  <dt data-en="Goal">Tujuan</dt>
-                  <dd
-                    data-en="Make it easy to share a link or text as a QR code that fits on a poster."
-                  >
-                    Memudahkan pengguna membagikan tautan atau teks dalam bentuk
-                    kode QR yang siap ditempel di poster.
-                  </dd>
-                  <dt data-en="Planned workflow">Alur yang direncanakan</dt>
-                  <dd
-                    data-en="Type text or paste a link, review the live preview, then download a PNG."
-                  >
-                    Ketik teks atau tempel tautan, periksa pratinjau yang
-                    berubah saat mengetik, lalu unduh gambar PNG.
-                  </dd>
-                  <dt data-en="Technical approach">Rencana teknis</dt>
-                  <dd
-                    data-en="React will manage the input and preview, while QRCode.js will generate the code. Downloaded images need to be tested with phone scanners before release."
-                  >
-                    React akan mengelola input dan pratinjau, sementara
-                    QRCode.js akan membuat kode QR. Sebelum rilis, hasil unduhan
-                    perlu diuji dengan pemindai ponsel.
-                  </dd>
-                </dl>
-              </details>
-            </div>
-          </article>
-        </div>
+          </div>
+        </article>
       </section>
       <section id="about" tabindex="-1" class="section">
         <h2>
