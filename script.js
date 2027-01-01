@@ -27,7 +27,7 @@ function initLanguage() {
       "Projects, experience, and contact details for Andika Firmansyah, an Informatics student at ITERA and front-end developer in Lampung, Indonesia.",
     );
     document
-      .querySelector(".logo")
+      .querySelector(".brand")
       .setAttribute(
         "aria-label",
         translate("Andika Firmansyah, beranda", "Andika Firmansyah, home"),
@@ -53,14 +53,23 @@ function initLanguage() {
   apply(lang);
   group.addEventListener("click", (event) => {
     const choice = event.target.closest("button");
-    if (!choice || choice.lang === document.documentElement.lang) return;
+    if (!choice) return;
+    const compact =
+      matchMedia("(min-width:921px)").matches &&
+      !group.closest(".site-nav").classList.contains("open");
+    const next = compact ? translate("en", "id") : choice.lang;
+    if (next === document.documentElement.lang) return;
     const anchor = [...document.querySelectorAll("main > section")]
       .filter((section) => section.getBoundingClientRect().top <= 85)
       .pop();
     const before = anchor?.getBoundingClientRect().top;
     const atEnd =
       scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    apply(choice.lang);
+    apply(next);
+    if (compact)
+      group
+        .querySelector('[aria-pressed="true"]')
+        .focus({ preventScroll: true });
     if (anchor)
       window.scrollBy({
         top: atEnd
@@ -69,7 +78,7 @@ function initLanguage() {
         behavior: "instant",
       });
     try {
-      localStorage.setItem(key, choice.lang);
+      localStorage.setItem(key, next);
     } catch {
       /* Penyimpanan dinonaktifkan. */
     }
@@ -143,82 +152,122 @@ function initMotion() {
 }
 
 function initNavigation() {
-  const menu = document.querySelector("#navMenu");
+  const rail = document.querySelector(".site-nav");
+  const expand = document.querySelector("#railToggle");
   const toggle = document.querySelector("#mobileToggle");
-  if (!menu || !toggle) return;
-  function setMenu(open) {
-    menu.classList.toggle("active", open);
-    toggle.setAttribute("aria-expanded", String(open));
+  const sheet = document.querySelector("#moreMenu");
+  const close = document.querySelector("#closeMenu");
+  const shade = document.querySelector(".menu-shade");
+  const mobile = matchMedia("(max-width:920px)");
+  const sections = [...document.querySelectorAll("main > section[id]")];
+  const links = [...document.querySelectorAll(".nav-link")];
+  const background = [
+    ...document.querySelectorAll(
+      "main, footer, .brand-row, .nav-tools, .skip, #backTop",
+    ),
+  ];
+
+  function labels() {
+    expand.setAttribute(
+      "aria-label",
+      rail.classList.contains("open")
+        ? translate("Tutup sidebar", "Collapse sidebar")
+        : translate("Buka sidebar", "Expand sidebar"),
+    );
+    close.setAttribute("aria-label", translate("Tutup menu", "Close menu"));
     toggle.setAttribute(
       "aria-label",
-      open ? translate("Tutup", "Close") : "Menu",
+      sheet.hidden
+        ? translate("Menu lainnya", "More options")
+        : translate("Tutup menu", "Close menu"),
     );
+    document.querySelectorAll("#languages button").forEach((button) => {
+      const compact = !mobile.matches && !rail.classList.contains("open");
+      button.setAttribute(
+        "aria-label",
+        compact
+          ? translate("Ganti ke bahasa Inggris", "Switch to Indonesian")
+          : button.lang === "id"
+            ? "Bahasa Indonesia"
+            : "English",
+      );
+    });
   }
-  toggle.addEventListener("click", () => {
-    setMenu(!menu.classList.contains("active"));
-    if (menu.classList.contains("active"))
-      menu.querySelector("a").focus({ preventScroll: true });
-  });
-  menu.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenu(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu.classList.contains("active")) {
-      setMenu(false);
-      toggle.focus();
-    }
-  });
-  document.addEventListener("focusin", (event) => {
-    if (
-      !menu.contains(event.target) &&
-      event.target !== toggle &&
-      menu.classList.contains("active")
-    )
-      setMenu(false);
-  });
-  matchMedia("(max-width:920px)").addEventListener("change", () =>
-    setMenu(false),
-  );
-  document.addEventListener("portfolio:language", () => setMenu(false));
-  menu.parentElement.classList.add("enhanced");
-}
 
-function initActiveNavigation() {
-  const navbar = document.querySelector(".navbar");
-  const links = [...document.querySelectorAll("#navMenu .nav-link")];
-  if (!navbar || !links.length) return;
-  // Bagian tanpa tautan tersendiri mengikuti menu sebelumnya.
-  const items = links
-    .map((link) => ({
-      link,
-      section: document.getElementById(link.hash.slice(1)),
-    }))
-    .filter((item) => item.section);
-  let active = null;
-  function update() {
-    const boundary =
-      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
-      2;
-    let next = null;
-    for (const { link, section } of items) {
-      if (section.getBoundingClientRect().top > boundary) break;
-      next = link;
-    }
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2)
-      next = items.at(-1)?.link;
-    if (next === active) return;
-    active?.removeAttribute("aria-current");
-    next?.setAttribute("aria-current", "location");
-    active = next;
+  function setRail(open) {
+    rail.classList.toggle("open", open);
+    expand.setAttribute("aria-expanded", String(open));
+    labels();
   }
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  window.addEventListener("pageshow", update);
-  document.addEventListener("portfolio:language", () =>
-    requestAnimationFrame(update),
+
+  // Use the actual section positions, including after a translation or expanded project.
+  let last;
+  function markSection() {
+    const boundary = Math.max(60, innerHeight * 0.22);
+    const end =
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const section = end
+      ? sections.at(-1)
+      : sections.findLast(
+          (item) => item.getBoundingClientRect().top <= boundary,
+        ) || sections[0];
+    const key = section.id + sheet.hidden + mobile.matches;
+    if (key === last) return;
+    last = key;
+    const secondary = section.id === "experience" || section.id === "skills";
+    for (const link of links) {
+      const selected = link.hash === "#" + section.id;
+      if (selected) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+      link.classList.toggle("current", selected && sheet.hidden);
+    }
+    toggle.classList.toggle("current", !sheet.hidden || secondary);
+    if (secondary) toggle.setAttribute("aria-current", "location");
+    else toggle.removeAttribute("aria-current");
+  }
+  function setSheet(open, restore = false) {
+    sheet.hidden = shade.hidden = !open;
+    document.documentElement.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    for (const element of background) element.inert = open;
+    if (open) close.focus({ preventScroll: true });
+    else if (restore) toggle.focus({ preventScroll: true });
+    labels();
+    markSection();
+  }
+  expand.hidden = toggle.hidden = false;
+  expand.addEventListener("click", () =>
+    setRail(!rail.classList.contains("open")),
   );
-  document.addEventListener("toggle", update, true);
-  update();
+  toggle.addEventListener("click", () => setSheet(sheet.hidden, !sheet.hidden));
+  close.addEventListener("click", () => setSheet(false, true));
+  shade.addEventListener("click", () => setSheet(false, true));
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (!sheet.hidden) setSheet(false, true);
+    else if (rail.classList.contains("open")) {
+      setRail(false);
+      expand.focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!sheet.hidden && link) setSheet(false, link.hasAttribute("download"));
+  });
+  mobile.addEventListener("change", () => {
+    setSheet(false);
+    setRail(false);
+  });
+  window.addEventListener("scroll", markSection, { passive: true });
+  window.addEventListener("pageshow", markSection);
+  window.addEventListener("resize", markSection);
+  document.addEventListener("portfolio:language", () => {
+    labels();
+    requestAnimationFrame(markSection);
+  });
+  const observer = new ResizeObserver(markSection);
+  for (const section of sections) observer.observe(section);
+  markSection();
 }
 
 function initContactForm() {
@@ -302,7 +351,6 @@ function initContactForm() {
 }
 
 initNavigation();
-initActiveNavigation();
 initContactForm();
 initMotion();
 
