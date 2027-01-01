@@ -221,24 +221,6 @@ function initActiveNavigation() {
   update();
 }
 
-function initPlannerDemo() {
-  const demo = document.querySelector("#plannerDemo");
-  if (!demo) return;
-  const tasks = [...demo.querySelectorAll('input[type="checkbox"]')];
-  const count = demo.querySelector("#plannerCount");
-  const progress = demo.querySelector("#plannerProgress");
-  if (!tasks.length || !count || !progress) return;
-  progress.max = tasks.length;
-  function update() {
-    const completed = tasks.filter((task) => task.checked).length;
-    count.textContent = `${completed}/${tasks.length} ${translate("selesai", "done")}`;
-    progress.value = completed;
-  }
-  document.addEventListener("portfolio:language", update);
-  demo.addEventListener("change", update);
-  update();
-}
-
 function initContactForm() {
   const form = document.querySelector("#contactForm");
   const success = document.querySelector("#contactSuccess");
@@ -321,7 +303,6 @@ function initContactForm() {
 
 initNavigation();
 initActiveNavigation();
-initPlannerDemo();
 initContactForm();
 initMotion();
 

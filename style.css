@@ -269,30 +269,6 @@ small {
   background: radial-gradient(ellipse at bottom, #957acb, #453464);
   overflow: hidden;
 }
-.planner {
-  width: 75%;
-  padding: 12px 16px;
-  border: 1px solid #a28cc3;
-  background: #191427;
-  border-radius: 12px;
-  box-shadow: 0 12px 24px #160c273d;
-  font-size: 14px;
-  font-weight: 700;
-}
-.planner-task {
-  background: #282039;
-  border-radius: 5px;
-  padding: 5px 10px;
-  margin-top: 8px;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.planner svg {
-  width: 15px;
-  color: var(--mint);
-}
 .about,
 .contact {
   grid-template-columns: 1.15fr 1fr;
@@ -617,11 +593,6 @@ h2:after {
   outline-offset: -4px;
 }
 
-#plannerDemo {
-  border: none;
-  padding: 0;
-  min-width: 0;
-}
 legend {
   position: absolute;
   clip-path: inset(50%);
@@ -629,29 +600,7 @@ legend {
   height: 1px;
   overflow: hidden;
 }
-.planner-task {
-  cursor: pointer;
-}
-.planner-task input,
-progress {
-  accent-color: var(--mint);
-}
-.planner-task input:checked + span {
-  text-decoration: line-through;
-  color: #c9bfd8;
-}
-.planner-summary {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  margin-top: 8px;
-}
-progress {
-  width: 100%;
-  display: block;
-  height: 6px;
-  margin-top: 5px;
-}
+
 summary {
   list-style: none;
 }
@@ -986,9 +935,6 @@ details[open] summary svg {
   .timeline {
     grid-template-columns: 40fr 60fr;
   }
-  .planner {
-    width: 90%;
-  }
   .feature .info {
     padding: 18px;
   }
@@ -1077,14 +1023,6 @@ details[open] summary svg {
   .art {
     min-height: 216px;
     padding: 18px 0;
-  }
-  .planner {
-    width: 85%;
-    padding: 12px;
-  }
-  .planner-task {
-    margin-top: 5px;
-    padding: 4px 8px;
   }
   .feature .info .row {
     display: grid;
@@ -1199,15 +1137,7 @@ details[open] summary svg {
   .about .line span {
     min-width: 78px;
   }
-  .planner {
-    width: 85%;
-    padding: 10px 12px;
-  }
 
-  .planner-task {
-    padding: 4px 8px;
-    margin-top: 5px;
-  }
   html {
     --nav-gap: 24px;
     scroll-padding-top: calc(67px + var(--nav-gap));
@@ -1235,9 +1165,6 @@ details[open] summary svg {
   .hero-inner .row,
   .info .row {
     gap: 7px;
-  }
-  .planner {
-    width: 94%;
   }
   .info {
     padding: 16px;
@@ -1279,6 +1206,7 @@ details[open] summary svg {
 .qraft-project .qraft-art{display:flex;align-items:center;background:#2146df;overflow:hidden}
 .qraft-project .qraft-art img{background:#2146df}
 .qraft-project a:focus-visible{outline:3px solid var(--mint);outline-offset:-4px}
-.planner-project {margin-bottom:0}
-.planner-project .info .row {display:flex;flex-wrap:wrap}
-@media(max-width:700px){.planner-project .info .btn{flex:1}}
+.kf-project{margin-bottom:0}
+
+/* Studora */
+.studora-project{scroll-margin-top:96px}.studora-project .info .row{display:flex;flex-wrap:wrap}.studora-project .studora-art{display:flex;align-items:center;overflow:hidden;background:#4130a9}.studora-project .studora-art img{background:#4130a9;width:100%;height:auto}.studora-project a:focus-visible{outline:3px solid var(--mint);outline-offset:-4px}.studora-project .row{flex-wrap:wrap}.studora-project .btn{white-space:nowrap}@media(max-width:720px){.studora-project .info .row{display:flex}.studora-project .info .row .btn{flex:1;justify-content:center}}

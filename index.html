@@ -276,6 +276,29 @@
           <code aria-hidden="true">01</code
           ><span data-en="Selected work">Karya pilihan</span>
         </h2>
+        <article class="feature studora-project" id="proyek-studora">
+          <a class="studora-art" href="studora/"><img src="studora/sampul.webp" alt="Studora" width="1440" height="844" loading="lazy"></a>
+          <div class="info">
+            <code style="color:var(--mint)" data-en="UI/UX + Web app">UI/UX + Aplikasi web</code>
+            <h3>Studora</h3>
+            <p data-en="80 minutes of work and only an hour free. Studora breaks assignments into focus blocks, accounts for breaks and shows how much time is still missing.">Tugas 80 menit, waktu luang hanya satu jam. Studora membagi tugas menjadi blok fokus, memperhitungkan jeda, dan menunjukkan sisa waktu yang perlu dicari.</p>
+            <div class="tags"><small>UI/UX</small><small>React</small><small>TypeScript</small></div>
+            <details class="project-notes">
+              <summary data-en="Behind the project">Di balik proyek</summary>
+              <dl class="case-study">
+                <dt data-en="My role">Peran saya</dt>
+                <dd data-en="I designed the task, calendar and focus flows, built the web app and tested recovery after a failed save.">Saya merancang alur tugas, kalender dan fokus, membangun aplikasi web, lalu menguji pemulihan saat penyimpanan gagal.</dd>
+                <dt data-en="Design decision">Keputusan desain</dt>
+                <dd data-en="A draft separates the initial shortfall from work left after breaks. Students can adjust it before adding blocks to the calendar.">Draf membedakan kekurangan waktu awal dari pekerjaan yang belum terjadwal setelah jeda. Mahasiswa bisa meninjaunya sebelum menambahkan blok ke kalender.</dd>
+              </dl>
+            </details>
+            <div class="row">
+              <a class="btn fill" href="https://studora.andikafirmansyah.web.id/" target="_blank" rel="noopener noreferrer">Live Demo <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+              <a class="btn" href="studora/"><span data-en="Case study">Studi kasus</span> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg></a>
+              <a class="btn ghost" href="https://github.com/andikafirmansyahh/Studora" target="_blank" rel="noopener noreferrer"><span data-en="Source code">Kode sumber</span> <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
         <article class="feature qraft-project" id="proyek-qraft">
           <a href="qraft/" class="qraft-art"><img src="qraft/sampul.webp" alt="Qraft" width="1440" height="844" loading="lazy"></a>
           <div class="info">
@@ -445,137 +468,6 @@
               ><a
                 class="btn ghost"
                 href="https://github.com/andikafirmansyahh/KostFlow"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><span data-en="Source code">Kode sumber</span
-                ><!-- @license lucide-static v1.97.0 - ISC -->
-                <svg
-                  class="lucide lucide-code"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m16 18 6-6-6-6"></path>
-                  <path d="m8 6-6 6 6 6"></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </article>
-        <article class="feature planner-project">
-          <div class="art">
-            <div class="planner">
-              ITERA Study Planner
-              <fieldset class="planner-demo" id="plannerDemo">
-                <legend data-en="Try Study Planner">
-                  Coba Study Planner
-                </legend>
-
-                <label class="planner-task">
-                  <input type="checkbox" checked="" />
-                  <span data-en="Read the HTML module">Baca modul HTML</span>
-                </label>
-
-                <label class="planner-task">
-                  <input type="checkbox" />
-                  <span data-en="Practice CSS layouts"
-                    >Latihan layout CSS</span
-                  >
-                </label>
-
-                <label class="planner-task">
-                  <input type="checkbox" />
-                  <span data-en="Finish the JavaScript assignment"
-                    >Kerjakan tugas JavaScript</span
-                  >
-                </label>
-
-                <div class="planner-summary">
-                  <label for="plannerProgress" data-en="Study progress"
-                    >Progres belajar</label
-                  >
-                  <output id="plannerCount" aria-live="polite"
-                    >1/3 selesai</output
-                  >
-                </div>
-
-                <progress id="plannerProgress" value="1" max="3"></progress>
-              </fieldset>
-            </div>
-          </div>
-          <div class="info">
-            <code data-en="Web app">Aplikasi web</code>
-            <h3>ITERA Interactive Study Planner</h3>
-            <p
-              data-en="Plan study sessions, track deadlines and check daily progress in one place."
-            >
-              Susun jadwal belajar, pantau tenggat tugas, dan lihat progres
-              harian dalam satu halaman.
-            </p>
-            <div class="tags">
-              <small>HTML</small><small>CSS</small><small>JavaScript</small>
-            </div>
-            <details class="project-notes">
-              <summary data-en="Behind the project">Di balik proyek</summary>
-              <dl class="case-study">
-                <dt data-en="The problem">Masalah</dt>
-                <dd
-                  data-en="When assignments are due around the same time, students need to see what’s urgent and what’s already done."
-                >
-                  Saat beberapa tugas jatuh tempo berdekatan, mahasiswa perlu
-                  melihat mana yang mendesak dan mana yang sudah selesai.
-                </dd>
-                <dt data-en="How it works">Cara kerja</dt>
-                <dd
-                  data-en="Enter a title, deadline, and priority. Filter by status to see unfinished work. Check a task in the demo to see how the progress bar responds."
-                >
-                  Masukkan judul, tenggat, dan prioritas tugas. Filter
-                  berdasarkan status untuk melihat tugas yang tersisa. Coba
-                  centang satu tugas di demo untuk melihat progres berubah.
-                </dd>
-                <dt data-en="Data storage">Penyimpanan data</dt>
-                <dd
-                  data-en="JavaScript saves tasks in localStorage. They survive closing the page, but do not sync across devices and can be lost if you clear site data."
-                >
-                  JavaScript menyimpan daftar tugas di localStorage. Tugas
-                  tetap ada setelah halaman ditutup, tetapi tidak tersinkron
-                  antarperangkat dan bisa hilang jika data situs dihapus.
-                </dd>
-              </dl>
-            </details>
-            <div class="row">
-              <a
-                class="btn fill"
-                href="https://study-planner-eight-woad-13.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Demo<!-- @license lucide-static v1.97.0 - ISC -->
-                <svg
-                  class="lucide lucide-arrow-up-right"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 7h10v10"></path>
-                  <path d="M7 17 17 7"></path>
-                </svg> </a
-              ><a
-                class="btn"
-                href="https://github.com/andikafirmansyahh/Study-planner"
                 target="_blank"
                 rel="noopener noreferrer"
                 ><span data-en="Source code">Kode sumber</span
