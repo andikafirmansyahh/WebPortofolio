@@ -87,35 +87,10 @@ function initLanguage() {
 
 function initBackTop() {
   const link = document.querySelector("#backTop");
-  const controls = [
-    ...document.querySelectorAll(
-      "main a,main summary,main button,main label,main input,main textarea",
-    ),
-  ];
-  const slot = document.createElement("div");
-  slot.className = "back-top-slot";
-  link.before(slot);
-  slot.append(link);
   function sync() {
     link.hidden =
       scrollY + innerHeight >= document.documentElement.scrollHeight - 80 ||
       scrollY < Math.min(430, innerHeight * 0.65);
-    if (link.hidden || link.matches(":focus-visible")) return;
-    // Keep the floating shortcut clear of controls on narrower screens.
-    const box = slot.getBoundingClientRect();
-    const overlaps =
-      box.left <
-        document.querySelector("#portofolio").getBoundingClientRect().right &&
-      controls.some((control) => {
-        const r = control.getBoundingClientRect();
-        return (
-          r.right > box.left - 4 &&
-          r.left < box.right + 4 &&
-          r.top < box.bottom + 4 &&
-          r.bottom > box.top - 4
-        );
-      });
-    link.classList.toggle("obstructed", overlaps);
   }
   window.addEventListener("scroll", sync, { passive: true });
   window.addEventListener("pageshow", sync);
@@ -159,6 +134,7 @@ function initNavigation() {
   const close = document.querySelector("#closeMenu");
   const shade = document.querySelector(".menu-shade");
   const mobile = matchMedia("(max-width:920px)");
+  const overlay = matchMedia("(min-width:921px) and (max-width:1279px)");
   const sections = [...document.querySelectorAll("main > section[id]")];
   const links = [...document.querySelectorAll(".nav-link")];
   const background = [
@@ -194,9 +170,18 @@ function initNavigation() {
     });
   }
 
+  function syncOverlay() {
+    const drawer = overlay.matches && rail.classList.contains("open");
+    const blocked = drawer || !sheet.hidden;
+    shade.hidden = !blocked;
+    document.documentElement.classList.toggle("menu-open", blocked);
+    for (const element of background)
+      element.inert = blocked && !(drawer && rail.contains(element));
+  }
   function setRail(open) {
     rail.classList.toggle("open", open);
     expand.setAttribute("aria-expanded", String(open));
+    syncOverlay();
     labels();
   }
 
@@ -226,10 +211,9 @@ function initNavigation() {
     else toggle.removeAttribute("aria-current");
   }
   function setSheet(open, restore = false) {
-    sheet.hidden = shade.hidden = !open;
-    document.documentElement.classList.toggle("menu-open", open);
+    sheet.hidden = !open;
+    syncOverlay();
     toggle.setAttribute("aria-expanded", String(open));
-    for (const element of background) element.inert = open;
     if (open) close.focus({ preventScroll: true });
     else if (restore) toggle.focus({ preventScroll: true });
     labels();
@@ -241,7 +225,13 @@ function initNavigation() {
   );
   toggle.addEventListener("click", () => setSheet(sheet.hidden, !sheet.hidden));
   close.addEventListener("click", () => setSheet(false, true));
-  shade.addEventListener("click", () => setSheet(false, true));
+  shade.addEventListener("click", () => {
+    if (!sheet.hidden) setSheet(false, true);
+    else {
+      setRail(false);
+      expand.focus({ preventScroll: true });
+    }
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     if (!sheet.hidden) setSheet(false, true);
@@ -253,7 +243,10 @@ function initNavigation() {
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     if (!sheet.hidden && link) setSheet(false, link.hasAttribute("download"));
+    if (link && overlay.matches && rail.classList.contains("open"))
+      setRail(false);
   });
+  overlay.addEventListener("change", () => setRail(false));
   mobile.addEventListener("change", () => {
     setSheet(false);
     setRail(false);
