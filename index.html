@@ -30,6 +30,19 @@
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="canonical" href="https://www.andikafirmansyah.web.id/" />
     <meta name="theme-color" content="#100d19" />
+    <script>
+      // Apply the preference before loading CSS to avoid a flash on reload.
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("portfolio.theme");
+        } catch {}
+        if (theme !== "dark" && theme !== "light") {
+          theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
@@ -61,7 +74,6 @@
     >
     <svg class="nav-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <symbol id="af-spark" viewBox="0 0 11 11"><path d="M5 0h1v3h2v2h3v1H8v2H6v3H5V8H3V6H0V5h3V3h2Z"/></symbol>
         <symbol id="af-down" viewBox="0 0 16 16"><path d="M7 1h2v7h2V6h2v2h-2v2H9v2H7v-2H5V8H3V6h2v2h2zM1 11h2v2h10v-2h2v4H1Z"/></symbol>
         <symbol id="af-next" viewBox="0 0 16 16"><path d="M5 2h2v2H5zM7 4h2v2H7zM9 6h2v4H9zM7 10h2v2H7zM5 12h2v2H5z"/></symbol>
         <symbol id="af-work" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 3h7v2h11v12H1zm2 2v10h14V9H3V7h14-11V5Z"/></symbol>
@@ -90,6 +102,15 @@
         <button type="button" id="mobileToggle" aria-controls="moreMenu" aria-expanded="false" hidden><svg aria-hidden="true"><use href="#af-more"/></svg><span>Menu</span></button>
       </nav>
       <div class="nav-tools">
+        <button type="button" id="themeToggle" hidden>
+          <svg class="sun" viewBox="0 0 20 20" aria-hidden="true">
+            <path fill-rule="evenodd" d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM3 3h2v2H3zM15 3h2v2h-2zM3 15h2v2H3zM15 15h2v2h-2zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm0 2v6h6V7z"/>
+          </svg>
+          <svg class="moon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M8 1h3v2H9v6h2v2h6v-2h2v4h-2v3h-3v2H6v-2H3v-3H1V7h2V4h3V2h2zm6 0h2v2h2v2h-2v2h-2V5h-2V3h2z"/>
+          </svg>
+          <span></span>
+        </button>
         <div id="languages" role="group" aria-label="Bahasa" hidden>
           <svg aria-hidden="true"><use href="#af-world"/></svg>
           <button type="button" lang="id" aria-label="Bahasa Indonesia" aria-pressed="true">ID</button>
@@ -117,12 +138,6 @@
         </div>
         <div class="hero-inner">
           <div>
-            <code
-              ><svg viewBox="0 0 11 11" fill="currentColor" aria-hidden="true">
-                <path d="M5 0h1v3h2v2h3v1H8v2H6v3H5V8H3V6H0V5h3V3h2Z"></path>
-              </svg>
-              Lampung, Indonesia</code
-            >
             <h1>Andika<br /><em>Firmansyah</em></h1>
             <div class="role">Front-End Web Developer</div>
             <p
@@ -909,7 +924,7 @@
                 >Git</small
               ><small
                 ><svg aria-hidden="true" viewBox="0 0 128 128">
-                  <g fill="#f5f2ff">
+                  <g fill="currentColor">
                     <path
                       fill-rule="evenodd"
                       d="M64 5.103c-33.347 0-60.388 27.035-60.388 60.388c0 26.682 17.303 49.317 41.297 57.303c3.017.56 4.125-1.31 4.125-2.905c0-1.44-.056-6.197-.082-11.243c-16.8 3.653-20.345-7.125-20.345-7.125c-2.747-6.98-6.705-8.836-6.705-8.836c-5.48-3.748.413-3.67.413-3.67c6.063.425 9.257 6.223 9.257 6.223c5.386 9.23 14.127 6.562 17.573 5.02c.542-3.903 2.107-6.568 3.834-8.076c-13.413-1.525-27.514-6.704-27.514-29.843c0-6.593 2.36-11.98 6.223-16.21c-.628-1.52-2.695-7.662.584-15.98c0 0 5.07-1.623 16.61 6.19C53.7 35 58.867 34.327 64 34.304c5.13.023 10.3.694 15.127 2.033c11.526-7.813 16.59-6.19 16.59-6.19c3.287 8.317 1.22 14.46.593 15.98c3.872 4.23 6.215 9.617 6.215 16.21c0 23.194-14.127 28.3-27.574 29.796c2.167 1.874 4.097 5.55 4.097 11.183c0 8.08-.07 14.583-.07 16.572c0 1.607 1.088 3.49 4.148 2.897c23.98-7.994 41.263-30.622 41.263-57.294C124.388 32.14 97.35 5.104 64 5.104z"

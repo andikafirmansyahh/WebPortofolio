@@ -1,6 +1,5 @@
 /* The active tab opens onto the page. Each end uses a quarter circle. */
 :root {
-  --page: #100d19;
   --rail: 76px;
   --expanded: 224px;
 }
@@ -40,13 +39,39 @@
 .brand-dot {
   fill: var(--mint);
 }
+#themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--accent);
+  border-radius: 22px;
+  gap: 14px;
+}
+#themeToggle:hover {
+  background: var(--hover-bg);
+}
+#themeToggle svg {
+  shape-rendering: crispEdges;
+}
+:root[data-theme="light"] #themeToggle .sun,
+:root:not([data-theme="light"]) #themeToggle .moon,
+.site-nav:not(.open) #themeToggle span {
+  display: none;
+}
+.site-nav.open #themeToggle {
+  justify-content: flex-start;
+  width: 100%;
+  padding-left: 14px;
+}
 .site-nav .brand svg {
   width: 42px;
   height: 28px;
   shape-rendering: crispEdges;
 }
 #languages {
-  color: #9387a7;
+  color: var(--divider);
   font:
     600 15px Consolas,
     monospace;
@@ -54,7 +79,7 @@
 #languages button {
   min-height: 44px;
   width: 40px;
-  color: #c3bbd1;
+  color: var(--muted);
 }
 #languages button:is([aria-pressed="true"], :hover) {
   color: var(--accent);
@@ -63,12 +88,12 @@
 .rail-cv {
   position: relative;
   gap: 14px;
-  color: #dcd5e9;
+  color: var(--nav-ink);
 }
 #navMenu > * > svg,
 .rail-cv svg,
 #languages svg {
-  color: #c3bbd1;
+  color: var(--muted);
 }
 #navMenu > :hover,
 #navMenu > :hover svg,
@@ -102,6 +127,10 @@
 }
 .hero .pixel-sky {
   opacity: 0.42;
+}
+:root[data-theme="light"] .hero .pixel-sky {
+  filter: brightness(0.65) saturate(1.3);
+  opacity: 0.52;
 }
 .hero .stars-near {
   background-position: 100px 10px;
@@ -160,11 +189,11 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: #211a30;
-    border: 1px solid #493b60;
+    background: var(--chip);
+    border: 1px solid var(--chip-edge);
   }
   #railToggle:hover::before {
-    background: #392951;
+    background: var(--hover-bg);
   }
   #railToggle svg {
     position: relative;
@@ -236,6 +265,9 @@
     padding-top: 12px;
     border-top: 1px solid var(--line);
   }
+  .site-nav:not(.open) #themeToggle {
+    margin-inline: auto;
+  }
   .nav-tools .rail-cv {
     margin: 0;
   }
@@ -275,7 +307,7 @@
   }
   .hero {
     background:
-      radial-gradient(ellipse 60% 92% at 75% 44%, #352053, transparent 100%),
+      radial-gradient(ellipse 60% 92% at 75% 44%, var(--hero-glow), transparent 100%),
       var(--page);
     border: 0;
   }
@@ -294,7 +326,7 @@
     pointer-events: none;
     background: linear-gradient(transparent, var(--page));
   }
-  @media (max-height: 600px) {
+  @media (max-height: 650px) {
     .site-nav {
       overflow-y: auto;
       scrollbar-width: none;
@@ -337,6 +369,21 @@
     align-items: center;
     border-bottom: 1px solid var(--line);
   }
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #themeToggle {
+    order: 1;
+    margin-right: -8px;
+  }
+  #languages::after {
+    content: "";
+    height: 18px;
+    margin-left: 6px;
+    border-right: 1px solid var(--line);
+  }
   #railToggle,
   #languages svg,
   .rail-cv,
@@ -347,7 +394,7 @@
     scroll-margin-top: 64px;
   }
   .hero {
-    background: radial-gradient(ellipse at 70% 53%, #302049, transparent 72%);
+    background: radial-gradient(ellipse at 70% 53%, var(--hero-mobile), transparent 72%);
   }
   @media (min-width: 701px) {
     :root {
@@ -427,7 +474,7 @@
     margin: 0 auto 14px;
     width: 38px;
     height: 4px;
-    background: #615078;
+    background: var(--grip);
     border-radius: 3px;
   }
   .sheet-head {
@@ -455,7 +502,7 @@
   #moreMenu .nav-link svg:last-child {
     margin-left: auto;
     width: 15px;
-    color: #a798bb;
+    color: var(--arrow);
   }
   #moreMenu .btn {
     margin-top: 24px;

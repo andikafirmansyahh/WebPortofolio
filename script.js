@@ -1,6 +1,53 @@
 const english = () => document.documentElement.lang === "en";
 const translate = (id, en) => (english() ? en : id);
 
+function initTheme() {
+  const key = "portfolio.theme";
+  const root = document.documentElement;
+  const button = document.getElementById("themeToggle");
+  const color = document.querySelector('meta[name="theme-color"]');
+  const system = matchMedia("(prefers-color-scheme: light)");
+  const preferred = () => system.matches ? "light" : "dark";
+  let manual = false;
+  try {
+    manual = ["light", "dark"].includes(localStorage.getItem(key));
+  } catch {}
+
+  function render() {
+    const light = root.dataset.theme === "light";
+    const label = light ? translate("Mode gelap", "Dark mode") : translate("Mode terang", "Light mode");
+    button.querySelector("span").textContent = label;
+    button.title = light
+      ? translate("Aktifkan mode gelap", "Switch to dark mode")
+      : translate("Aktifkan mode terang", "Switch to light mode");
+    button.setAttribute("aria-label", button.title);
+    color.content = getComputedStyle(root).getPropertyValue("--page").trim();
+  }
+  button.addEventListener("click", () => {
+    manual = true;
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    render();
+    try {
+      localStorage.setItem(key, root.dataset.theme);
+    } catch {}
+  });
+  system.addEventListener("change", () => {
+    if (!manual) {
+      root.dataset.theme = preferred();
+      render();
+    }
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key !== key && event.key !== null) return;
+    manual = ["dark","light"].includes(event.newValue);
+    root.dataset.theme = manual ? event.newValue : preferred();
+    render();
+  });
+  document.addEventListener("portfolio:language", render);
+  render();
+  button.hidden = false;
+}
+
 function initLanguage() {
   const group = document.querySelector("#languages");
   const labels = [...document.querySelectorAll("[data-en]")].map((el) => [
@@ -348,4 +395,5 @@ initContactForm();
 initMotion();
 
 initLanguage();
+initTheme();
 initBackTop();
