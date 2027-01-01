@@ -1209,4 +1209,21 @@ details[open] summary svg {
 .kf-project{margin-bottom:0}
 
 /* Studora */
-.studora-project{scroll-margin-top:96px}.studora-project .info .row{display:flex;flex-wrap:wrap}.studora-project .studora-art{display:flex;align-items:center;overflow:hidden;background:#4130a9}.studora-project .studora-art img{background:#4130a9;width:100%;height:auto}.studora-project a:focus-visible{outline:3px solid var(--mint);outline-offset:-4px}.studora-project .row{flex-wrap:wrap}.studora-project .btn{white-space:nowrap}@media(max-width:720px){.studora-project .info .row{display:flex}.studora-project .info .row .btn{flex:1;justify-content:center}}
+.studora-project {
+  scroll-margin-top: 96px;
+}
+.studora-project .studora-art {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #4130a9;
+}
+.studora-project .studora-art img {
+  background: #4130a9;
+  width: 100%;
+  height: auto;
+}
+.studora-project a:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: -4px;
+}
