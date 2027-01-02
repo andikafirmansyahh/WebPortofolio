@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <base href="/" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mengapa jadwal belajar perlu ditinjau sebelum disimpan? · Andika Firmansyah</title>
+    <meta
+      name="description"
+      content="Tugas Jason perlu 80 menit. Mengapa tambahan 20 menit belum cukup kalau ia sudah punya waktu satu jam?"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Mengapa jadwal belajar perlu ditinjau sebelum disimpan? · Andika Firmansyah"
+    />
+    <meta
+      property="og:description"
+      content="Tugas Jason perlu 80 menit. Mengapa tambahan 20 menit belum cukup kalau ia sudah punya waktu satu jam?"
+    />
+    <meta property="og:url" content="https://www.andikafirmansyah.web.id/catatan/studora/" />
+    <meta property="og:image" content="https://www.andikafirmansyah.web.id/assets/v3/og-dark.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Andika Firmansyah — Front-End Web Developer dengan ilustrasi kota pixel di bawah bulan."
+    />
+    <link rel="icon" href="assets/v3/avatar-dark-180.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/v3/avatar-dark-180.png" />
+    <link rel="canonical" href="https://www.andikafirmansyah.web.id/catatan/studora/" />
+    <meta name="theme-color" content="#100d19" />
+    <script>
+      // Apply the preference before loading CSS to avoid a flash on reload.
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("portfolio.theme");
+        } catch {}
+        if (theme !== "dark" && theme !== "light") {
+          theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Andika Firmansyah",
+        "url": "https://www.andikafirmansyah.web.id/",
+        "jobTitle": "Front-End Web Developer",
+        "sameAs": [
+          "https://github.com/andikafirmansyahh",
+          "https://www.linkedin.com/in/andikafirmansyahh"
+        ]
+      }
+    </script>
+
+    <link rel="preload" as="font" href="assets/andika-grid.woff" type="font/woff" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/v3/plus-jakarta-sans.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="scripts/views.js" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="/catatan/studora/#main">Lewati navigasi</a>
+    <div id="app">
+      <main id="main" tabindex="-1" class="wrap reading fallback">
+        <a href="/catatan/">Semua catatan</a>
+        <h1 class="sans">Mengapa jadwal belajar perlu ditinjau sebelum disimpan?</h1>
+        <p>
+          Tugas Jason perlu 80 menit. Mengapa tambahan 20 menit belum cukup kalau ia sudah punya waktu
+          satu jam?
+        </p>
+        <p>Andika Firmansyah · Diperbarui 2 Jan 2027</p>
+        <h2 class="detail-title">Selisih di atas kertas</h2>
+        <p>
+          Sebelum ada jadwal, saya cukup membandingkan dua angka. Tugas Jason memerlukan 80 menit dan
+          waktu luangnya 60 menit. Selisih 20 menit adalah peringatan pertama. Angka ini belum
+          memperhitungkan cara Jason belajar.
+        </p>
+        <h2 class="detail-title">Lima menit yang tersisa</h2>
+        <p>
+          Studora menyusun dua sesi 25 menit dengan jeda 5 menit di antaranya. Dari satu jam, tersisa 5
+          menit yang terlalu singkat untuk sesi berikutnya. Jason baru menjadwalkan 50 menit kerja, jadi
+          ia masih perlu mencari 30 menit untuk menuntaskan tugasnya.
+        </p>
+        <h2 class="detail-title">Biarkan Jason memutuskan</h2>
+        <p>
+          Saya menampilkan draf sebelum menyimpan agar Jason bisa memeriksa letak jeda, menambah waktu,
+          atau mengubah rencana. Ukuran keberhasilannya sederhana. Bisakah pengguna menjelaskan dua angka
+          itu, lalu memilih langkah berikutnya?
+        </p>
+        <a href="/studora/">Studi kasus</a>
+      </main>
+    </div>
+    <dialog aria-labelledby="dialogtitle"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

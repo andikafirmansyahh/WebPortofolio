@@ -1,399 +1,445 @@
-const english = () => document.documentElement.lang === "en";
-const translate = (id, en) => (english() ? en : id);
+import {
+  A,
+  I,
+  $,
+  $$,
+  d,
+  S,
+  getPref,
+  savePref,
+  root,
+  app,
+  mobile,
+  L,
+  mail,
+  ids,
+  sections,
+  rail,
+  theme,
+  footer,
+  home,
+  timeline,
+  activity,
+  snack,
+  listNotes,
+  notes,
+  note,
+  caseStudy,
+  lost,
+} from "./scripts/views.js";
+import { modal, shut } from "./scripts/dialogs.js";
+import { watchWorld, updateSky } from "./scripts/world.js";
+import { bindContact } from "./scripts/contact.js";
 
-function initTheme() {
-  const key = "portfolio.theme";
-  const root = document.documentElement;
-  const button = document.getElementById("themeToggle");
-  const color = document.querySelector('meta[name="theme-color"]');
-  const system = matchMedia("(prefers-color-scheme: light)");
-  const preferred = () => system.matches ? "light" : "dark";
-  let manual = false;
-  try {
-    manual = ["light", "dark"].includes(localStorage.getItem(key));
-  } catch {}
-
-  function render() {
-    const light = root.dataset.theme === "light";
-    const label = light ? translate("Mode gelap", "Dark mode") : translate("Mode terang", "Light mode");
-    button.querySelector("span").textContent = label;
-    button.title = light
-      ? translate("Aktifkan mode gelap", "Switch to dark mode")
-      : translate("Aktifkan mode terang", "Switch to light mode");
-    button.setAttribute("aria-label", button.title);
-    color.content = getComputedStyle(root).getPropertyValue("--page").trim();
+let page = "",
+  hits = 0,
+  frame = null;
+let manual = ["light", "dark"].includes(getPref("theme"));
+const system = matchMedia("(prefers-color-scheme:light)");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+import { catalog, notePath, noteRoute, metaFor, website } from "./scripts/notes.js";
+import { watchActivity, refreshActivity } from "./scripts/activity.js";
+const hash = () =>
+  (location.hash === "#main" ? "" : location.hash.slice(1)) || noteRoute(location.pathname) || "profile";
+const initialTitle = "Andika Firmansyah | Front-End Web Developer";
+const is404 = Boolean(document.body.dataset.missing);
+const isCard = (v) => /^card[0-2]$/.test(v);
+const routes = new Set([
+  ...sections,
+  ...ids,
+  "catatan",
+  ...catalog.flatMap((item, i) => (item.ready ? ["n" + i] : [])),
+  "card0",
+  "card1",
+  "card2",
+]);
+history.scrollRestoration = "manual";
+function navigation() {
+  frame = null;
+  let id =
+    page === "profile"
+      ? sections
+          .filter((x) => document.getElementById(x)?.getBoundingClientRect().top < innerHeight * 0.33)
+          .pop() || "profile"
+      : ids.includes(page)
+        ? "portofolio"
+        : page === "lost"
+          ? "profile"
+          : "notes";
+  const extent = document.documentElement.scrollHeight - innerHeight;
+  if (page === "profile" && scrollY >= extent - 4) id = "contact";
+  if (page === "profile" && scrollY < 2) id = "profile";
+  id = { footer: "contact", activity: "skills", process: "about" }[id] || id;
+  if (mobile() && !["profile", "portofolio", "about", "contact"].includes(id)) id = "menu";
+  for (const el of $$("nav .navitem")) {
+    const current = el.dataset.a === (id === "menu" ? "menu" : "go:" + id);
+    el.classList.toggle("current", current);
+    if (current) el.setAttribute("aria-current", "location");
+    else el.removeAttribute("aria-current");
   }
-  button.addEventListener("click", () => {
-    manual = true;
-    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+  root.style.setProperty(
+    "--read",
+    Math.min(100, Math.max(0, (scrollY / Math.max(1, extent)) * 100)) + "%",
+  );
+}
+function syncActivity() {
+  const card = $("#activity");
+  if (!card) return;
+  const expanded = $("details", card)?.open,
+    focus = card.contains(document.activeElement) ? document.activeElement.tagName : null;
+  card.outerHTML = activity();
+  const details = $("#activity details");
+  if (details) details.open = !!expanded;
+  if (focus) $("#activity " + focus)?.focus({ preventScroll: true });
+}
+let navSize;
+function watchRail() {
+  navSize?.disconnect();
+  const nav = $("aside nav");
+  function hint() {
+    nav.classList.toggle("more-below", nav.scrollTop + nav.clientHeight < nav.scrollHeight - 1);
+    nav.classList.toggle("more-above", nav.scrollTop > 1);
+  }
+  nav.addEventListener("scroll", hint, { passive: true });
+  navSize = new ResizeObserver(hint);
+  navSize.observe(nav);
+  hint();
+}
+
+function schedule() {
+  if (frame === null) frame = requestAnimationFrame(navigation);
+}
+function metadata() {
+  const title =
+    page === "profile"
+      ? initialTitle
+      : page === "lost"
+        ? "404 · Andika Firmansyah"
+        : $("main h1").textContent + " · Andika Firmansyah";
+  document.title = title;
+  $('meta[name="description"]').content =
+    page === "profile"
+      ? L(
+          "Proyek, pengalaman, dan kontak Andika Firmansyah, mahasiswa Teknik Informatika ITERA dan Front-End Web Developer di Lampung.",
+          "Projects, experience and contact details for Andika Firmansyah, an Informatics student at ITERA and front-end developer in Lampung.",
+        )
+      : $("main p")?.textContent || title;
+  const meta = metaFor(page, S.lang);
+  const canonical = website + (meta ? notePath(page) : "/");
+  $('link[rel="canonical"]').href = canonical;
+  $('meta[property="og:url"]').content = canonical;
+  $('meta[property="og:type"]').content = meta?.article ? "article" : "website";
+  $('meta[property="og:title"]').content = document.title = meta?.title || title;
+  if (meta) $('meta[name="description"]').content = meta.description;
+  $('meta[property="og:description"]').content = $('meta[name="description"]').content;
+  $('meta[property="og:image"]').content = website + "/assets/v3/og-dark.png";
+  $(".skip").href = location.pathname + "#main";
+  $(".skip").textContent = L("Lewati navigasi", "Skip navigation");
+}
+function apply() {
+  root.lang = S.lang;
+  root.dataset.theme = S.theme;
+  root.classList.toggle("paused", S.paused);
+  root.classList.toggle("motion-enabled", !S.paused);
+  const orb = $(".orb");
+  if (orb) {
+    let label = S.paused ? L("Putar animasi", "Play motion") : L("Jeda animasi", "Pause motion");
+    orb.setAttribute("aria-label", label);
+    orb.querySelector("span").textContent = label;
+  }
+  $('meta[name="theme-color"]').content = S.theme === "dark" ? "#100d19" : "#f8f7fc";
+}
+function render() {
+  apply();
+  let body =
+    page === "profile"
+      ? home()
+      : ids.includes(page)
+        ? caseStudy(ids.indexOf(page))
+        : page === "catatan"
+          ? notes()
+          : page === "lost"
+            ? lost()
+            : note(+page.at(-1));
+  app.innerHTML = rail() + `<main id="main" tabindex="-1">${body}${footer()}</main>`;
+  $("nav").setAttribute("aria-label", L("Navigasi utama", "Main navigation"));
+  $(".railbtn").setAttribute("aria-expanded", String(S.wide));
+  $$(".step>button").forEach((x, i) => x.setAttribute("aria-expanded", String(i === S.step)));
+  $$(".jourtabs button").forEach((x, i) => x.setAttribute("aria-pressed", String(i === S.journey)));
+  if ($("#filter"))
+    $("#filter").oninput = (e) => {
+      S.filter = e.target.value;
+      $("#results").innerHTML = listNotes(S.filter);
+    };
+  watchWorld();
+  watchActivity(syncActivity);
+  watchRail();
+  $$(".step>button").forEach((x, i) => x.setAttribute("aria-controls", "step-panel-" + i));
+  bindContact();
+  metadata();
+  navigation();
+}
+function noteRouteFromKey(v) {
+  return v === "catatan" || /^n\d+$/.test(v);
+}
+function route(v, first = false) {
+  const next = sections.includes(v) || isCard(v) ? "profile" : routes.has(v) ? v : "lost";
+  if (!is404 && (noteRoute(location.pathname) || noteRouteFromKey(v)) && routes.has(v)) {
+    const expected = notePath(v);
+    if (location.pathname + location.hash !== expected)
+      history.replaceState(history.state, "", expected);
+  }
+  if (next !== page) {
+    page = next;
     render();
-    try {
-      localStorage.setItem(key, root.dataset.theme);
-    } catch {}
-  });
-  system.addEventListener("change", () => {
-    if (!manual) {
-      root.dataset.theme = preferred();
-      render();
-    }
-  });
-  window.addEventListener("storage", (event) => {
-    if (event.key !== key && event.key !== null) return;
-    manual = ["dark","light"].includes(event.newValue);
-    root.dataset.theme = manual ? event.newValue : preferred();
-    render();
-  });
-  document.addEventListener("portfolio:language", render);
+  }
+  let target = isCard(v) ? $$(".project")[+v.at(-1)] : document.getElementById(v);
+  if (page !== "profile" || v === "profile" || !target) {
+    scrollTo(0, 0);
+    target = $("main");
+  } else target.scrollIntoView({ block: isCard(v) ? "center" : "start" });
+  if (!first) {
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+  navigation();
+}
+function go(v) {
+  if (!shut()) return;
+  if (is404) {
+    location.assign(notePath(v));
+    return;
+  }
+  if (v !== hash() || history.state?.popup) {
+    const url = notePath(v);
+    if (history.state?.popup) history.replaceState({}, "", url);
+    else history.pushState({}, "", url);
+  }
+  route(v);
+}
+function openDialog(key) {
+  if (!shut()) return;
+  if (!history.state?.popup) history.pushState({ popup: true }, "", location.href);
+  modal(key, act);
+}
+function close() {
+  if (!shut()) return false;
+  if (history.state?.popup) {
+    closing = true;
+    history.back();
+  }
+  return true;
+}
+function changeTheme(t) {
+  S.theme = t;
+  apply();
+  updateSky();
+  for (const b of $$(".themer")) {
+    const active = document.activeElement === b;
+    const holder = document.createElement("template");
+    holder.innerHTML = theme();
+    const next = holder.content.firstElementChild;
+    b.replaceWith(next);
+    if (active) next.focus({ preventScroll: true });
+  }
+  if (ids.includes(page)) {
+    let k = (t === "dark" ? ["night", "qnight", "budgetnight"] : ["home", "maker", "budget"])[
+      ids.indexOf(page)
+    ];
+    $(".studyIntro .widepic").dataset.a = "pic:" + k;
+    $(".studyIntro img").src =
+      S.lang === "en" ? A[k].replace("studora/assets/id-", "studora/assets/en-") : A[k];
+  }
+}
+function language() {
+  const current = document.activeElement.dataset?.a;
+  const anchor = document
+    .elementFromPoint(innerWidth * 0.48, innerHeight * 0.42)
+    ?.closest("section,article");
+  const y = scrollY,
+    delta = anchor?.getBoundingClientRect().top;
+  const details = $$("details").map((x) => x.open);
+  S.lang = S.lang === "en" ? "id" : "en";
+  savePref("language", S.lang);
   render();
-  button.hidden = false;
+  $$("details").forEach((el, i) => (el.open = !!details[i]));
+  const el = document.getElementById(anchor?.id);
+  scrollTo(0, el ? scrollY + el.getBoundingClientRect().top - delta : y);
+  if (current === "language")
+    $$('[data-a="language"]')
+      .find((b) => b.offsetWidth)
+      ?.focus({ preventScroll: true });
+  navigation();
 }
-
-function initLanguage() {
-  const group = document.querySelector("#languages");
-  const labels = [...document.querySelectorAll("[data-en]")].map((el) => [
-    el,
-    el.textContent.trim(),
-  ]);
-  const fields = [...document.querySelectorAll("[data-placeholder]")].map(
-    (el) => [el, el.placeholder],
-  );
-  const description = document.querySelector('meta[name="description"]');
-  const original = description.content;
-  const key = "portfolio.language";
-  function apply(lang) {
-    document.documentElement.lang = lang;
-    group.setAttribute("aria-label", translate("Bahasa", "Language"));
-    for (const button of group.querySelectorAll("button"))
-      button.setAttribute("aria-pressed", String(button.lang === lang));
-    for (const [node, id] of labels)
-      node.textContent = translate(id, node.dataset.en);
-    for (const [node, id] of fields)
-      node.placeholder = translate(id, node.dataset.placeholder);
-    description.content = translate(
-      original,
-      "Projects, experience, and contact details for Andika Firmansyah, an Informatics student at ITERA and front-end developer in Lampung, Indonesia.",
-    );
-    document
-      .querySelector(".brand")
-      .setAttribute(
-        "aria-label",
-        translate("Andika Firmansyah, beranda", "Andika Firmansyah, home"),
-      );
-    document
-      .querySelector("#navMenu")
-      .setAttribute(
-        "aria-label",
-        translate("Navigasi utama", "Main navigation"),
-      );
-    const top = document.querySelector("#backTop");
-    top.title = translate("Kembali ke atas", "Back to top");
-    top.setAttribute("aria-label", top.title);
-    document.dispatchEvent(new Event("portfolio:language"));
+function act(a) {
+  const [type, arg] = a.split(":");
+  if (type === "go") return go(arg);
+  if (type === "close") return close();
+  if (type === "theme") {
+    if ($("#query")) close();
+    manual = true;
+    changeTheme(S.theme === "dark" ? "light" : "dark");
+    savePref("theme", S.theme);
+    return;
   }
-  group.hidden = false;
-  let lang = "id";
-  try {
-    if (localStorage.getItem(key) === "en") lang = "en";
-  } catch {
-    /* Preferensi hanya berlaku di halaman ini. */
+  if (type === "language") {
+    if (d.open && !close()) return;
+    language();
+    return;
   }
-  apply(lang);
-  group.addEventListener("click", (event) => {
-    const choice = event.target.closest("button");
-    if (!choice) return;
-    const compact =
-      matchMedia("(min-width:921px)").matches &&
-      !group.closest(".site-nav").classList.contains("open");
-    const next = compact ? translate("en", "id") : choice.lang;
-    if (next === document.documentElement.lang) return;
-    const anchor = [...document.querySelectorAll("main > section")]
-      .filter((section) => section.getBoundingClientRect().top <= 85)
-      .pop();
-    const before = anchor?.getBoundingClientRect().top;
-    const atEnd =
-      scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    apply(next);
-    if (compact)
-      group
-        .querySelector('[aria-pressed="true"]')
-        .focus({ preventScroll: true });
-    if (anchor)
-      window.scrollBy({
-        top: atEnd
-          ? document.documentElement.scrollHeight
-          : anchor.getBoundingClientRect().top - before,
-        behavior: "instant",
-      });
-    try {
-      localStorage.setItem(key, next);
-    } catch {
-      /* Penyimpanan dinonaktifkan. */
-    }
-  });
-}
-
-function initBackTop() {
-  const link = document.querySelector("#backTop");
-  function sync() {
-    link.hidden =
-      scrollY + innerHeight >= document.documentElement.scrollHeight - 80 ||
-      scrollY < Math.min(430, innerHeight * 0.65);
+  if (type === "rail") {
+    S.wide = !S.wide;
+    $("aside").classList.toggle("wide", S.wide);
+    savePref("rail", S.wide ? "wide" : "compact", true);
+    const trigger = $(".railbtn"),
+      label = S.wide ? L("Ciutkan", "Collapse") : L("Perluas", "Expand");
+    trigger.setAttribute("aria-expanded", String(S.wide));
+    trigger.title = label;
+    trigger.setAttribute("aria-label", label);
+    return;
   }
-  window.addEventListener("scroll", sync, { passive: true });
-  window.addEventListener("pageshow", sync);
-  document.addEventListener("toggle", sync, true);
-  document.addEventListener("portfolio:language", sync);
-  window.addEventListener("resize", sync);
-  sync();
-}
-
-function initMotion() {
-  const button = document.querySelector("#motion");
-  if (!button) return;
-  const root = document.documentElement;
-  const preference = matchMedia("(prefers-reduced-motion: reduce)");
-  function setPaused(paused) {
-    root.dataset.motion = paused ? "paused" : "playing";
-    button.hidden = false;
-    button.title = paused
-      ? translate("Putar animasi", "Play animation")
-      : translate("Jeda animasi", "Pause animation");
-    button.setAttribute("aria-label", button.title);
+  if (type === "monitor") {
+    if (++hits % 3 === 0) {
+      snack("");
+      openDialog("terminal");
+    } else snack("Hello, visitor!");
+    return;
   }
-  button.addEventListener("click", () =>
-    setPaused(root.dataset.motion !== "paused"),
-  );
-  preference.addEventListener("change", (event) => setPaused(event.matches));
-  document.addEventListener("visibilitychange", () =>
-    root.classList.toggle("tab-hidden", document.hidden),
-  );
-  setPaused(preference.matches);
-  document.addEventListener("portfolio:language", () =>
-    setPaused(root.dataset.motion === "paused"),
-  );
-}
+  if (type === "pause") {
+    S.paused = !S.paused;
+    savePref("motion", S.paused ? "off" : "on");
+    apply();
 
-function initNavigation() {
-  const rail = document.querySelector(".site-nav");
-  const expand = document.querySelector("#railToggle");
-  const toggle = document.querySelector("#mobileToggle");
-  const sheet = document.querySelector("#moreMenu");
-  const close = document.querySelector("#closeMenu");
-  const shade = document.querySelector(".menu-shade");
-  const mobile = matchMedia("(max-width:920px)");
-  const overlay = matchMedia("(min-width:921px) and (max-width:1279px)");
-  const sections = [...document.querySelectorAll("main > section[id]")];
-  const links = [...document.querySelectorAll(".nav-link")];
-  const background = [
-    ...document.querySelectorAll(
-      "main, footer, .brand-row, .nav-tools, .skip, #backTop",
-    ),
-  ];
-
-  function labels() {
-    expand.setAttribute(
-      "aria-label",
-      rail.classList.contains("open")
-        ? translate("Tutup sidebar", "Collapse sidebar")
-        : translate("Buka sidebar", "Expand sidebar"),
-    );
-    close.setAttribute("aria-label", translate("Tutup menu", "Close menu"));
-    toggle.setAttribute(
-      "aria-label",
-      sheet.hidden
-        ? translate("Menu lainnya", "More options")
-        : translate("Tutup menu", "Close menu"),
-    );
-    document.querySelectorAll("#languages button").forEach((button) => {
-      const compact = !mobile.matches && !rail.classList.contains("open");
-      button.setAttribute(
-        "aria-label",
-        compact
-          ? translate("Ganti ke bahasa Inggris", "Switch to Indonesian")
-          : button.lang === "id"
-            ? "Bahasa Indonesia"
-            : "English",
-      );
+    return;
+  }
+  if (type === "retrygit") {
+    refreshActivity(syncActivity);
+    return;
+  }
+  if (type === "step") {
+    const selected = +arg;
+    S.step = innerWidth <= 700 && S.step === selected ? -1 : selected;
+    $$(".step").forEach((x, j) => {
+      x.classList.toggle("selected", j === S.step);
+      $("button", x).setAttribute("aria-expanded", String(j === S.step));
     });
+    if (innerWidth <= 700) $$(".step>button")[selected].scrollIntoView({ block: "nearest" });
+    return;
   }
-
-  function syncOverlay() {
-    const drawer = overlay.matches && rail.classList.contains("open");
-    const blocked = drawer || !sheet.hidden;
-    shade.hidden = !blocked;
-    document.documentElement.classList.toggle("menu-open", blocked);
-    for (const element of background)
-      element.inert = blocked && !(drawer && rail.contains(element));
+  if (type === "journey") {
+    S.journey = +arg;
+    $("#experience").outerHTML = timeline();
+    $$(".jourtabs button").forEach((x, i) => x.setAttribute("aria-pressed", String(i === S.journey)));
+    $$(".jourtabs button")[S.journey].focus({ preventScroll: true });
+    return;
   }
-  function setRail(open) {
-    rail.classList.toggle("open", open);
-    expand.setAttribute("aria-expanded", String(open));
-    syncOverlay();
-    labels();
+  if (type === "part") {
+    document.getElementById("part" + arg).scrollIntoView();
+    return;
   }
-
-  // Use the actual section positions, including after a translation or expanded project.
-  let last;
-  function markSection() {
-    const boundary = Math.max(60, innerHeight * 0.22);
-    const end =
-      scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const section = end
-      ? sections.at(-1)
-      : sections.findLast(
-          (item) => item.getBoundingClientRect().top <= boundary,
-        ) || sections[0];
-    const key = section.id + sheet.hidden + mobile.matches;
-    if (key === last) return;
-    last = key;
-    const secondary = section.id === "experience" || section.id === "skills";
-    for (const link of links) {
-      const selected = link.hash === "#" + section.id;
-      if (selected) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-      link.classList.toggle("current", selected && sheet.hidden);
+  if (a === "copy") {
+    if (!navigator.clipboard) {
+      prompt("Email", mail);
+      return;
     }
-    toggle.classList.toggle("current", !sheet.hidden || secondary);
-    if (secondary) toggle.setAttribute("aria-current", "location");
-    else toggle.removeAttribute("aria-current");
+    navigator.clipboard
+      .writeText(mail)
+      .then(() => snack(L("Email disalin", "Email copied")))
+      .catch(() => prompt("Email", mail));
+    return;
   }
-  function setSheet(open, restore = false) {
-    sheet.hidden = !open;
-    syncOverlay();
-    toggle.setAttribute("aria-expanded", String(open));
-    if (open) close.focus({ preventScroll: true });
-    else if (restore) toggle.focus({ preventScroll: true });
-    labels();
-    markSection();
+  if (a === "resetfilter") {
+    S.filter = "";
+    $("#filter").value = "";
+    $("#results").innerHTML = listNotes();
+    $("#filter").focus();
+    return;
   }
-  expand.hidden = toggle.hidden = false;
-  expand.addEventListener("click", () =>
-    setRail(!rail.classList.contains("open")),
-  );
-  toggle.addEventListener("click", () => setSheet(sheet.hidden, !sheet.hidden));
-  close.addEventListener("click", () => setSheet(false, true));
-  shade.addEventListener("click", () => {
-    if (!sheet.hidden) setSheet(false, true);
-    else {
-      setRail(false);
-      expand.focus({ preventScroll: true });
-    }
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    if (!sheet.hidden) setSheet(false, true);
-    else if (rail.classList.contains("open")) {
-      setRail(false);
-      expand.focus({ preventScroll: true });
-    }
-  });
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-    if (!sheet.hidden && link) setSheet(false, link.hasAttribute("download"));
-    if (link && overlay.matches && rail.classList.contains("open"))
-      setRail(false);
-  });
-  overlay.addEventListener("change", () => setRail(false));
-  mobile.addEventListener("change", () => {
-    setSheet(false);
-    setRail(false);
-  });
-  window.addEventListener("scroll", markSection, { passive: true });
-  window.addEventListener("pageshow", markSection);
-  window.addEventListener("resize", markSection);
-  document.addEventListener("portfolio:language", () => {
-    labels();
-    requestAnimationFrame(markSection);
-  });
-  const observer = new ResizeObserver(markSection);
-  for (const section of sections) observer.observe(section);
-  markSection();
+  if (a === "download") {
+    close();
+    $(".cv").click();
+    return;
+  }
+  openDialog(a);
 }
-
-function initContactForm() {
-  const form = document.querySelector("#contactForm");
-  const success = document.querySelector("#contactSuccess");
-  const submit = document.querySelector("#submitBtn");
-  const status = document.querySelector("#formStatus");
-  const reset = document.querySelector("#resetFormBtn");
-  if (!form || !success || !submit || !status || !reset) return;
-  let error = "";
-  const messages = {
-    limit: [
-      "Terlalu banyak percobaan. Tunggu sebentar sebelum mencoba lagi.",
-      "Too many attempts. Please wait before trying again.",
-    ],
-    invalid: [
-      "Periksa kembali nama, email, dan pesan Anda.",
-      "Check your name, email, and message.",
-    ],
-    failed: [
-      "Layanan belum menerima pesan. Coba lagi atau gunakan email.",
-      "Message not accepted. Try again or contact me by email.",
-    ],
-    timeout: [
-      "Waktu tunggu habis. Pengiriman belum dapat dikonfirmasi.",
-      "Request timed out. Delivery could not be confirmed.",
-    ],
-    offline: [
-      "Pengiriman belum dapat dikonfirmasi. Periksa koneksi atau gunakan email.",
-      "Could not confirm delivery. Check your connection or contact me by email.",
-    ],
-  };
-  function render() {
-    submit.querySelector("span").textContent = submit.disabled
-      ? translate("Mengirim…", "Sending…")
-      : translate("Kirim pesan", "Send message");
-    status.textContent = error ? translate(...messages[error]) : "";
+d.oncancel = (e) => {
+  e.preventDefault();
+  close();
+};
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-a]");
+  if (el) {
+    if (el.matches("a") && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
+    e.preventDefault();
+    act(el.dataset.a);
+  } else if (e.target === d) {
+    const r = d.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+  } else if (e.target.closest(".skip")) {
+    e.preventDefault();
+    $("main").focus();
+    scrollTo(0, 0);
+  } else if (e.target.closest("[data-tip]")) snack(e.target.closest("[data-tip]").dataset.tip);
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id === "year") {
+    S.year = e.target.value;
+    $("#activity").outerHTML = activity();
+    $("#year").focus({ preventScroll: true });
   }
-  document.addEventListener("portfolio:language", render);
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (submit.disabled) return;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
-    submit.disabled = true;
-    error = "";
-    render();
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        error =
-          response.status === 429
-            ? "limit"
-            : response.status === 422
-              ? "invalid"
-              : "failed";
-        return;
-      }
-      form.hidden = true;
-      success.hidden = false;
-      form.reset();
-      reset.focus();
-    } catch {
-      error = controller.signal.aborted ? "timeout" : "offline";
-    } finally {
-      clearTimeout(timer);
-      submit.disabled = false;
-      render();
-    }
-  });
-  reset.addEventListener("click", () => {
-    success.hidden = true;
-    form.hidden = false;
-    form.elements.namedItem("name")?.focus();
-  });
-}
-
-initNavigation();
-initContactForm();
-initMotion();
-
-initLanguage();
-initTheme();
-initBackTop();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && S.wide && !d.open && !mobile()) act("rail");
+  if (
+    (e.metaKey || e.ctrlKey) &&
+    e.key.toLowerCase() === "k" &&
+    !e.target.matches("input,textarea,select") &&
+    !d.open
+  ) {
+    e.preventDefault();
+    act("cmd");
+  }
+  if (e.target.matches(".step>button") && ["ArrowRight", "ArrowLeft"].includes(e.key)) {
+    e.preventDefault();
+    const next = (Number(e.target.dataset.a.split(":")[1]) + (e.key === "ArrowRight" ? 1 : 4)) % 5;
+    if (S.step !== next) act("step:" + next);
+    $$(".step>button")[next].focus();
+  }
+});
+document.addEventListener("pointerover", (e) => {
+  if (e.target.dataset.tip) e.target.title = e.target.dataset.tip;
+});
+window.addEventListener("scroll", schedule, { passive: true });
+window.addEventListener("resize", () => {
+  if (d.open && d.matches(".sheetdialog") && !mobile()) close();
+  if (innerWidth > 700 && S.step < 0 && $(".step")) act("step:0");
+  schedule();
+});
+window.addEventListener("popstate", () => {
+  if (closing) {
+    closing = false;
+    return;
+  }
+  if (d.open) {
+    if (!shut()) history.pushState({ popup: true }, "", location.href);
+    return;
+  }
+  if (history.state?.popup) history.replaceState({}, "", location.href);
+  route(hash());
+});
+system.addEventListener("change", () => {
+  if (!manual) changeTheme(system.matches ? "light" : "dark");
+});
+reduced.addEventListener("change", () => {
+  S.paused = reduced.matches || getPref("motion") === "off";
+  apply();
+});
+window.addEventListener("storage", (e) => {
+  if (e.key === "portfolio.theme" || e.key === null) {
+    manual = ["light", "dark"].includes(e.newValue);
+    changeTheme(manual ? e.newValue : system.matches ? "light" : "dark");
+  }
+});
+let closing = false;
+if (history.state?.popup) history.replaceState({}, "", location.href);
+route(is404 ? "lost" : hash(), true);

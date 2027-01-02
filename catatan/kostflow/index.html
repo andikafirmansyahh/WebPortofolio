@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <base href="/" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Menghitung uang harian setelah menyisihkan sewa · Andika Firmansyah</title>
+    <meta
+      name="description"
+      content="Dari saldo Rp1.500.000, berapa yang bisa dibelanjakan hari ini jika sewa bulan depan belum dibayar?"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Menghitung uang harian setelah menyisihkan sewa · Andika Firmansyah"
+    />
+    <meta
+      property="og:description"
+      content="Dari saldo Rp1.500.000, berapa yang bisa dibelanjakan hari ini jika sewa bulan depan belum dibayar?"
+    />
+    <meta property="og:url" content="https://www.andikafirmansyah.web.id/catatan/kostflow/" />
+    <meta property="og:image" content="https://www.andikafirmansyah.web.id/assets/v3/og-dark.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Andika Firmansyah — Front-End Web Developer dengan ilustrasi kota pixel di bawah bulan."
+    />
+    <link rel="icon" href="assets/v3/avatar-dark-180.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/v3/avatar-dark-180.png" />
+    <link rel="canonical" href="https://www.andikafirmansyah.web.id/catatan/kostflow/" />
+    <meta name="theme-color" content="#100d19" />
+    <script>
+      // Apply the preference before loading CSS to avoid a flash on reload.
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("portfolio.theme");
+        } catch {}
+        if (theme !== "dark" && theme !== "light") {
+          theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Andika Firmansyah",
+        "url": "https://www.andikafirmansyah.web.id/",
+        "jobTitle": "Front-End Web Developer",
+        "sameAs": [
+          "https://github.com/andikafirmansyahh",
+          "https://www.linkedin.com/in/andikafirmansyahh"
+        ]
+      }
+    </script>
+
+    <link rel="preload" as="font" href="assets/andika-grid.woff" type="font/woff" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/v3/plus-jakarta-sans.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="scripts/views.js" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="/catatan/kostflow/#main">Lewati navigasi</a>
+    <div id="app">
+      <main id="main" tabindex="-1" class="wrap reading fallback">
+        <a href="/catatan/">Semua catatan</a>
+        <h1 class="sans">Menghitung uang harian setelah menyisihkan sewa</h1>
+        <p>
+          Dari saldo Rp1.500.000, berapa yang bisa dibelanjakan hari ini jika sewa bulan depan belum
+          dibayar?
+        </p>
+        <p>Andika Firmansyah · Diperbarui 2 Jan 2027</p>
+        <h2 class="detail-title">Mulai dari hari ini</h2>
+        <p>
+          Pertanyaan pertama saat membeli makan siang sering kali sesederhana “Masih cukup sampai akhir
+          bulan?” Di KostFlow, saya menempatkan jatah hari ini di atas rincian transaksi agar pengguna
+          bisa langsung memperkirakan batas belanjanya.
+        </p>
+        <h2 class="detail-title">Pisahkan dana sewa</h2>
+        <p>
+          Ambil contoh saldo Rp1.500.000. Jika Rp600.000 harus tetap tersedia untuk sewa, hanya Rp900.000
+          yang bisa dibagi untuk 30 hari. Hasilnya Rp30.000 per hari.
+        </p>
+        <h2 class="detail-title">Jelaskan cara menghitung</h2>
+        <p>
+          Pengguna dapat menelusuri asal angkanya. Jumlah dibulatkan ke bawah agar jatah harian tidak
+          melampaui dana yang tersedia. Ketika sisa hari berubah, hitung kembali. Angka di sini adalah
+          contoh simulasi.
+        </p>
+        <a href="/kostflow/">Studi kasus</a>
+      </main>
+    </div>
+    <dialog aria-labelledby="dialogtitle"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

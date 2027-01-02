@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <base href="/" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Semua catatan · Andika Firmansyah</title>
+    <meta
+      name="description"
+      content="Catatan desain dan pengembangan Studora, Qraft, dan KostFlow oleh Andika Firmansyah."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Semua catatan · Andika Firmansyah" />
+    <meta
+      property="og:description"
+      content="Catatan desain dan pengembangan Studora, Qraft, dan KostFlow oleh Andika Firmansyah."
+    />
+    <meta property="og:url" content="https://www.andikafirmansyah.web.id/catatan/" />
+    <meta property="og:image" content="https://www.andikafirmansyah.web.id/assets/v3/og-dark.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Andika Firmansyah — Front-End Web Developer dengan ilustrasi kota pixel di bawah bulan."
+    />
+    <link rel="icon" href="assets/v3/avatar-dark-180.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/v3/avatar-dark-180.png" />
+    <link rel="canonical" href="https://www.andikafirmansyah.web.id/catatan/" />
+    <meta name="theme-color" content="#100d19" />
+    <script>
+      // Apply the preference before loading CSS to avoid a flash on reload.
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("portfolio.theme");
+        } catch {}
+        if (theme !== "dark" && theme !== "light") {
+          theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Andika Firmansyah",
+        "url": "https://www.andikafirmansyah.web.id/",
+        "jobTitle": "Front-End Web Developer",
+        "sameAs": [
+          "https://github.com/andikafirmansyahh",
+          "https://www.linkedin.com/in/andikafirmansyahh"
+        ]
+      }
+    </script>
+
+    <link rel="preload" as="font" href="assets/andika-grid.woff" type="font/woff" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/v3/plus-jakarta-sans.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="scripts/views.js" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="/catatan/#main">Lewati navigasi</a>
+    <div id="app">
+      <main id="main" tabindex="-1" class="wrap reading fallback">
+        <a href="/">Beranda</a>
+        <h1>Semua catatan</h1>
+        <h2 class="subheading">
+          <a href="/catatan/studora/">Mengapa jadwal belajar perlu ditinjau sebelum disimpan?</a>
+        </h2>
+        <h2 class="subheading">
+          <a href="/catatan/qraft/">QR terbaca, tapi apakah tujuannya benar?</a>
+        </h2>
+        <h2 class="subheading">
+          <a href="/catatan/kostflow/">Menghitung uang harian setelah menyisihkan sewa</a>
+        </h2>
+      </main>
+    </div>
+    <dialog aria-labelledby="dialogtitle"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
